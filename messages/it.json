@@ -5,5 +5,48 @@
   },
   "Home": {
     "tagline": "La piattaforma linguistica tutto in uno."
+  },
+  "Common": {
+    "skipToContent": "Vai al contenuto",
+    "openMenu": "Apri il menu",
+    "closeMenu": "Chiudi il menu",
+    "soon": "Presto",
+    "language": "Lingua",
+    "theme": "Tema",
+    "themeLight": "Chiaro",
+    "themeDark": "Scuro",
+    "themeSystem": "Sistema"
+  },
+  "Marketing": {
+    "navLabel": "Principale",
+    "signIn": "Accedi",
+    "getStarted": "Inizia",
+    "heroTitle": "Tutte le lingue che studi, in un unico posto.",
+    "heroBody": "Corsi strutturati, pratica con l’IA e i tuoi insegnanti, con progressi separati per ogni lingua.",
+    "pillarsTitle": "Perché AceLingo",
+    "pillarAllInOneTitle": "Tutto in uno",
+    "pillarAllInOneBody": "Corsi, vocabolario, conversazione e preparazione agli esami in un unico account.",
+    "pillarAiTitle": "Con l’IA",
+    "pillarAiBody": "Esercitati a parlare e scrivere, con un feedback dopo ogni risposta.",
+    "pillarSchoolsTitle": "Per insegnanti e scuole",
+    "pillarSchoolsBody": "Classi, compiti e progressi, con i dati di ogni scuola tenuti separati.",
+    "footer": "© AceLingo"
+  },
+  "Auth": {
+    "comingSoonTitle": "Gli account arrivano presto",
+    "comingSoonBody": "Registrazione e accesso sono in costruzione. Torna a trovarci a breve.",
+    "backHome": "Torna alla home"
+  },
+  "App": {
+    "navLabel": "App",
+    "dashboard": "Dashboard",
+    "languages": "Le mie lingue",
+    "learningPath": "Percorso di apprendimento",
+    "courses": "Corsi",
+    "vocabulary": "Vocabolario",
+    "progress": "Progressi",
+    "settings": "Impostazioni",
+    "dashboardTitle": "La tua dashboard è in arrivo",
+    "dashboardBody": "Qui compariranno le tue lingue, i tuoi obiettivi e i tuoi progressi."
   }
 }

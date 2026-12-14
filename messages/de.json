@@ -5,5 +5,48 @@
   },
   "Home": {
     "tagline": "Die All-in-One-Sprachplattform."
+  },
+  "Common": {
+    "skipToContent": "Zum Inhalt springen",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "soon": "Bald",
+    "language": "Sprache",
+    "theme": "Design",
+    "themeLight": "Hell",
+    "themeDark": "Dunkel",
+    "themeSystem": "System"
+  },
+  "Marketing": {
+    "navLabel": "Hauptnavigation",
+    "signIn": "Anmelden",
+    "getStarted": "Jetzt starten",
+    "heroTitle": "Alle Sprachen, die du lernst, an einem Ort.",
+    "heroBody": "Strukturierte Kurse, KI-Übungen und deine Lehrkräfte – mit eigenem Fortschritt für jede Sprache.",
+    "pillarsTitle": "Warum AceLingo",
+    "pillarAllInOneTitle": "Alles in einem",
+    "pillarAllInOneBody": "Kurse, Wortschatz, Sprechen und Prüfungsvorbereitung in einem Konto.",
+    "pillarAiTitle": "KI-gestützt",
+    "pillarAiBody": "Übe Sprechen und Schreiben mit Feedback nach jeder Antwort.",
+    "pillarSchoolsTitle": "Für Lehrkräfte und Schulen",
+    "pillarSchoolsBody": "Klassen, Aufgaben und Fortschritt – die Daten jeder Schule bleiben getrennt.",
+    "footer": "© AceLingo"
+  },
+  "Auth": {
+    "comingSoonTitle": "Konten bald verfügbar",
+    "comingSoonBody": "Registrierung und Anmeldung werden gerade gebaut. Schau bald wieder vorbei.",
+    "backHome": "Zur Startseite"
+  },
+  "App": {
+    "navLabel": "App",
+    "dashboard": "Übersicht",
+    "languages": "Meine Sprachen",
+    "learningPath": "Lernpfad",
+    "courses": "Kurse",
+    "vocabulary": "Wortschatz",
+    "progress": "Fortschritt",
+    "settings": "Einstellungen",
+    "dashboardTitle": "Deine Übersicht ist unterwegs",
+    "dashboardBody": "Hier erscheinen bald deine Sprachen, Ziele und Fortschritte."
   }
 }

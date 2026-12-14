@@ -1,10 +1,16 @@
 "use client";
 
+import { Monitor, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import { useSyncExternalStore } from "react";
+import { useId, useSyncExternalStore } from "react";
+import { cn } from "@/lib/utils";
 
-const OPTIONS = ["light", "dark", "system"] as const;
-type ThemeOption = (typeof OPTIONS)[number];
+const OPTIONS = [
+  { value: "light", Icon: Sun },
+  { value: "dark", Icon: Moon },
+  { value: "system", Icon: Monitor },
+] as const;
+type ThemeOption = (typeof OPTIONS)[number]["value"];
 
 const subscribe = () => () => {};
 const useIsClient = () =>
@@ -15,34 +21,41 @@ const useIsClient = () =>
   );
 
 /**
- * Light / dark / system choice as a radio group. Labels are passed in, so callers supply
- * translated text once i18n lands (task 1.6).
+ * Light / dark / system choice as a radio group (arrow keys move between options).
+ * Labels are passed in translated; `compact` shows icons only, with labels for screen readers.
  */
 export function ThemeSwitcher({
   label,
   optionLabels,
-}: Readonly<{ label: string; optionLabels: Record<ThemeOption, string> }>) {
+  compact = false,
+}: Readonly<{ label: string; optionLabels: Record<ThemeOption, string>; compact?: boolean }>) {
   const { theme, setTheme } = useTheme();
   const isClient = useIsClient();
+  const name = useId();
   const current = isClient ? (theme ?? "system") : undefined;
 
   return (
-    <fieldset className="inline-flex gap-1 rounded-md border border-input p-1">
+    <fieldset className="inline-flex gap-0.5 rounded-md border border-input p-0.5">
       <legend className="sr-only">{label}</legend>
-      {OPTIONS.map((option) => (
+      {OPTIONS.map(({ value, Icon }) => (
         <label
-          key={option}
-          className="cursor-pointer rounded-sm px-3 py-1.5 text-sm text-muted-foreground transition-colors duration-(--duration-fast) has-checked:bg-subtle has-checked:text-subtle-foreground has-focus-visible:outline-2 has-focus-visible:outline-ring"
+          key={value}
+          title={compact ? optionLabels[value] : undefined}
+          className={cn(
+            "inline-flex cursor-pointer items-center gap-1.5 rounded-sm text-sm text-muted-foreground transition-colors duration-(--duration-fast) hover:text-foreground has-checked:bg-subtle has-checked:text-subtle-foreground has-focus-visible:outline-2 has-focus-visible:outline-ring",
+            compact ? "size-8 justify-center" : "px-3 py-1.5",
+          )}
         >
           <input
             type="radio"
-            name="theme"
-            value={option}
-            checked={current === option}
-            onChange={() => setTheme(option)}
+            name={name}
+            value={value}
+            checked={current === value}
+            onChange={() => setTheme(value)}
             className="sr-only"
           />
-          {optionLabels[option]}
+          <Icon className="size-4" aria-hidden />
+          <span className={compact ? "sr-only" : undefined}>{optionLabels[value]}</span>
         </label>
       ))}
     </fieldset>

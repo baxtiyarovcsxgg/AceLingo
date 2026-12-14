@@ -74,6 +74,7 @@ const cases: Array<[string, string, boolean]> = [
   // Modules talk to each other only through index.ts (or a navigation.ts entry point).
   ["src/app/page.tsx", "@/modules/identity/navigation", true],
   ["src/modules/organizations/service.ts", "@/modules/identity/navigation", true],
+  ["src/modules/identity/components/form.tsx", "@/modules/identity/navigation", true],
   ["src/modules/identity/service.ts", "@/modules/organizations", true],
   ["src/modules/identity/service.ts", "@/modules/organizations/service", false],
 

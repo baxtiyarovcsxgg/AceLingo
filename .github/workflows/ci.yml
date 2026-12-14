@@ -58,3 +58,11 @@ jobs:
 
       - name: End-to-end and accessibility tests
         run: pnpm e2e
+
+      - name: Upload layout screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: shell-screenshots
+          path: test-results/**/*.png
+          retention-days: 14

@@ -5,5 +5,48 @@
   },
   "Home": {
     "tagline": "올인원 언어 학습 플랫폼."
+  },
+  "Common": {
+    "skipToContent": "본문으로 건너뛰기",
+    "openMenu": "메뉴 열기",
+    "closeMenu": "메뉴 닫기",
+    "soon": "곧 제공",
+    "language": "언어",
+    "theme": "테마",
+    "themeLight": "라이트",
+    "themeDark": "다크",
+    "themeSystem": "시스템"
+  },
+  "Marketing": {
+    "navLabel": "주요 메뉴",
+    "signIn": "로그인",
+    "getStarted": "시작하기",
+    "heroTitle": "배우는 모든 언어를 한곳에서.",
+    "heroBody": "체계적인 강좌, AI 연습, 선생님과 함께하며 언어마다 진도를 따로 관리합니다.",
+    "pillarsTitle": "AceLingo를 선택하는 이유",
+    "pillarAllInOneTitle": "올인원",
+    "pillarAllInOneBody": "강좌, 어휘, 말하기, 시험 준비를 하나의 계정으로.",
+    "pillarAiTitle": "AI 기반",
+    "pillarAiBody": "답변할 때마다 피드백을 받으며 말하기와 쓰기를 연습하세요.",
+    "pillarSchoolsTitle": "교사와 학교를 위해",
+    "pillarSchoolsBody": "반, 과제, 진도 관리. 학교별 데이터는 분리되어 보관됩니다.",
+    "footer": "© AceLingo"
+  },
+  "Auth": {
+    "comingSoonTitle": "계정 서비스 곧 오픈",
+    "comingSoonBody": "회원가입과 로그인을 준비하고 있습니다. 잠시 후 다시 방문해 주세요.",
+    "backHome": "홈으로 돌아가기"
+  },
+  "App": {
+    "navLabel": "앱",
+    "dashboard": "대시보드",
+    "languages": "내 언어",
+    "learningPath": "학습 경로",
+    "courses": "강좌",
+    "vocabulary": "어휘",
+    "progress": "진도",
+    "settings": "설정",
+    "dashboardTitle": "대시보드를 준비하고 있어요",
+    "dashboardBody": "여기에 언어, 목표, 진도가 표시됩니다."
   }
 }

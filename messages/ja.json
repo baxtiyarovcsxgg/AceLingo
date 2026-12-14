@@ -5,5 +5,48 @@
   },
   "Home": {
     "tagline": "オールインワンの語学プラットフォーム。"
+  },
+  "Common": {
+    "skipToContent": "本文へスキップ",
+    "openMenu": "メニューを開く",
+    "closeMenu": "メニューを閉じる",
+    "soon": "近日公開",
+    "language": "言語",
+    "theme": "テーマ",
+    "themeLight": "ライト",
+    "themeDark": "ダーク",
+    "themeSystem": "システム"
+  },
+  "Marketing": {
+    "navLabel": "メイン",
+    "signIn": "ログイン",
+    "getStarted": "はじめる",
+    "heroTitle": "学ぶすべての言語を、ひとつの場所で。",
+    "heroBody": "体系的なコース、AI との練習、そして先生と。言語ごとに進捗を記録します。",
+    "pillarsTitle": "AceLingo が選ばれる理由",
+    "pillarAllInOneTitle": "オールインワン",
+    "pillarAllInOneBody": "コース、語彙、スピーキング、試験対策をひとつのアカウントで。",
+    "pillarAiTitle": "AI を活用",
+    "pillarAiBody": "回答のたびにフィードバックを受けながら、話す・書く練習ができます。",
+    "pillarSchoolsTitle": "教師と学校のために",
+    "pillarSchoolsBody": "クラス、課題、進捗を管理。学校ごとのデータは分けて保管されます。",
+    "footer": "© AceLingo"
+  },
+  "Auth": {
+    "comingSoonTitle": "アカウント登録はまもなく開始",
+    "comingSoonBody": "登録とログインの機能を準備中です。しばらくしてからまたお越しください。",
+    "backHome": "ホームに戻る"
+  },
+  "App": {
+    "navLabel": "アプリ",
+    "dashboard": "ダッシュボード",
+    "languages": "マイ言語",
+    "learningPath": "学習パス",
+    "courses": "コース",
+    "vocabulary": "語彙",
+    "progress": "進捗",
+    "settings": "設定",
+    "dashboardTitle": "ダッシュボードは準備中です",
+    "dashboardBody": "ここに言語、目標、進捗が表示されます。"
   }
 }

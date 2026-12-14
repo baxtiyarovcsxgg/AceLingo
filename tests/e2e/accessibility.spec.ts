@@ -1,7 +1,18 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const PAGES = ["/en/dev/tokens", "/en/dev/typography", "/en/dev/ui", "/ar/dev/ui", "/ar", "/ja"];
+const PAGES = [
+  "/en/dev/tokens",
+  "/en/dev/typography",
+  "/en/dev/ui",
+  "/ar/dev/ui",
+  "/en",
+  "/ar",
+  "/ja",
+  "/en/sign-in",
+  "/en/dashboard",
+  "/ar/dashboard",
+];
 const SCHEMES = ["light", "dark"] as const;
 
 for (const path of PAGES) {

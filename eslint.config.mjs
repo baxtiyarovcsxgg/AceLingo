@@ -33,13 +33,10 @@ export const boundaryFiles = [
   { category: "proxy", pattern: "src/proxy.ts", exclusive: true },
   { category: "admin-client", pattern: "src/lib/supabase/admin.ts", exclusive: true },
   { category: "shared", pattern: "src/lib/**", exclusive: true },
-  // A module may split its public API when one part must not be bundled with the rest
-  // (i18n: navigation pulls in server code that the proxy must not import).
-  {
-    category: "public",
-    pattern: ["src/modules/*/index.ts", "src/modules/*/navigation.ts"],
-    exclusive: true,
-  },
+  { category: "public", pattern: "src/modules/*/index.ts", exclusive: true },
+  // A second public entry point for locale-aware navigation, kept apart from index.ts because
+  // it pulls in code the proxy must not bundle. Unlike index.ts, the module's own UI uses it.
+  { category: "navigation", pattern: "src/modules/*/navigation.ts", exclusive: true },
   { category: "ui", pattern: "src/modules/*/components/**", exclusive: true },
   { category: "actions", pattern: "src/modules/*/actions.ts", exclusive: true },
   {
@@ -52,6 +49,7 @@ export const boundaryFiles = [
 
 const el = (...types) => ({ element: { types } });
 const mod = (category) => ({ element: { type: "module" }, file: { categories: category } });
+const modPublic = mod(["public", "navigation"]);
 const sameMod = (category) => ({
   element: { type: "module", captured: { module: "{{ from.element.captured.module }}" } },
   file: { categories: category },
@@ -64,13 +62,13 @@ export const boundaryPolicies = [
   // no-restricted-imports block below.
 
   // Request entry point: locale routing and, later, session refresh.
-  { from: { file: { categories: "proxy" } }, allow: { to: [lib, mod("public"), el("types")] } },
+  { from: { file: { categories: "proxy" } }, allow: { to: [lib, modPublic, el("types")] } },
 
   // Presentation
   {
     from: el("app"),
     allow: {
-      to: [el("app", "components", "types"), lib, mod("public"), mod("ui"), mod("actions")],
+      to: [el("app", "components", "types"), lib, modPublic, mod("ui"), mod("actions")],
     },
   },
   { from: el("components"), allow: { to: [el("components", "types"), lib] } },
@@ -81,27 +79,36 @@ export const boundaryPolicies = [
         sameMod("ui"),
         sameMod("actions"),
         sameMod("domain"),
+        sameMod("navigation"),
         el("components", "types"),
         lib,
-        mod("public"),
+        modPublic,
       ],
     },
   },
 
   // Module entry point re-exports its own module only
   {
-    from: mod("public"),
-    allow: { to: [sameMod("ui"), sameMod("actions"), sameMod("domain"), el("types")] },
+    from: modPublic,
+    allow: {
+      to: [
+        sameMod("ui"),
+        sameMod("actions"),
+        sameMod("domain"),
+        sameMod("navigation"),
+        el("types"),
+      ],
+    },
   },
 
   // Application
-  { from: mod("actions"), allow: { to: [sameMod("domain"), el("types"), lib, mod("public")] } },
+  { from: mod("actions"), allow: { to: [sameMod("domain"), el("types"), lib, modPublic] } },
 
   // Domain
   {
     from: mod("domain"),
     allow: {
-      to: [sameMod("domain"), sameMod("repo"), el("adapters", "types"), lib, mod("public")],
+      to: [sameMod("domain"), sameMod("repo"), el("adapters", "types"), lib, modPublic],
     },
   },
 
@@ -113,7 +120,7 @@ export const boundaryPolicies = [
   { from: el("lib"), allow: { to: [lib, el("types")] } },
   { from: el("adapters"), allow: { to: [el("adapters", "lib", "types")] } },
   // Ambient type declarations may name a module's public types (e.g. next-intl's AppConfig).
-  { from: el("types"), allow: { to: [el("types"), mod("public")] } },
+  { from: el("types"), allow: { to: [el("types"), modPublic] } },
 
   // Inside a module, files import each other directly, never through their own index.ts.
   {

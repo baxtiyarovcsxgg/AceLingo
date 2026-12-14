@@ -5,5 +5,48 @@
   },
   "Home": {
     "tagline": "Hepsi bir arada dil platformu."
+  },
+  "Common": {
+    "skipToContent": "İçeriğe geç",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat",
+    "soon": "Yakında",
+    "language": "Dil",
+    "theme": "Tema",
+    "themeLight": "Açık",
+    "themeDark": "Koyu",
+    "themeSystem": "Sistem"
+  },
+  "Marketing": {
+    "navLabel": "Ana menü",
+    "signIn": "Giriş yap",
+    "getStarted": "Başla",
+    "heroTitle": "Öğrendiğin tüm diller tek bir yerde.",
+    "heroBody": "Yapılandırılmış kurslar, yapay zekâ ile pratik ve öğretmenlerin; her dil için ayrı ilerleme.",
+    "pillarsTitle": "Neden AceLingo",
+    "pillarAllInOneTitle": "Hepsi bir arada",
+    "pillarAllInOneBody": "Kurslar, kelime bilgisi, konuşma ve sınav hazırlığı tek bir hesapta.",
+    "pillarAiTitle": "Yapay zekâ destekli",
+    "pillarAiBody": "Her cevaptan sonra geri bildirim alarak konuşma ve yazma pratiği yap.",
+    "pillarSchoolsTitle": "Öğretmenler ve okullar için",
+    "pillarSchoolsBody": "Sınıflar, ödevler ve ilerleme; her okulun verileri ayrı tutulur.",
+    "footer": "© AceLingo"
+  },
+  "Auth": {
+    "comingSoonTitle": "Hesaplar yakında açılıyor",
+    "comingSoonBody": "Kayıt ve giriş şu anda geliştiriliyor. Kısa süre sonra tekrar uğra.",
+    "backHome": "Ana sayfaya dön"
+  },
+  "App": {
+    "navLabel": "Uygulama",
+    "dashboard": "Pano",
+    "languages": "Dillerim",
+    "learningPath": "Öğrenme yolu",
+    "courses": "Kurslar",
+    "vocabulary": "Kelimeler",
+    "progress": "İlerleme",
+    "settings": "Ayarlar",
+    "dashboardTitle": "Panon yolda",
+    "dashboardBody": "Dillerin, hedeflerin ve ilerlemen burada görünecek."
   }
 }

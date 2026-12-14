@@ -5,5 +5,48 @@
   },
   "Home": {
     "tagline": "منصة اللغات الشاملة."
+  },
+  "Common": {
+    "skipToContent": "تخطَّ إلى المحتوى",
+    "openMenu": "افتح القائمة",
+    "closeMenu": "أغلق القائمة",
+    "soon": "قريبًا",
+    "language": "اللغة",
+    "theme": "المظهر",
+    "themeLight": "فاتح",
+    "themeDark": "داكن",
+    "themeSystem": "النظام"
+  },
+  "Marketing": {
+    "navLabel": "الرئيسية",
+    "signIn": "تسجيل الدخول",
+    "getStarted": "ابدأ الآن",
+    "heroTitle": "كل اللغات التي تتعلمها في مكان واحد.",
+    "heroBody": "دورات منظمة وتدريب بالذكاء الاصطناعي ومعلموك، مع تقدّم مستقل لكل لغة تتعلمها.",
+    "pillarsTitle": "لماذا AceLingo",
+    "pillarAllInOneTitle": "كل شيء في مكان واحد",
+    "pillarAllInOneBody": "الدورات والمفردات والمحادثة والتحضير للامتحانات في حساب واحد.",
+    "pillarAiTitle": "مدعوم بالذكاء الاصطناعي",
+    "pillarAiBody": "تدرّب على التحدث والكتابة مع ملاحظات بعد كل إجابة.",
+    "pillarSchoolsTitle": "للمعلمين والمدارس",
+    "pillarSchoolsBody": "فصول وواجبات وتقدّم، مع فصل بيانات كل مدرسة عن غيرها.",
+    "footer": "© AceLingo"
+  },
+  "Auth": {
+    "comingSoonTitle": "الحسابات ستُفتح قريبًا",
+    "comingSoonBody": "نعمل حاليًا على التسجيل وتسجيل الدخول. عُد بعد قليل.",
+    "backHome": "العودة إلى الرئيسية"
+  },
+  "App": {
+    "navLabel": "التطبيق",
+    "dashboard": "لوحة التحكم",
+    "languages": "لغاتي",
+    "learningPath": "مسار التعلّم",
+    "courses": "الدورات",
+    "vocabulary": "المفردات",
+    "progress": "التقدّم",
+    "settings": "الإعدادات",
+    "dashboardTitle": "لوحة التحكم الخاصة بك في الطريق",
+    "dashboardBody": "ستظهر هنا لغاتك وأهدافك وتقدّمك."
   }
 }

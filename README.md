@@ -86,6 +86,8 @@ Migrations cover the database. Also set, in the Supabase dashboard
   secret; in Google Cloud, the authorized redirect URI is the project's
   `https://<ref>.supabase.co/auth/v1/callback`. Then set `NEXT_PUBLIC_AUTH_PROVIDERS=google` in
   Vercel for that environment ([ADR 0017](docs/adr/0017-google-sign-in.md)).
+- Authentication > Multi-Factor: TOTP (app authenticator) enrolment and verification on
+  ([ADR 0018](docs/adr/0018-totp-mfa.md)).
 - Staging only: `insert into private.deployment (environment) values ('staging');` and placeholder
   `age_rules`. Production gets reviewed `age_rules` rows only.
 

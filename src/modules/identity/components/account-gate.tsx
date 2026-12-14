@@ -4,8 +4,9 @@ import type { ReactNode } from "react";
 import { StatePanel } from "@/components/patterns/state-panel";
 import { type EnabledLocale } from "@/modules/i18n";
 import { redirect } from "@/modules/i18n/navigation";
-import { getCurrentAccount } from "../account";
-import { signInPath } from "../routes";
+import { getAssurance, getCurrentAccount } from "../account";
+import { needsChallenge } from "../mfa";
+import { mfaChallengePath, signInPath } from "../routes";
 import { EligibilityForm } from "./eligibility-form";
 import { SignOutButton } from "./sign-out-button";
 
@@ -22,6 +23,11 @@ export async function AccountGate({
   locale: EnabledLocale;
   children: ReactNode;
 }) {
+  // An account with an authenticator sees nothing (RLS hides its rows) until the code.
+  const assurance = await getAssurance();
+  if (!assurance.level) redirect({ href: signInPath, locale });
+  if (needsChallenge(assurance)) redirect({ href: mfaChallengePath, locale });
+
   const account = await getCurrentAccount();
   if (!account) redirect({ href: signInPath, locale });
   if (account?.eligibility === "eligible") return children;

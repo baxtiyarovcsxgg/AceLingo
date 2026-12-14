@@ -117,7 +117,8 @@ test("planned features are not dead links", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/en/dashboard");
   const nav = page.getByRole("navigation", { name: "App" });
-  await expect(nav.getByRole("link")).toHaveCount(1);
+  // Only built pages are links: Dashboard and Security (task 1.15).
+  await expect(nav.getByRole("link")).toHaveText(["Dashboard", "Security"]);
   await expect(nav.locator("[aria-disabled='true']", { hasText: "Vocabulary" })).toHaveCount(1);
 });
 

@@ -75,6 +75,15 @@ export function birthMonthValue(data: Pick<DeclarationData, "birthYear" | "birth
 
 export const resendSchema = z.object({ email });
 
+/** A six-digit code from an authenticator app. Spaces are allowed, as apps often show them. */
+export const totpCodeSchema = z.object({
+  code: z
+    .string()
+    .transform((value) => value.replace(/\s+/g, ""))
+    .pipe(z.string().regex(/^\d{6}$/, "mfaCodeFormat")),
+});
+export type TotpCodeInput = z.input<typeof totpCodeSchema>;
+
 /** Asks for a password reset link. Same shape as the resend form: just the address. */
 export const forgotPasswordSchema = z.object({ email });
 export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
@@ -108,6 +117,8 @@ export const formErrorCodes = [
   "weakPassword",
   "samePassword",
   "recoveryExpired",
+  "mfaCodeInvalid",
+  "mfaRequired",
   "rateLimited",
   "unexpected",
 ] as const;
@@ -152,5 +163,17 @@ export function updatePasswordErrorCode(code: string | undefined): FormErrorCode
 export function eligibilityErrorCode(result: string): FormErrorCode {
   if (result === "terms_not_accepted") return "termsRequired";
   if (result === "invalid_declaration") return "invalidDeclaration";
+  return "unexpected";
+}
+
+/** Maps Supabase MFA errors (verify, enroll, unenroll) to form errors. */
+export function mfaErrorCode(code: string | undefined): FormErrorCode {
+  if (code === "mfa_verification_failed" || code === "mfa_challenge_expired") {
+    return "mfaCodeInvalid";
+  }
+  if (code === "insufficient_aal") return "mfaRequired";
+  if (code === "over_request_rate_limit" || code === "mfa_verification_rejected") {
+    return "rateLimited";
+  }
   return "unexpected";
 }

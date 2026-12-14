@@ -1,3 +1,4 @@
+import { createHmac } from "node:crypto";
 import { type BrowserContext, expect, type Page } from "@playwright/test";
 
 /** Shared helpers for tests that need real accounts on the local Supabase stack. */
@@ -141,4 +142,29 @@ export async function createPendingAccount(email: string, password = PASSWORD) {
     }),
   });
   expect(response.status, await response.clone().text()).toBe(200);
+}
+
+/**
+ * RFC 6238 TOTP code (SHA-1, 30-second step, 6 digits), as authenticator apps compute it.
+ * `offsetSteps` picks a neighbouring window, so a test never reuses a code Auth has seen.
+ */
+export function totpCode(secretBase32: string, offsetSteps = 0, now = Date.now()) {
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  let bits = "";
+  for (const char of secretBase32.replace(/=+$/, "").toUpperCase()) {
+    const value = alphabet.indexOf(char);
+    if (value < 0) throw new Error("secret is not base32");
+    bits += value.toString(2).padStart(5, "0");
+  }
+  const key = Buffer.from(
+    Array.from({ length: Math.floor(bits.length / 8) }, (_, i) =>
+      parseInt(bits.slice(i * 8, i * 8 + 8), 2),
+    ),
+  );
+  const counter = Buffer.alloc(8);
+  counter.writeBigUInt64BE(BigInt(Math.floor(now / 30_000) + offsetSteps));
+  const hmac = createHmac("sha1", key).update(counter).digest();
+  const offset = hmac[hmac.length - 1]! & 0x0f;
+  const binary = (hmac.readUInt32BE(offset) & 0x7fffffff) % 1_000_000;
+  return String(binary).padStart(6, "0");
 }

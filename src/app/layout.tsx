@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { ThemeProvider } from "@/components/theme/theme-provider";
 import "./globals.css";
 
-// Fonts (task 1.4), themes (task 1.3) and locale-aware `lang`/`dir` (tasks 1.6-1.7)
-// replace these placeholders.
+// Fonts (task 1.4) and locale-aware `lang`/`dir` (tasks 1.6-1.7) replace these placeholders.
 export const metadata: Metadata = {
   title: "AceLingo",
 };
@@ -12,8 +12,11 @@ export const metadata: Metadata = {
 // checkout without running `next typegen` (which needs the full environment).
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="flex min-h-full flex-col">{children}</body>
+    // next-themes sets the theme class on <html> before hydration.
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+      <body className="flex min-h-full flex-col bg-background text-foreground">
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }

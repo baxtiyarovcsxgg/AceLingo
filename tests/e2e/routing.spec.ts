@@ -32,3 +32,27 @@ test("an unknown page under a valid locale is a 404", async ({ page }) => {
   const response = await page.goto("/en/this-page-does-not-exist");
   expect(response?.status()).toBe(404);
 });
+
+const LOCALES = ["en", "ru", "uz", "de", "es", "fr", "ar", "zh", "ko", "ja", "pt", "tr", "it"];
+
+for (const locale of LOCALES) {
+  test(`/${locale} renders in ${locale} with the right direction`, async ({ page }) => {
+    await page.goto(`/${locale}`);
+    const html = page.locator("html");
+    await expect(html).toHaveAttribute("lang", locale);
+    await expect(html).toHaveAttribute("dir", locale === "ar" ? "rtl" : "ltr");
+    if (locale !== "en") {
+      await expect(page.getByText("The all-in-one language platform.")).toHaveCount(0);
+    }
+  });
+}
+
+test("Arabic lays out right to left", async ({ page }) => {
+  await page.goto("/ar/dev/ui");
+  const direction = await page.locator("main").evaluate((el) => getComputedStyle(el).direction);
+  expect(direction).toBe("rtl");
+  // The first button in the row sits at the right edge in RTL.
+  const first = await page.getByRole("button").first().boundingBox();
+  const last = await page.getByRole("button", { name: "Saving" }).boundingBox();
+  expect(first!.x).toBeGreaterThan(last!.x);
+});

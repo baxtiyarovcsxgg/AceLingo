@@ -1,7 +1,6 @@
 /**
- * Interface locales. All 13 are declared with their writing direction; only `enabledLocales`
- * are routable. A locale is enabled once its message catalog exists and has been reviewed
- * (task 1.7 adds the catalogs).
+ * Interface locales with their writing direction. Only `enabledLocales` are routable; each
+ * needs messages/<locale>.json. Missing keys in a catalog fall back to English per key.
  */
 export const interfaceLocales = {
   en: { dir: "ltr", nativeName: "English" },
@@ -23,7 +22,21 @@ export type InterfaceLocale = keyof typeof interfaceLocales;
 
 export const defaultLocale = "en" satisfies InterfaceLocale;
 
-export const enabledLocales = ["en"] as const satisfies readonly InterfaceLocale[];
+export const enabledLocales = [
+  "en",
+  "ru",
+  "uz",
+  "de",
+  "es",
+  "fr",
+  "ar",
+  "zh",
+  "ko",
+  "ja",
+  "pt",
+  "tr",
+  "it",
+] as const satisfies readonly InterfaceLocale[];
 export type EnabledLocale = (typeof enabledLocales)[number];
 
 export function isEnabledLocale(value: unknown): value is EnabledLocale {

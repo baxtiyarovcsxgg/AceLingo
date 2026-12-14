@@ -112,7 +112,8 @@ export const boundaryPolicies = [
   },
   { from: el("lib"), allow: { to: [lib, el("types")] } },
   { from: el("adapters"), allow: { to: [el("adapters", "lib", "types")] } },
-  { from: el("types"), allow: { to: [el("types")] } },
+  // Ambient type declarations may name a module's public types (e.g. next-intl's AppConfig).
+  { from: el("types"), allow: { to: [el("types"), mod("public")] } },
 
   // Inside a module, files import each other directly, never through their own index.ts.
   {

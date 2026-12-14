@@ -5,5 +5,48 @@
   },
   "Home": {
     "tagline": "The all-in-one language platform."
+  },
+  "Common": {
+    "skipToContent": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "soon": "Soon",
+    "language": "Language",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System"
+  },
+  "Marketing": {
+    "navLabel": "Main",
+    "signIn": "Sign in",
+    "getStarted": "Get started",
+    "heroTitle": "Every language you learn, in one place.",
+    "heroBody": "Structured courses, AI practice and your teachers, with separate progress for each language you study.",
+    "pillarsTitle": "Why AceLingo",
+    "pillarAllInOneTitle": "All-in-one",
+    "pillarAllInOneBody": "Courses, vocabulary, speaking and exam preparation in one account.",
+    "pillarAiTitle": "AI-powered",
+    "pillarAiBody": "Practise speaking and writing, with feedback after every answer.",
+    "pillarSchoolsTitle": "For teachers and schools",
+    "pillarSchoolsBody": "Classrooms, assignments and progress, with each school’s data kept separate.",
+    "footer": "© AceLingo"
+  },
+  "Auth": {
+    "comingSoonTitle": "Accounts open soon",
+    "comingSoonBody": "Sign-up and sign-in are being built. Check back shortly.",
+    "backHome": "Back to home"
+  },
+  "App": {
+    "navLabel": "App",
+    "dashboard": "Dashboard",
+    "languages": "My languages",
+    "learningPath": "Learning path",
+    "courses": "Courses",
+    "vocabulary": "Vocabulary",
+    "progress": "Progress",
+    "settings": "Settings",
+    "dashboardTitle": "Your dashboard is on its way",
+    "dashboardBody": "Your languages, goals and progress will appear here."
   }
 }

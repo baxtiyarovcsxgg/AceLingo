@@ -5,5 +5,48 @@
   },
   "Home": {
     "tagline": "一站式语言学习平台。"
+  },
+  "Common": {
+    "skipToContent": "跳到主要内容",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单",
+    "soon": "即将推出",
+    "language": "语言",
+    "theme": "主题",
+    "themeLight": "浅色",
+    "themeDark": "深色",
+    "themeSystem": "跟随系统"
+  },
+  "Marketing": {
+    "navLabel": "主导航",
+    "signIn": "登录",
+    "getStarted": "开始学习",
+    "heroTitle": "你学习的每一门语言，尽在一处。",
+    "heroBody": "系统课程、AI 练习和你的老师，每门语言的进度单独记录。",
+    "pillarsTitle": "为什么选择 AceLingo",
+    "pillarAllInOneTitle": "一站式",
+    "pillarAllInOneBody": "课程、词汇、口语和考试备考，一个账号全搞定。",
+    "pillarAiTitle": "AI 驱动",
+    "pillarAiBody": "练习口语和写作，每次作答后都有反馈。",
+    "pillarSchoolsTitle": "面向教师和学校",
+    "pillarSchoolsBody": "班级、作业和学习进度，各学校的数据彼此隔离。",
+    "footer": "© AceLingo"
+  },
+  "Auth": {
+    "comingSoonTitle": "账户即将开放",
+    "comingSoonBody": "注册和登录功能正在开发中，请稍后再来。",
+    "backHome": "返回首页"
+  },
+  "App": {
+    "navLabel": "应用",
+    "dashboard": "仪表盘",
+    "languages": "我的语言",
+    "learningPath": "学习路径",
+    "courses": "课程",
+    "vocabulary": "词汇",
+    "progress": "进度",
+    "settings": "设置",
+    "dashboardTitle": "你的仪表盘即将上线",
+    "dashboardBody": "这里将显示你的语言、目标和进度。"
   }
 }

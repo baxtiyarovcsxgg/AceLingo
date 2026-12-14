@@ -15,7 +15,7 @@ export function StatePanel({
   title: ReactNode;
   description?: ReactNode;
   action?: ReactNode;
-  headingLevel?: "h2" | "h3" | "h4";
+  headingLevel?: "h1" | "h2" | "h3" | "h4";
 }) {
   return (
     <section

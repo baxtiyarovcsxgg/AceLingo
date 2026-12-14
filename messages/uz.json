@@ -5,5 +5,48 @@
   },
   "Home": {
     "tagline": "Hammasi bir joyda boʻlgan til platformasi."
+  },
+  "Common": {
+    "skipToContent": "Asosiy qismga oʻtish",
+    "openMenu": "Menyuni ochish",
+    "closeMenu": "Menyuni yopish",
+    "soon": "Tez orada",
+    "language": "Til",
+    "theme": "Mavzu",
+    "themeLight": "Yorugʻ",
+    "themeDark": "Qorongʻi",
+    "themeSystem": "Tizim"
+  },
+  "Marketing": {
+    "navLabel": "Asosiy",
+    "signIn": "Kirish",
+    "getStarted": "Boshlash",
+    "heroTitle": "Oʻrganayotgan barcha tillaringiz bir joyda.",
+    "heroBody": "Tizimli kurslar, sunʼiy intellekt bilan mashq va oʻqituvchilaringiz — har bir til boʻyicha alohida natija bilan.",
+    "pillarsTitle": "Nega AceLingo",
+    "pillarAllInOneTitle": "Hammasi bir joyda",
+    "pillarAllInOneBody": "Kurslar, lugʻat, nutq mashqi va imtihonga tayyorgarlik bitta hisobda.",
+    "pillarAiTitle": "Sunʼiy intellekt yordamida",
+    "pillarAiBody": "Nutq va yozuvni mashq qiling, har bir javobdan keyin fikr-mulohaza oling.",
+    "pillarSchoolsTitle": "Oʻqituvchilar va maktablar uchun",
+    "pillarSchoolsBody": "Sinflar, topshiriqlar va natijalar; har bir maktab maʼlumotlari alohida saqlanadi.",
+    "footer": "© AceLingo"
+  },
+  "Auth": {
+    "comingSoonTitle": "Roʻyxatdan oʻtish tez orada ochiladi",
+    "comingSoonBody": "Roʻyxatdan oʻtish va kirish ishlab chiqilmoqda. Birozdan soʻng qayta kiring.",
+    "backHome": "Bosh sahifaga"
+  },
+  "App": {
+    "navLabel": "Ilova",
+    "dashboard": "Boshqaruv paneli",
+    "languages": "Tillarim",
+    "learningPath": "Oʻqish rejasi",
+    "courses": "Kurslar",
+    "vocabulary": "Lugʻat",
+    "progress": "Natijalar",
+    "settings": "Sozlamalar",
+    "dashboardTitle": "Boshqaruv panelingiz tez orada tayyor boʻladi",
+    "dashboardBody": "Bu yerda tillaringiz, maqsadlaringiz va natijalaringiz koʻrinadi."
   }
 }

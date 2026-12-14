@@ -6,6 +6,7 @@ export {
   afterSignInPath,
   isGuestOnlyPath,
   isProtectedPath,
+  oauthFailedPath,
   passwordUpdatedPath,
   resetLinkInvalidPath,
   resetPasswordPath,

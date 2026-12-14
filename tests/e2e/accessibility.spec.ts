@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
-import { USER_STATE } from "./helpers";
+import { createPendingAccount, signIn, uniqueEmail, USER_STATE } from "./helpers";
 
 const PAGES = [
   "/en/dev/tokens",
@@ -18,6 +18,7 @@ const PAGES = [
   "/ar/forgot-password",
   "/en/reset-link-expired",
   "/en/password-updated",
+  "/en/sign-in-failed",
 ];
 /** Pages that need a signed-in user. */
 const APP_PAGES = ["/en/dashboard", "/ar/dashboard"];
@@ -62,6 +63,19 @@ test.describe("signed in", () => {
         await expectNoViolations(page, path, colorScheme);
       });
     }
+  }
+});
+
+test.describe("eligibility step", () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+  for (const colorScheme of SCHEMES) {
+    test(`has no WCAG 2.2 AA violations in ${colorScheme} mode`, async ({ page }) => {
+      const email = uniqueEmail(`a11y-step-${colorScheme}`);
+      await createPendingAccount(email);
+      await signIn(page, email);
+      await expect(page.getByRole("heading", { level: 1, name: "One more step" })).toBeVisible();
+      await expectNoViolations(page, "/en/dashboard", colorScheme);
+    });
   }
 });
 

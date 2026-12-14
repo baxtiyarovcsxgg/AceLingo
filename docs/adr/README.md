@@ -20,5 +20,6 @@ status; a new ADR supersedes it instead.
 | [0012](0012-manual-account-deletion-first.md)    | Manual, audited account deletion until the automated purge ships before public launch               | Accepted                                       |
 | [0013](0013-database-foundation.md)              | Default grants revoked, private schema, shared timestamps trigger, CI security invariants           | Accepted, amended by 0014                      |
 | [0014](0014-public-catalogs.md)                  | Catalog tables are readable by signed-out visitors; framework-native level codes                    | Accepted                                       |
-| [0015](0015-email-auth-and-registration-gate.md) | Cookie sessions refreshed in the proxy, token-hash email links, one database gate for every sign-up | Accepted                                       |
+| [0015](0015-email-auth-and-registration-gate.md) | Cookie sessions refreshed in the proxy, token-hash email links, one database gate for every sign-up | Accepted, amended by 0017                      |
 | [0016](0016-password-reset.md)                   | One-time reset link, email-proof session required, every session signed out after the change        | Accepted                                       |
+| [0017](0017-google-sign-in.md)                   | Google sign-in with PKCE; buttons only for configured providers; one atomic eligibility step        | Accepted                                       |

@@ -11,6 +11,10 @@ import { z } from "zod";
 
 const nonEmpty = z.string().trim().min(1, "is required");
 
+/** OAuth providers the app knows how to offer. */
+export const oauthProviders = ["google"] as const;
+export type OAuthProvider = (typeof oauthProviders)[number];
+
 export const publicEnvSchema = z.object({
   NEXT_PUBLIC_APP_URL: z.url({ protocol: /^https?$/ }),
   NEXT_PUBLIC_SUPABASE_URL: z.url({ protocol: /^https?$/ }),
@@ -18,6 +22,23 @@ export const publicEnvSchema = z.object({
     (v) => v.startsWith("sb_publishable_"),
     "must be a Supabase publishable key (sb_publishable_...), not a legacy anon or secret key",
   ),
+  // Comma-separated OAuth providers configured in this Supabase project, e.g. "google".
+  // A sign-in button appears only for a provider listed here (no dead buttons).
+  NEXT_PUBLIC_AUTH_PROVIDERS: z
+    .string()
+    .optional()
+    .transform((value, ctx) => {
+      const list = (value ?? "")
+        .split(",")
+        .map((item) => item.trim())
+        .filter(Boolean);
+      for (const item of list) {
+        if (!(oauthProviders as readonly string[]).includes(item)) {
+          ctx.addIssue({ code: "custom", message: `unknown provider "${item}"` });
+        }
+      }
+      return [...new Set(list)] as OAuthProvider[];
+    }),
 });
 
 export const serverEnvSchema = publicEnvSchema

@@ -21,6 +21,39 @@ export function birthYearRange(currentYear: number) {
   return { earliest: currentYear - 100, latest: currentYear };
 }
 
+/**
+ * The age-gate declaration: country of residence, month and year of birth, and the terms.
+ * Asked at email sign-up, and on the eligibility step after Google sign-in.
+ */
+const declarationShape = {
+  residenceCountry: z.string().refine(isCountryCode, "countryRequired"),
+  birthYear: z.coerce.number<string>().int("birthMonthRequired"),
+  birthMonth: z.coerce
+    .number<string>()
+    .int()
+    .min(1, "birthMonthRequired")
+    .max(12, "birthMonthRequired"),
+  termsAccepted: z.literal(true, "termsRequired"),
+};
+
+function refineBirthMonth(
+  value: { birthYear: number; birthMonth: number },
+  ctx: z.core.$RefinementCtx,
+) {
+  const now = new Date();
+  const { earliest, latest } = birthYearRange(now.getUTCFullYear());
+  const inFuture =
+    value.birthYear > latest ||
+    (value.birthYear === latest && value.birthMonth > now.getUTCMonth() + 1);
+  if (value.birthYear < earliest || inFuture) {
+    ctx.addIssue({ code: "custom", path: ["birthYear"], message: "birthMonthRequired" });
+  }
+}
+
+export const declarationSchema = z.object(declarationShape).superRefine(refineBirthMonth);
+export type DeclarationInput = z.input<typeof declarationSchema>;
+export type DeclarationData = z.output<typeof declarationSchema>;
+
 export const signUpSchema = z
   .object({
     displayName: z.string().trim().min(1, "displayNameRequired").max(80, "displayNameTooLong"),
@@ -29,30 +62,14 @@ export const signUpSchema = z
       .string()
       .min(minPasswordLength, "passwordTooShort")
       .max(maxPasswordLength, "passwordTooLong"),
-    residenceCountry: z.string().refine(isCountryCode, "countryRequired"),
-    birthYear: z.coerce.number<string>().int("birthMonthRequired"),
-    birthMonth: z.coerce
-      .number<string>()
-      .int()
-      .min(1, "birthMonthRequired")
-      .max(12, "birthMonthRequired"),
-    termsAccepted: z.literal(true, "termsRequired"),
+    ...declarationShape,
   })
-  .superRefine((value, ctx) => {
-    const now = new Date();
-    const { earliest, latest } = birthYearRange(now.getUTCFullYear());
-    const inFuture =
-      value.birthYear > latest ||
-      (value.birthYear === latest && value.birthMonth > now.getUTCMonth() + 1);
-    if (value.birthYear < earliest || inFuture) {
-      ctx.addIssue({ code: "custom", path: ["birthYear"], message: "birthMonthRequired" });
-    }
-  });
+  .superRefine(refineBirthMonth);
 export type SignUpInput = z.input<typeof signUpSchema>;
 export type SignUpData = z.output<typeof signUpSchema>;
 
 /** `YYYY-MM`, the only form in which a birth date is ever sent or stored. */
-export function birthMonthValue(data: Pick<SignUpData, "birthYear" | "birthMonth">) {
+export function birthMonthValue(data: Pick<DeclarationData, "birthYear" | "birthMonth">) {
   return `${data.birthYear}-${String(data.birthMonth).padStart(2, "0")}`;
 }
 
@@ -128,5 +145,12 @@ export function updatePasswordErrorCode(code: string | undefined): FormErrorCode
   if (code === "session_not_found" || code === "reauthentication_needed") {
     return "recoveryExpired";
   }
+  return "unexpected";
+}
+
+/** Maps a `complete_eligibility` result that kept the account pending to a form error. */
+export function eligibilityErrorCode(result: string): FormErrorCode {
+  if (result === "terms_not_accepted") return "termsRequired";
+  if (result === "invalid_declaration") return "invalidDeclaration";
   return "unexpected";
 }

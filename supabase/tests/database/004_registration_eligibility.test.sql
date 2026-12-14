@@ -116,10 +116,10 @@ select throws_ok($$update public.user_settings set theme = 'dark'$$, '42501', nu
   'a pending user cannot change settings');
 select throws_ok($$select public.record_consent('marketing', true)$$, '42501', null,
   'a pending user cannot record consent');
-select is(public.complete_eligibility('UZ', (date_trunc('month', current_date) - interval '25 years')::date), 'ok',
+select is(public.complete_eligibility('UZ', (date_trunc('month', current_date) - interval '25 years')::date, true), 'ok',
   'the eligibility step accepts an adult');
 select ok(private.is_eligible(), 'the user is eligible after the step');
-select throws_ok($$select public.complete_eligibility('UZ', (date_trunc('month', current_date) - interval '40 years')::date)$$,
+select throws_ok($$select public.complete_eligibility('UZ', (date_trunc('month', current_date) - interval '40 years')::date, true)$$,
   '42501', null, 'the declaration can be made only once');
 reset role;
 

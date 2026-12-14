@@ -1,4 +1,4 @@
-import { ShieldAlert, UserCog } from "lucide-react";
+import { ShieldAlert } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { StatePanel } from "@/components/patterns/state-panel";
@@ -6,12 +6,14 @@ import { type EnabledLocale } from "@/modules/i18n";
 import { redirect } from "@/modules/i18n/navigation";
 import { getCurrentAccount } from "../account";
 import { signInPath } from "../routes";
+import { EligibilityForm } from "./eligibility-form";
 import { SignOutButton } from "./sign-out-button";
 
 /**
  * Server-side guard for signed-in pages: the proxy already redirects signed-out visitors, and
  * this checks again where the page renders. Accounts that have not passed the age gate see why
- * instead of the app. Postgres RLS remains the final authority on every row.
+ * instead of the app: a pending account (created by Google sign-in) gets the eligibility step,
+ * a rejected one an explanation. Postgres RLS remains the final authority on every row.
  */
 export async function AccountGate({
   locale,
@@ -25,13 +27,26 @@ export async function AccountGate({
   if (account?.eligibility === "eligible") return children;
 
   const t = await getTranslations("Auth");
-  const rejected = account?.eligibility === "rejected";
+  if (account?.eligibility === "pending") {
+    // Accounts created by Google sign-in declare here before they can use the app.
+    return (
+      <section className="mx-auto flex w-full max-w-md flex-col gap-6 rounded-xl border bg-surface p-6 text-surface-foreground shadow-card sm:p-8">
+        <header className="flex flex-col gap-1.5">
+          <h1 className="text-2xl font-semibold">{t("eligibilityTitle")}</h1>
+          <p className="text-sm text-muted-foreground">{t("eligibilityLead")}</p>
+        </header>
+        <EligibilityForm currentYear={new Date().getUTCFullYear()} />
+        <SignOutButton locale={locale} label={t("signOut")} />
+      </section>
+    );
+  }
+
   return (
     <StatePanel
       headingLevel="h1"
-      icon={rejected ? <ShieldAlert /> : <UserCog />}
-      title={rejected ? t("notEligibleTitle") : t("pendingTitle")}
-      description={rejected ? t("notEligibleBody") : t("pendingBody")}
+      icon={<ShieldAlert />}
+      title={t("notEligibleTitle")}
+      description={t("notEligibleBody")}
       action={<SignOutButton locale={locale} label={t("signOut")} />}
     />
   );

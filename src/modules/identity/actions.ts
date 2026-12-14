@@ -1,13 +1,19 @@
 "use server";
 
+import { refresh } from "next/cache";
+import { redirect as redirectExternal } from "next/navigation";
 import { publicEnv } from "@/lib/env/public";
+import type { OAuthProvider } from "@/lib/env/schema";
 import { createClient } from "@/lib/supabase/server";
 import { defaultLocale, type EnabledLocale, isEnabledLocale } from "@/modules/i18n";
 import { redirect } from "@/modules/i18n/navigation";
 import { hasRecentRecovery } from "./recovery";
-import { afterSignInPath, passwordUpdatedPath } from "./routes";
+import { afterSignInPath, oauthFailedPath, passwordUpdatedPath, signInPath } from "./routes";
 import {
   birthMonthValue,
+  type DeclarationInput,
+  declarationSchema,
+  eligibilityErrorCode,
   type ForgotPasswordInput,
   type FormErrorCode,
   forgotPasswordSchema,
@@ -43,6 +49,11 @@ function fieldErrors(issues: { path: PropertyKey[]; message: string }[]) {
 /** Where confirmation links send the browser: our token-hash handler, in the user's locale. */
 function confirmUrl(locale: EnabledLocale) {
   return new URL(`/${locale}/auth/confirm`, publicEnv.NEXT_PUBLIC_APP_URL).toString();
+}
+
+/** Where an OAuth provider returns the browser after consent, through Supabase Auth. */
+function callbackUrl(locale: EnabledLocale) {
+  return new URL(`/${locale}/auth/callback`, publicEnv.NEXT_PUBLIC_APP_URL).toString();
 }
 
 /** Where reset links send the browser: our recovery token handler, in the user's locale. */
@@ -165,6 +176,64 @@ export async function updatePassword(input: NewPasswordInput, locale: string): P
 
   await supabase.auth.signOut({ scope: "global" });
   redirect({ href: passwordUpdatedPath, locale: ui });
+  return { ok: true };
+}
+
+/**
+ * Starts OAuth sign-in or sign-up with a provider enabled for this deployment. Supabase Auth
+ * returns the provider's consent URL; the PKCE verifier stays in a cookie on this device.
+ * New accounts pass the database gate on the eligibility step (task 1.14).
+ */
+export async function signInWithProvider(provider: OAuthProvider, locale: string) {
+  const ui = localeOrDefault(locale);
+  if (!publicEnv.NEXT_PUBLIC_AUTH_PROVIDERS.includes(provider)) {
+    redirect({ href: signInPath, locale: ui });
+    return;
+  }
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider,
+    options: { redirectTo: callbackUrl(ui) },
+  });
+  if (error || !data.url) {
+    redirect({ href: oauthFailedPath, locale: ui });
+    return;
+  }
+  redirectExternal(data.url);
+}
+
+/**
+ * The eligibility step: declares country and birth month once and accepts the terms, in one
+ * database call that also records consent. The page then re-renders: an adult in a reviewed
+ * country sees the app, and a refused declaration rejects the account, and the gate shows why.
+ */
+export async function completeEligibility(
+  input: DeclarationInput,
+  locale: string,
+): Promise<FormResult> {
+  const parsed = declarationSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, fieldErrors: fieldErrors(parsed.error.issues) };
+  const ui = localeOrDefault(locale);
+
+  const supabase = await createClient();
+  const { data: result, error } = await supabase.rpc("complete_eligibility", {
+    p_country: parsed.data.residenceCountry,
+    p_birth_month: `${birthMonthValue(parsed.data)}-01`,
+    p_terms_accepted: parsed.data.termsAccepted,
+  });
+  // 42501: signed out, or the declaration was already made elsewhere. The gate shows which.
+  if (error && error.code !== "42501") return { ok: false, error: "unexpected" };
+  if (result === "ok") {
+    // Google does not carry the interface language; keep the one the step was shown in.
+    const { data: auth } = await supabase.auth.getClaims();
+    if (auth?.claims.sub) {
+      await supabase.from("user_settings").update({ ui_locale: ui }).eq("user_id", auth.claims.sub);
+    }
+  } else if (result === "terms_not_accepted" || result === "invalid_declaration") {
+    return { ok: false, error: eligibilityErrorCode(result) };
+  }
+  // The gate sits in the app layout, which a redirect to the same page would not re-render.
+  refresh();
   return { ok: true };
 }
 

@@ -15,6 +15,9 @@ export const resetPasswordPath = "/reset-password";
 export const resetLinkInvalidPath = "/reset-link-expired";
 export const passwordUpdatedPath = "/password-updated";
 
+/** Where a failed or cancelled OAuth sign-in lands. */
+export const oauthFailedPath = "/sign-in-failed";
+
 function matches(path: string, prefix: string) {
   return path === prefix || path.startsWith(`${prefix}/`);
 }

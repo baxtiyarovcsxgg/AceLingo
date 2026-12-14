@@ -97,6 +97,9 @@ jobs:
             echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL"
             echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$PUBLISHABLE_KEY"
             echo "MAILPIT_URL=$MAILPIT_URL"
+            echo "NEXT_PUBLIC_AUTH_PROVIDERS=google"
+            # The local stack's fixed secret key, for test fixtures only; the app never reads it.
+            echo "E2E_SUPABASE_SECRET_KEY=$SECRET_KEY"
           } >> "$GITHUB_ENV"
 
       - name: Build

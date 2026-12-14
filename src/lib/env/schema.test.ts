@@ -97,3 +97,22 @@ describe("public environment", () => {
     expect(Object.keys(env).every((k) => k.startsWith("NEXT_PUBLIC_"))).toBe(true);
   });
 });
+
+describe("OAuth providers", () => {
+  it("defaults to none", () => {
+    expect(parsePublicEnv(valid).NEXT_PUBLIC_AUTH_PROVIDERS).toEqual([]);
+  });
+
+  it("parses a comma-separated list without duplicates", () => {
+    expect(
+      parsePublicEnv({ ...valid, NEXT_PUBLIC_AUTH_PROVIDERS: " google, google " })
+        .NEXT_PUBLIC_AUTH_PROVIDERS,
+    ).toEqual(["google"]);
+  });
+
+  it("rejects an unknown provider", () => {
+    expect(
+      issues(() => parsePublicEnv({ ...valid, NEXT_PUBLIC_AUTH_PROVIDERS: "google,myspace" })),
+    ).toEqual(['NEXT_PUBLIC_AUTH_PROVIDERS: unknown provider "myspace"']);
+  });
+});

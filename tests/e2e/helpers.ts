@@ -41,13 +41,17 @@ export function recoveryLink(email: string) {
   return emailLink(email, "auth/recovery");
 }
 
+/** Waits until React owns every submit button, so typed values and clicks are not lost. */
 export async function waitForHydration(page: Page) {
   await expect
     .poll(() =>
       page
         .locator("form button[type=submit]")
-        .first()
-        .evaluate((el) => Object.keys(el).some((key) => key.startsWith("__reactProps$"))),
+        .evaluateAll(
+          (buttons) =>
+            buttons.length > 0 &&
+            buttons.every((el) => Object.keys(el).some((key) => key.startsWith("__reactProps$"))),
+        ),
     )
     .toBe(true);
 }
@@ -114,4 +118,27 @@ export async function expireAccessToken(context: BrowserContext) {
   await context.addCookies(
     pieces.map((value, i) => ({ ...chunks[0]!, name: `${base}.${i}`, value })),
   );
+}
+
+/**
+ * Creates an account the way Google sign-in does: provider `google`, no age declaration, so it
+ * waits on the eligibility step. Uses the local stack's secret key through the Auth admin API
+ * (tests only; the app never holds this key). A password lets the test sign in without Google.
+ */
+export async function createPendingAccount(email: string, password = PASSWORD) {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "http://127.0.0.1:54321";
+  const key = process.env.E2E_SUPABASE_SECRET_KEY;
+  if (!key) throw new Error("E2E_SUPABASE_SECRET_KEY is not set (see README, end-to-end tests)");
+  const response = await fetch(`${url}/auth/v1/admin/users`, {
+    method: "POST",
+    headers: { apikey: key, authorization: `Bearer ${key}`, "content-type": "application/json" },
+    body: JSON.stringify({
+      email,
+      password,
+      email_confirm: true,
+      app_metadata: { provider: "google", providers: ["google"] },
+      user_metadata: { full_name: "Gulnora G." },
+    }),
+  });
+  expect(response.status, await response.clone().text()).toBe(200);
 }

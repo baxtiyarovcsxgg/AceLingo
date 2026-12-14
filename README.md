@@ -34,11 +34,25 @@ pnpm dev
 | `pnpm format` / `pnpm format:check` | Prettier                                                        |
 | `pnpm test`                         | Unit tests (Vitest)                                             |
 | `pnpm check`                        | Everything above except the build                               |
+| `pnpm e2e`                          | Playwright end-to-end and accessibility tests                   |
+| `pnpm db:start` / `pnpm db:stop`    | Local Supabase in Docker (database, auth, API)                  |
+| `pnpm db:reset`                     | Rebuild the local database from `supabase/migrations`           |
+| `pnpm db:test`                      | pgTAP tests, including the security invariants                  |
+| `pnpm db:lint`                      | plpgsql_check on every database function                        |
+
+## Database
+
+The schema changes only through `supabase/migrations`. Nothing is reachable through the Data API
+until its migration grants it, and every table needs RLS, explicit `TO authenticated` policies,
+`created_at`/`updated_at` with the shared `private.set_updated_at` trigger, and indexed foreign
+keys. `supabase/tests/database/000_security_invariants.test.sql` fails CI otherwise; see
+[ADR 0013](docs/adr/0013-database-foundation.md).
 
 ## Layout
 
 ```
 docs/adr/            architecture decision records
+supabase/            local config, migrations, pgTAP tests
 src/app/             routes and layouts (presentation)
 src/components/      shared UI: ui/, layout/, patterns/
 src/modules/<name>/  one folder per domain module; other code imports only its index.ts

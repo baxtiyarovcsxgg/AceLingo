@@ -66,3 +66,37 @@ jobs:
           name: shell-screenshots
           path: test-results/**/*.png
           retention-days: 14
+
+  database:
+    name: Database migrations, security invariants, pgTAP
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Start local Supabase (database, auth, API)
+        run: pnpm db:start
+
+      - name: Reset the database from migrations
+        run: pnpm db:reset
+
+      - name: Lint database functions
+        run: pnpm db:lint
+
+      - name: pgTAP tests, including the security invariants
+        run: pnpm db:test
+
+      - name: Stop Supabase
+        if: ${{ always() }}
+        run: pnpm db:stop --no-backup

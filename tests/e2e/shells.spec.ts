@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 
 const WIDTHS = [360, 768, 1280] as const;
 const SHELLS = [
@@ -10,6 +10,20 @@ const LOCALES = [
   { locale: "en", dir: "ltr" },
   { locale: "ar", dir: "rtl" },
 ] as const;
+
+/**
+ * `page.goto` resolves on load, which can be before React has attached event handlers to
+ * server-rendered controls. Interacting earlier is lost, so wait until React owns the element.
+ */
+async function waitForHydration(control: Locator) {
+  await expect
+    .poll(() =>
+      control.evaluate((element) =>
+        Object.keys(element).some((key) => key.startsWith("__reactProps$")),
+      ),
+    )
+    .toBe(true);
+}
 
 async function noHorizontalOverflow(page: Page) {
   const overflow = await page.evaluate(
@@ -67,6 +81,7 @@ test("the mobile menu opens, traps focus, closes on Escape and restores focus", 
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/en/dashboard");
   const trigger = page.getByRole("button", { name: "Open menu" });
+  await waitForHydration(trigger);
   await trigger.focus();
   await page.keyboard.press("Enter");
 
@@ -104,7 +119,9 @@ test("planned features are not dead links", async ({ page }) => {
 test("changing the language keeps the page", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/en/dashboard");
-  await page.getByLabel("Language").selectOption("de");
+  const language = page.getByLabel("Language");
+  await waitForHydration(language);
+  await language.selectOption("de");
   await expect(page).toHaveURL(/\/de\/dashboard$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "de");
 });

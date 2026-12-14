@@ -55,7 +55,7 @@ select is((select eligibility from public.account_state), 'pending',
   'an invalid declaration stores nothing');
 reset role;
 
-select ok(not has_function_privilege('anon', 'public.complete_eligibility(text,date,boolean)', 'execute'),
+select ok(not has_function_privilege('anon', 'public.complete_eligibility(text,date,boolean,text)', 'execute'),
   'signed-out visitors cannot call the step');
 
 select * from finish();

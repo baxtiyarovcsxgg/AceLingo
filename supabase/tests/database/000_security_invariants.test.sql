@@ -174,15 +174,23 @@ select is(
   array(select name from definer_inventory order by name),
   -- expected_definers: one entry per SECURITY DEFINER function, '<signature> -> <grantees>'.
   array[
-    'complete_eligibility(text,date,boolean) -> authenticated',   -- T5 eligibility step (tasks 1.12, 1.14)
+    'accept_invitation(text) -> authenticated',             -- section 7 RPC (task 1.17)
+    'attest_student(uuid,text,text,text) -> authenticated', -- U4 attestation (task 1.17)
+    'change_member_role(uuid,org_role) -> authenticated',   -- section 7 RPC (task 1.17)
+    'complete_eligibility(text,date,boolean,text) -> authenticated', -- T5 eligibility step (tasks 1.12, 1.14, 1.17)
     'create_organization(text,text,org_type,text) -> authenticated',  -- section 7 RPC (task 1.16)
     'ensure_personal_organization() -> authenticated',     -- section 7 RPC (task 1.16)
+    'invite_member(uuid,text,org_role,integer) -> authenticated', -- section 7 RPC (task 1.17)
+    'leave_organization(uuid) -> authenticated',           -- section 7 RPC (task 1.17)
     'private.before_user_created(jsonb) -> supabase_auth_admin', -- T5 auth hook (task 1.12)
     'private.handle_new_user() -> (owner only)',          -- trigger on auth.users (task 1.11)
     'private.is_active_member(uuid,uuid,org_role[]) -> authenticated',  -- RLS helper (task 1.16)
     'private.is_platform_admin() -> authenticated',       -- RLS helper (task 1.16)
     'private.mfa_satisfied() -> authenticated',            -- MFA rule in RLS (task 1.15)
-    'record_consent(text,boolean) -> authenticated'       -- R1 (task 1.11)
+    'record_consent(text,boolean) -> authenticated',      -- R1 (task 1.11)
+    'revoke_attestation(uuid) -> authenticated',           -- U4 attestation (task 1.17)
+    'revoke_invitation(uuid) -> authenticated',            -- section 7 RPC (task 1.17)
+    'revoke_membership(uuid) -> authenticated'             -- section 7 RPC (task 1.17)
   ]::text[],
   'SECURITY DEFINER functions and their grants match the reviewed list'
 );

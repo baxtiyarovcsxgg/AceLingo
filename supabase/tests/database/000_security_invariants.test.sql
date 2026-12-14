@@ -173,7 +173,10 @@ select is_empty('select name from check_definer_search_path', 'every SECURITY DE
 select is(
   array(select name from definer_inventory order by name),
   -- expected_definers: one entry per SECURITY DEFINER function, '<signature> -> <grantees>'.
-  array[]::text[],
+  array[
+    'private.handle_new_user() -> (owner only)',          -- trigger on auth.users (task 1.11)
+    'record_consent(text,boolean) -> authenticated'       -- R1 (task 1.11)
+  ]::text[],
   'SECURITY DEFINER functions and their grants match the reviewed list'
 );
 select is_empty('select name from check_timestamps', 'every table has created_at, updated_at and set_updated_at');
@@ -243,7 +246,7 @@ select is_empty('select name from check_unsafe_views', 'a security_invoker view 
 create function public.ci_probe_fn() returns int language sql security definer as 'select 1';
 select is(array(select name from check_definer_search_path), array['ci_probe_fn()'],
   'a definer function without search_path is caught');
-select is(array(select name from definer_inventory), array['ci_probe_fn() -> (owner only)'],
+select is(array(select name from definer_inventory where name like 'ci_probe%'), array['ci_probe_fn() -> (owner only)'],
   'a new definer function appears in the inventory and is not executable by default');
 select is_empty('select name from check_public_functions', 'a new function is not executable by PUBLIC by default');
 grant execute on function public.ci_probe_fn() to public;

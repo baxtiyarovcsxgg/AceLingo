@@ -1,5 +1,11 @@
 /**
- * Public API of the `identity` module. Other modules and the app import from here only.
- * Contents arrive in the roadmap task that builds this module.
+ * Public API of the `identity` module: sign-up, sign-in, sessions and the eligibility gate.
+ * Safe to import from the proxy; UI lives in `components/` and is imported by routes directly.
  */
-export {};
+export {
+  afterSignInPath,
+  isGuestOnlyPath,
+  isProtectedPath,
+  signInPath,
+  splitLocale,
+} from "./routes";

@@ -1,0 +1,102 @@
+import { z } from "zod";
+import { isCountryCode } from "./countries";
+
+/**
+ * Form contracts shared by the browser (instant feedback) and Server Actions (the check that
+ * counts). Messages are keys under `Auth.errors` in the message catalogs.
+ */
+export const minPasswordLength = 10;
+export const maxPasswordLength = 72; // bcrypt limit used by Supabase Auth
+
+const email = z.string().trim().toLowerCase().email("emailInvalid").max(254, "emailInvalid");
+
+export const signInSchema = z.object({
+  email,
+  password: z.string().min(1, "passwordRequired").max(maxPasswordLength, "passwordTooLong"),
+});
+export type SignInInput = z.infer<typeof signInSchema>;
+
+/** Earliest and latest accepted birth years, given the current year. */
+export function birthYearRange(currentYear: number) {
+  return { earliest: currentYear - 100, latest: currentYear };
+}
+
+export const signUpSchema = z
+  .object({
+    displayName: z.string().trim().min(1, "displayNameRequired").max(80, "displayNameTooLong"),
+    email,
+    password: z
+      .string()
+      .min(minPasswordLength, "passwordTooShort")
+      .max(maxPasswordLength, "passwordTooLong"),
+    residenceCountry: z.string().refine(isCountryCode, "countryRequired"),
+    birthYear: z.coerce.number<string>().int("birthMonthRequired"),
+    birthMonth: z.coerce
+      .number<string>()
+      .int()
+      .min(1, "birthMonthRequired")
+      .max(12, "birthMonthRequired"),
+    termsAccepted: z.literal(true, "termsRequired"),
+  })
+  .superRefine((value, ctx) => {
+    const now = new Date();
+    const { earliest, latest } = birthYearRange(now.getUTCFullYear());
+    const inFuture =
+      value.birthYear > latest ||
+      (value.birthYear === latest && value.birthMonth > now.getUTCMonth() + 1);
+    if (value.birthYear < earliest || inFuture) {
+      ctx.addIssue({ code: "custom", path: ["birthYear"], message: "birthMonthRequired" });
+    }
+  });
+export type SignUpInput = z.input<typeof signUpSchema>;
+export type SignUpData = z.output<typeof signUpSchema>;
+
+/** `YYYY-MM`, the only form in which a birth date is ever sent or stored. */
+export function birthMonthValue(data: Pick<SignUpData, "birthYear" | "birthMonth">) {
+  return `${data.birthYear}-${String(data.birthMonth).padStart(2, "0")}`;
+}
+
+export const resendSchema = z.object({ email });
+
+/**
+ * Error codes a form can show. Database refusals arrive from Supabase Auth as
+ * `registration_refused:<reason>` (private.before_user_created).
+ */
+export const formErrorCodes = [
+  "invalidCredentials",
+  "emailNotConfirmed",
+  "notEligible",
+  "countryNotAvailable",
+  "belowConsentAge",
+  "invalidDeclaration",
+  "termsRequired",
+  "weakPassword",
+  "rateLimited",
+  "unexpected",
+] as const;
+export type FormErrorCode = (typeof formErrorCodes)[number];
+
+export function signUpErrorCode(message: string | undefined, code?: string): FormErrorCode {
+  switch (message) {
+    case "registration_refused:country_not_reviewed":
+      return "countryNotAvailable";
+    case "registration_refused:below_consent_age":
+      return "belowConsentAge";
+    case "registration_refused:invalid_declaration":
+      return "invalidDeclaration";
+    case "registration_refused:terms_not_accepted":
+      return "termsRequired";
+  }
+  if (code === "weak_password") return "weakPassword";
+  if (code === "over_request_rate_limit" || code === "over_email_send_rate_limit") {
+    return "rateLimited";
+  }
+  return "unexpected";
+}
+
+export function signInErrorCode(code: string | undefined): FormErrorCode {
+  if (code === "invalid_credentials") return "invalidCredentials";
+  if (code === "email_not_confirmed") return "emailNotConfirmed";
+  if (code === "over_request_rate_limit") return "rateLimited";
+  return "unexpected";
+}

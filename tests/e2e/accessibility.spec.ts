@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
+import { USER_STATE } from "./helpers";
 
 const PAGES = [
   "/en/dev/tokens",
@@ -10,33 +11,55 @@ const PAGES = [
   "/ar",
   "/ja",
   "/en/sign-in",
-  "/en/dashboard",
-  "/ar/dashboard",
+  "/en/sign-up",
+  "/ar/sign-up",
+  "/en/link-expired",
 ];
+/** Pages that need a signed-in user. */
+const APP_PAGES = ["/en/dashboard", "/ar/dashboard"];
 const SCHEMES = ["light", "dark"] as const;
 
-for (const path of PAGES) {
-  for (const colorScheme of SCHEMES) {
-    test(`${path} has no WCAG 2.2 AA violations in ${colorScheme} mode`, async ({ page }) => {
-      await page.emulateMedia({ colorScheme });
-      await page.goto(path);
-      await expect(page.locator("html")).toHaveClass(new RegExp(`\\b${colorScheme}\\b`));
-      await page.evaluate(() => document.fonts.ready);
+async function expectNoViolations(page: Page, path: string, colorScheme: (typeof SCHEMES)[number]) {
+  await page.emulateMedia({ colorScheme });
+  await page.goto(path);
+  await expect(page).toHaveURL(new RegExp(`${path}$`));
+  await expect(page.locator("html")).toHaveClass(new RegExp(`\\b${colorScheme}\\b`));
+  await page.evaluate(() => document.fonts.ready);
 
-      const results = await new AxeBuilder({ page })
-        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-        .analyze();
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
 
-      expect(
-        results.violations.map((v) => ({
-          id: v.id,
-          help: v.help,
-          targets: v.nodes.map((n) => n.target.join(" ")),
-        })),
-      ).toEqual([]);
-    });
-  }
+  expect(
+    results.violations.map((v) => ({
+      id: v.id,
+      help: v.help,
+      targets: v.nodes.map((n) => n.target.join(" ")),
+    })),
+  ).toEqual([]);
 }
+
+test.describe("signed out", () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+  for (const path of PAGES) {
+    for (const colorScheme of SCHEMES) {
+      test(`${path} has no WCAG 2.2 AA violations in ${colorScheme} mode`, async ({ page }) => {
+        await expectNoViolations(page, path, colorScheme);
+      });
+    }
+  }
+});
+
+test.describe("signed in", () => {
+  test.use({ storageState: USER_STATE });
+  for (const path of APP_PAGES) {
+    for (const colorScheme of SCHEMES) {
+      test(`${path} has no WCAG 2.2 AA violations in ${colorScheme} mode`, async ({ page }) => {
+        await expectNoViolations(page, path, colorScheme);
+      });
+    }
+  }
+});
 
 test("keyboard focus is visible on interactive elements", async ({ page }) => {
   await page.goto("/en/dev/ui");

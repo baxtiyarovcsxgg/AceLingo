@@ -49,6 +49,32 @@ keys. `supabase/tests/database/000_security_invariants.test.sql` fails CI otherw
 [ADR 0013](docs/adr/0013-database-foundation.md). Signed-out visitors can read only the catalog
 tables ([ADR 0014](docs/adr/0014-public-catalogs.md)).
 
+## Local Supabase and end-to-end tests
+
+`pnpm db:start` runs Postgres, Auth, the API and Mailpit (the local inbox, http://127.0.0.1:54324)
+in Docker. `supabase/seed.sql` marks the database as `local` and adds a **placeholder** age rule
+for Uzbekistan, so sign-up works locally; it is not legal advice and production refuses it.
+For `pnpm build` and `pnpm e2e`, point the app at the local stack (values from
+`pnpm exec supabase status -o env`):
+
+```sh
+APP_ENV=development NEXT_PUBLIC_APP_URL=http://localhost:3100 \
+NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<PUBLISHABLE_KEY> \
+pnpm build && pnpm e2e
+```
+
+### Hosted Supabase settings (staging and production)
+
+Migrations cover the database. Also set, in the Supabase dashboard
+([ADR 0015](docs/adr/0015-email-auth-and-registration-gate.md)):
+
+- Authentication > Hooks: "Before user created" → Postgres function `private.before_user_created`.
+- Authentication > Emails: the "Confirm signup" template from `supabase/templates/confirmation.html`.
+- Authentication > Providers > Email: "Confirm email" on, minimum password length 10.
+- Authentication > URL configuration: site URL and redirect allow-list for the app's domains.
+- Staging only: `insert into private.deployment (environment) values ('staging');` and placeholder
+  `age_rules`. Production gets reviewed `age_rules` rows only.
+
 ## Layout
 
 ```

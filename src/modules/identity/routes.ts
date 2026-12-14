@@ -1,0 +1,29 @@
+/**
+ * Paths (after the locale prefix) that need a signed-in user. The proxy redirects signed-out
+ * visitors before rendering; the app layout checks again, and RLS is the final authority.
+ */
+export const protectedPrefixes = ["/dashboard"] as const;
+
+/** Paths only for signed-out visitors; signed-in users are sent to the dashboard. */
+export const guestOnlyPaths = ["/sign-in", "/sign-up"] as const;
+
+export const signInPath = "/sign-in";
+export const afterSignInPath = "/dashboard";
+
+function matches(path: string, prefix: string) {
+  return path === prefix || path.startsWith(`${prefix}/`);
+}
+
+/** Splits `/en/dashboard` into `{ locale: "en", rest: "/dashboard" }`. */
+export function splitLocale(pathname: string) {
+  const [, locale = "", ...rest] = pathname.split("/");
+  return { locale, rest: `/${rest.join("/")}`.replace(/\/$/, "") || "/" };
+}
+
+export function isProtectedPath(rest: string) {
+  return protectedPrefixes.some((prefix) => matches(rest, prefix));
+}
+
+export function isGuestOnlyPath(rest: string) {
+  return guestOnlyPaths.some((path) => rest === path);
+}

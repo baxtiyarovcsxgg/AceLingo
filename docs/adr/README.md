@@ -1,0 +1,20 @@
+# Architecture decision records
+
+One file per decision. The approved source is the "AceLingo Phase 1 architecture" document,
+revision 6 (13 December 2026). An ADR is never edited after acceptance except to change its
+status; a new ADR supersedes it instead.
+
+| ADR                                            | Decision                                                                              | Status                                         |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| [0001](0001-modular-monolith.md)               | Modular monolith in one Next.js app                                                   | Accepted                                       |
+| [0002](0002-authorization.md)                  | Roles per membership, `authorize()` plus RLS, privileged writes via audited RPCs      | Accepted                                       |
+| [0003](0003-i18n.md)                           | next-intl, locale in the URL, `dir` per locale                                        | Accepted                                       |
+| [0004](0004-interface-vs-learning-language.md) | Interface and learning language are independent                                       | Accepted                                       |
+| [0005](0005-payments.md)                       | Payment provider adapter, built in Phase 5                                            | Accepted, provider choice open                 |
+| [0006](0006-ai-providers.md)                   | AI provider adapter, built in Phase 3                                                 | Accepted                                       |
+| [0007](0007-content-versioning.md)             | Immutable content versions plus a published pointer                                   | Accepted                                       |
+| [0008](0008-hosting-region.md)                 | Supabase and Vercel in Frankfurt                                                      | Accepted, legal confirmation before production |
+| [0009](0009-proficiency-model.md)              | Framework-native proficiency levels, CEFR as comparison band                          | Accepted                                       |
+| [0010](0010-independent-teachers.md)           | A `personal` organization per independent teacher                                     | Accepted                                       |
+| [0011](0011-data-lifecycle.md)                 | Self-service export, 30-day soft delete, retention per data type                      | Accepted, amended by 0012                      |
+| [0012](0012-manual-account-deletion-first.md)  | Manual, audited account deletion until the automated purge ships before public launch | Accepted                                       |

@@ -7,8 +7,23 @@ import type { OAuthProvider } from "@/lib/env/schema";
 import { createClient } from "@/lib/supabase/server";
 import { defaultLocale, type EnabledLocale, isEnabledLocale } from "@/modules/i18n";
 import { redirect } from "@/modules/i18n/navigation";
+import { getAssurance } from "./account";
+import {
+  challengeTargets,
+  isChallengeTarget,
+  maxAuthenticators,
+  needsChallenge,
+  nextAuthenticatorName,
+  qrCodeDataUrl,
+} from "./mfa";
 import { hasRecentRecovery } from "./recovery";
-import { afterSignInPath, oauthFailedPath, passwordUpdatedPath, signInPath } from "./routes";
+import {
+  afterSignInPath,
+  mfaChallengePath,
+  oauthFailedPath,
+  passwordUpdatedPath,
+  signInPath,
+} from "./routes";
 import {
   birthMonthValue,
   type DeclarationInput,
@@ -17,6 +32,7 @@ import {
   type ForgotPasswordInput,
   type FormErrorCode,
   forgotPasswordSchema,
+  mfaErrorCode,
   type NewPasswordInput,
   newPasswordSchema,
   resendSchema,
@@ -26,6 +42,8 @@ import {
   signUpErrorCode,
   type SignUpInput,
   signUpSchema,
+  type TotpCodeInput,
+  totpCodeSchema,
   updatePasswordErrorCode,
 } from "./schemas";
 
@@ -112,7 +130,9 @@ export async function signIn(input: SignInInput, locale: string): Promise<FormRe
     return { ok: false, error: "notEligible" };
   }
 
-  redirect({ href: afterSignInPath, locale: ui });
+  // With an authenticator the session is only aal1 (and RLS hides the account) until the code.
+  const hasAuthenticator = (data.user.factors ?? []).some((factor) => factor.status === "verified");
+  redirect({ href: hasAuthenticator ? mfaChallengePath : afterSignInPath, locale: ui });
   return { ok: true };
 }
 
@@ -170,6 +190,8 @@ export async function updatePassword(input: NewPasswordInput, locale: string): P
   if (!hasRecentRecovery(auth?.claims.amr, Math.floor(Date.now() / 1000))) {
     return { ok: false, error: "recoveryExpired" };
   }
+  // A reset link proves the mailbox, not the second factor; an MFA account needs both.
+  if (needsChallenge(await getAssurance())) return { ok: false, error: "mfaRequired" };
 
   const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
   if (error) return { ok: false, error: updatePasswordErrorCode(error.code) };
@@ -233,6 +255,117 @@ export async function completeEligibility(
     return { ok: false, error: eligibilityErrorCode(result) };
   }
   // The gate sits in the app layout, which a redirect to the same page would not re-render.
+  refresh();
+  return { ok: true };
+}
+
+/**
+ * The code challenge after sign-in: checks a code from one of the user's authenticators, which
+ * raises the session to aal2, then continues to the dashboard or the password reset form.
+ */
+export async function verifyMfaCode(
+  input: TotpCodeInput & { factorId: string },
+  target: string | undefined,
+  locale: string,
+): Promise<FormResult> {
+  const parsed = totpCodeSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, fieldErrors: fieldErrors(parsed.error.issues) };
+  const ui = localeOrDefault(locale);
+
+  const assurance = await getAssurance();
+  if (!assurance.level) {
+    redirect({ href: signInPath, locale: ui });
+    return { ok: true };
+  }
+  if (!assurance.factors.some((factor) => factor.id === input.factorId)) {
+    return { ok: false, error: "unexpected" };
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.auth.mfa.challengeAndVerify({
+    factorId: input.factorId,
+    code: parsed.data.code,
+  });
+  if (error) return { ok: false, error: mfaErrorCode(error.code) };
+
+  const next = isChallengeTarget(target) ? challengeTargets[target] : afterSignInPath;
+  redirect({ href: next, locale: ui });
+  return { ok: true };
+}
+
+export type AuthenticatorSetup = { factorId: string; qrCode: string; secret: string };
+
+/**
+ * Starts adding an authenticator: drops any setup left unfinished, then asks Supabase Auth for
+ * a new TOTP secret. Nothing protects the account until the user confirms a code.
+ */
+export async function startAuthenticatorSetup(): Promise<
+  { ok: true; setup: AuthenticatorSetup } | { ok: false; error: FormErrorCode }
+> {
+  const supabase = await createClient();
+  const { data: user } = await supabase.auth.getUser();
+  if (!user.user) return { ok: false, error: "unexpected" };
+  const assurance = await getAssurance();
+  if (needsChallenge(assurance)) return { ok: false, error: "mfaRequired" };
+  if (assurance.factors.length >= maxAuthenticators) return { ok: false, error: "unexpected" };
+
+  const totp = (user.user.factors ?? []).filter((factor) => factor.factor_type === "totp");
+  for (const factor of totp.filter((f) => f.status !== "verified")) {
+    await supabase.auth.mfa.unenroll({ factorId: factor.id });
+  }
+  const verifiedNames = totp
+    .filter((f) => f.status === "verified")
+    .map((f) => f.friendly_name ?? "");
+  const { data, error } = await supabase.auth.mfa.enroll({
+    factorType: "totp",
+    friendlyName: nextAuthenticatorName(verifiedNames, "totp"),
+    issuer: "AceLingo",
+  });
+  if (error || !data) return { ok: false, error: mfaErrorCode(error?.code) };
+  return {
+    ok: true,
+    setup: {
+      factorId: data.id,
+      qrCode: qrCodeDataUrl(data.totp.qr_code),
+      secret: data.totp.secret,
+    },
+  };
+}
+
+/** Finishes adding an authenticator with its first code; the session becomes aal2. */
+export async function confirmAuthenticatorSetup(
+  input: TotpCodeInput & { factorId: string },
+): Promise<FormResult> {
+  const parsed = totpCodeSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, fieldErrors: fieldErrors(parsed.error.issues) };
+  const supabase = await createClient();
+  const { error } = await supabase.auth.mfa.challengeAndVerify({
+    factorId: input.factorId,
+    code: parsed.data.code,
+  });
+  if (error) return { ok: false, error: mfaErrorCode(error.code) };
+  refresh();
+  return { ok: true };
+}
+
+/** Removes an authenticator. Supabase Auth requires an aal2 session for a verified factor. */
+export async function removeAuthenticator(factorId: string, locale: string): Promise<FormResult> {
+  const assurance = await getAssurance();
+  if (assurance.level !== "aal2") return { ok: false, error: "mfaRequired" };
+  if (!assurance.factors.some((factor) => factor.id === factorId)) {
+    return { ok: false, error: "unexpected" };
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.auth.mfa.unenroll({ factorId });
+  if (error) return { ok: false, error: mfaErrorCode(error.code) };
+  // Auth ties aal2 to the factor that unlocked the session. Removing that factor drops the
+  // session to aal1, so a remaining authenticator must confirm before anything else.
+  await supabase.auth.refreshSession();
+  if (needsChallenge(await getAssurance())) {
+    redirect({
+      href: { pathname: mfaChallengePath, query: { next: "security" } },
+      locale: localeOrDefault(locale),
+    });
+  }
   refresh();
   return { ok: true };
 }

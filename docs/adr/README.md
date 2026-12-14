@@ -23,3 +23,4 @@ status; a new ADR supersedes it instead.
 | [0015](0015-email-auth-and-registration-gate.md) | Cookie sessions refreshed in the proxy, token-hash email links, one database gate for every sign-up | Accepted, amended by 0017                      |
 | [0016](0016-password-reset.md)                   | One-time reset link, email-proof session required, every session signed out after the change        | Accepted                                       |
 | [0017](0017-google-sign-in.md)                   | Google sign-in with PKCE; buttons only for configured providers; one atomic eligibility step        | Accepted                                       |
+| [0018](0018-totp-mfa.md)                         | Optional TOTP MFA enforced in RLS; backup authenticator and manual admin reset as recovery          | Accepted                                       |

@@ -177,6 +177,7 @@ select is(
     'complete_eligibility(text,date,boolean) -> authenticated',   -- T5 eligibility step (tasks 1.12, 1.14)
     'private.before_user_created(jsonb) -> supabase_auth_admin', -- T5 auth hook (task 1.12)
     'private.handle_new_user() -> (owner only)',          -- trigger on auth.users (task 1.11)
+    'private.mfa_satisfied() -> authenticated',            -- MFA rule in RLS (task 1.15)
     'record_consent(text,boolean) -> authenticated'       -- R1 (task 1.11)
   ]::text[],
   'SECURITY DEFINER functions and their grants match the reviewed list'

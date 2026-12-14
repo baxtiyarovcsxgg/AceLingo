@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { type EnabledLocale } from "@/modules/i18n";
 import { redirect } from "@/modules/i18n/navigation";
-import { hasRecoverySession } from "../account";
-import { resetLinkInvalidPath } from "../routes";
+import { getAssurance, hasRecoverySession } from "../account";
+import { needsChallenge } from "../mfa";
+import { mfaChallengePath, resetLinkInvalidPath } from "../routes";
 
 /**
  * Shows its children only in a session that an email link opened within the last hour. Anyone
@@ -17,5 +18,9 @@ export async function RecoveryGate({
   children: ReactNode;
 }) {
   if (!(await hasRecoverySession())) redirect({ href: resetLinkInvalidPath, locale });
+  // The link proves the mailbox; an account with an authenticator also passes the code first.
+  if (needsChallenge(await getAssurance())) {
+    redirect({ href: { pathname: mfaChallengePath, query: { next: "reset" } }, locale });
+  }
   return children;
 }

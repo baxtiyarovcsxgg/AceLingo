@@ -8,6 +8,7 @@ import {
   type LucideIcon,
   Route,
   Settings,
+  ShieldCheck,
   SpellCheck,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -16,16 +17,24 @@ import { cn } from "@/lib/utils";
 import { Link, usePathname } from "@/modules/i18n/navigation";
 
 type NavKey =
-  "dashboard" | "languages" | "learningPath" | "courses" | "vocabulary" | "progress" | "settings";
+  | "dashboard"
+  | "languages"
+  | "learningPath"
+  | "courses"
+  | "vocabulary"
+  | "progress"
+  | "security"
+  | "settings";
 
 // Items without `href` are planned but not built: shown as "Soon", never as dead links.
-const ITEMS: Array<{ key: NavKey; Icon: LucideIcon; href?: "/dashboard" }> = [
+const ITEMS: Array<{ key: NavKey; Icon: LucideIcon; href?: "/dashboard" | "/security" }> = [
   { key: "dashboard", Icon: LayoutDashboard, href: "/dashboard" },
   { key: "languages", Icon: Languages },
   { key: "learningPath", Icon: Route },
   { key: "courses", Icon: BookOpen },
   { key: "vocabulary", Icon: SpellCheck },
   { key: "progress", Icon: ChartNoAxesColumn },
+  { key: "security", Icon: ShieldCheck, href: "/security" },
   { key: "settings", Icon: Settings },
 ];
 

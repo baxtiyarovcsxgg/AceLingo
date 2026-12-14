@@ -14,9 +14,15 @@ concurrency:
 
 jobs:
   check:
-    name: Typecheck, lint, test, build
+    name: Typecheck, lint, test, build, e2e
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    env:
+      # Placeholders only: the build needs valid shapes, not real credentials.
+      APP_ENV: development
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci_placeholder
     steps:
       - uses: actions/checkout@v5
 
@@ -36,7 +42,8 @@ jobs:
 
       - name: Build fails when an environment variable is missing
         run: |
-          if pnpm exec next build > build.log 2>&1; then
+          if env -u APP_ENV -u NEXT_PUBLIC_APP_URL -u NEXT_PUBLIC_SUPABASE_URL \
+            -u NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY pnpm exec next build > build.log 2>&1; then
             echo "::error::next build succeeded without required environment variables"
             exit 1
           fi
@@ -45,9 +52,9 @@ jobs:
 
       - name: Build
         run: pnpm build
-        env:
-          # Placeholders only: the build needs valid shapes, not real credentials.
-          APP_ENV: development
-          NEXT_PUBLIC_APP_URL: http://localhost:3000
-          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
-          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci_placeholder
+
+      - name: Install Playwright browser
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: End-to-end and accessibility tests
+        run: pnpm e2e

@@ -45,6 +45,7 @@ src/modules/<name>/  one folder per domain module; other code imports only its i
 src/lib/             shared infrastructure (Supabase clients, env, errors)
 src/adapters/        payment, AI and email provider adapters
 tests/unit/          Vitest
+tests/e2e/           Playwright
 ```
 
 Layer rules are enforced by `eslint.config.mjs` and specified by

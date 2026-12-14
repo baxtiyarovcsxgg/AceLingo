@@ -6,6 +6,9 @@ export {
   afterSignInPath,
   isGuestOnlyPath,
   isProtectedPath,
+  passwordUpdatedPath,
+  resetLinkInvalidPath,
+  resetPasswordPath,
   signInPath,
   splitLocale,
 } from "./routes";

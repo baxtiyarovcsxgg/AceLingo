@@ -70,6 +70,22 @@
     "pendingBody": "Bevor es weitergeht, brauchen wir dein Land und deinen Geburtsmonat. Dieser Schritt kommt bald.",
     "loading": "Dein Konto wird geladen…",
     "backHome": "Zur Startseite",
+    "forgotPassword": "Passwort vergessen?",
+    "forgotTitle": "Passwort zurücksetzen",
+    "forgotLead": "Gib die E-Mail-Adresse deines Kontos ein. Wir senden dir einen Link, um ein neues Passwort festzulegen.",
+    "submitResetRequest": "Link senden",
+    "backToSignIn": "Zurück zur Anmeldung",
+    "resetSentBody": "Falls {email} zu einem Konto gehört, haben wir einen Link für ein neues Passwort gesendet. Der Link funktioniert einmal, innerhalb einer Stunde.",
+    "resetTitle": "Neues Passwort festlegen",
+    "resetLead": "Nach dem Speichern wirst du auf allen Geräten abgemeldet.",
+    "newPassword": "Neues Passwort",
+    "confirmPassword": "Neues Passwort wiederholen",
+    "submitNewPassword": "Passwort speichern",
+    "requestNewLink": "Neuen Link anfordern",
+    "resetLinkInvalidTitle": "Dieser Link ist abgelaufen oder wurde bereits verwendet",
+    "resetLinkInvalidBody": "Links zum Zurücksetzen funktionieren einmal und nur eine Stunde lang. Gib deine E-Mail-Adresse ein, um einen neuen zu erhalten.",
+    "passwordUpdatedTitle": "Dein Passwort wurde geändert",
+    "passwordUpdatedBody": "Zu deiner Sicherheit haben wir dich auf allen Geräten abgemeldet. Melde dich mit deinem neuen Passwort an.",
     "errors": {
       "emailInvalid": "Gib eine gültige E-Mail-Adresse ein.",
       "passwordRequired": "Gib dein Passwort ein.",
@@ -88,7 +104,10 @@
       "invalidDeclaration": "Prüfe dein Land und deinen Geburtsmonat.",
       "weakPassword": "Wähle ein sichereres Passwort.",
       "rateLimited": "Zu viele Versuche. Warte eine Minute und versuche es erneut.",
-      "unexpected": "Etwas ist schiefgelaufen. Versuche es erneut."
+      "unexpected": "Etwas ist schiefgelaufen. Versuche es erneut.",
+      "passwordsDiffer": "Die Passwörter stimmen nicht überein.",
+      "samePassword": "Wähle ein anderes Passwort als dein aktuelles.",
+      "recoveryExpired": "Die Sitzung zum Zurücksetzen ist beendet. Fordere einen neuen Link an."
     }
   },
   "App": {

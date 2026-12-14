@@ -70,6 +70,22 @@
     "pendingBody": "We need your country and month of birth before you can continue. This step arrives soon.",
     "loading": "Loading your account…",
     "backHome": "Back to home",
+    "forgotPassword": "Forgot your password?",
+    "forgotTitle": "Reset your password",
+    "forgotLead": "Enter the email of your account and we will send you a link to choose a new password.",
+    "submitResetRequest": "Send reset link",
+    "backToSignIn": "Back to sign in",
+    "resetSentBody": "If an account uses {email}, we have sent it a link to choose a new password. The link works once, within one hour.",
+    "resetTitle": "Choose a new password",
+    "resetLead": "After you save it, you will be signed out on all your devices.",
+    "newPassword": "New password",
+    "confirmPassword": "Repeat the new password",
+    "submitNewPassword": "Save new password",
+    "requestNewLink": "Get a new link",
+    "resetLinkInvalidTitle": "This reset link has expired or was already used",
+    "resetLinkInvalidBody": "Reset links work once and only for one hour. Enter your email to get a new one.",
+    "passwordUpdatedTitle": "Your password has been changed",
+    "passwordUpdatedBody": "For your safety, we signed you out on every device. Sign in with your new password.",
     "errors": {
       "emailInvalid": "Enter a valid email address.",
       "passwordRequired": "Enter your password.",
@@ -88,7 +104,10 @@
       "invalidDeclaration": "Check your country and month of birth.",
       "weakPassword": "Choose a stronger password.",
       "rateLimited": "Too many attempts. Wait a minute and try again.",
-      "unexpected": "Something went wrong. Try again."
+      "unexpected": "Something went wrong. Try again.",
+      "passwordsDiffer": "The passwords don't match.",
+      "samePassword": "Choose a password different from your current one.",
+      "recoveryExpired": "This reset session has ended. Get a new link to try again."
     }
   },
   "App": {

@@ -6,6 +6,8 @@ import {
   signUpAndConfirm,
   uniqueEmail,
   waitForHydration,
+  expireAccessToken,
+  readSession,
 } from "./helpers";
 
 /**
@@ -108,37 +110,14 @@ test("the form explains each missing field before sending anything", async ({ pa
 test("an expired access token is refreshed by the proxy", async ({ page, context }) => {
   await signUpAndConfirm(page, uniqueEmail("refresh"));
 
-  // @supabase/ssr stores the session as base64url JSON, split into .0, .1, ... cookies.
-  const readSession = async () => {
-    const chunks = (await context.cookies())
-      .filter((c) => /^sb-[^-]+-auth-token\.\d+$/.test(c.name))
-      .sort((a, b) => a.name.localeCompare(b.name));
-    const joined = chunks.map((c) => c.value).join("");
-    const session = JSON.parse(
-      Buffer.from(joined.replace(/^base64-/, ""), "base64url").toString("utf8"),
-    ) as { access_token: string; expires_at: number };
-    return { chunks, session };
-  };
-  const before = await readSession();
+  const before = await readSession(context);
   expect(before.chunks.length, "session cookie chunks").toBeGreaterThan(0);
-
-  // Pretend the access token expired a minute ago; the refresh token is still valid.
-  const expired = { ...before.session, expires_at: Math.floor(Date.now() / 1000) - 60 };
-  const encoded = `base64-${Buffer.from(JSON.stringify(expired)).toString("base64url")}`;
-  const size = before.chunks[0]!.value.length;
-  const pieces = Array.from({ length: Math.ceil(encoded.length / size) }, (_, i) =>
-    encoded.slice(i * size, (i + 1) * size),
-  );
-  const base = before.chunks[0]!.name.replace(/\.0$/, "");
-  await context.clearCookies({ name: new RegExp(`^${base}\\.`) });
-  await context.addCookies(
-    pieces.map((value, i) => ({ ...before.chunks[0]!, name: `${base}.${i}`, value })),
-  );
+  await expireAccessToken(context);
 
   await page.goto("/en/dashboard");
   await expect(page).toHaveURL(/\/en\/dashboard$/);
   await expect(page.getByTestId("account-name")).toBeVisible();
-  const after = await readSession();
+  const after = await readSession(context);
   expect(after.session.access_token).not.toBe(before.session.access_token);
   expect(after.session.expires_at).toBeGreaterThan(Math.floor(Date.now() / 1000));
 });

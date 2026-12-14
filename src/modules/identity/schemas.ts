@@ -58,6 +58,24 @@ export function birthMonthValue(data: Pick<SignUpData, "birthYear" | "birthMonth
 
 export const resendSchema = z.object({ email });
 
+/** Asks for a password reset link. Same shape as the resend form: just the address. */
+export const forgotPasswordSchema = z.object({ email });
+export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
+
+const newPassword = z
+  .string()
+  .min(minPasswordLength, "passwordTooShort")
+  .max(maxPasswordLength, "passwordTooLong");
+
+/** The new password, typed twice so a typo can't lock the user out again. */
+export const newPasswordSchema = z
+  .object({ password: newPassword, confirm: z.string() })
+  .refine((value) => value.password === value.confirm, {
+    path: ["confirm"],
+    message: "passwordsDiffer",
+  });
+export type NewPasswordInput = z.infer<typeof newPasswordSchema>;
+
 /**
  * Error codes a form can show. Database refusals arrive from Supabase Auth as
  * `registration_refused:<reason>` (private.before_user_created).
@@ -71,6 +89,8 @@ export const formErrorCodes = [
   "invalidDeclaration",
   "termsRequired",
   "weakPassword",
+  "samePassword",
+  "recoveryExpired",
   "rateLimited",
   "unexpected",
 ] as const;
@@ -98,5 +118,15 @@ export function signInErrorCode(code: string | undefined): FormErrorCode {
   if (code === "invalid_credentials") return "invalidCredentials";
   if (code === "email_not_confirmed") return "emailNotConfirmed";
   if (code === "over_request_rate_limit") return "rateLimited";
+  return "unexpected";
+}
+
+export function updatePasswordErrorCode(code: string | undefined): FormErrorCode {
+  if (code === "same_password") return "samePassword";
+  if (code === "weak_password") return "weakPassword";
+  if (code === "over_request_rate_limit") return "rateLimited";
+  if (code === "session_not_found" || code === "reauthentication_needed") {
+    return "recoveryExpired";
+  }
   return "unexpected";
 }

@@ -70,6 +70,22 @@
     "pendingBody": "続行するには、居住国と生まれた月が必要です。このステップはまもなく追加されます。",
     "loading": "アカウントを読み込んでいます…",
     "backHome": "ホームに戻る",
+    "forgotPassword": "パスワードをお忘れですか？",
+    "forgotTitle": "パスワードの再設定",
+    "forgotLead": "アカウントのメールアドレスを入力してください。新しいパスワードを設定するためのリンクをお送りします。",
+    "submitResetRequest": "リンクを送信",
+    "backToSignIn": "ログインに戻る",
+    "resetSentBody": "{email} がアカウントに登録されている場合、新しいパスワードを設定するリンクを送信しました。リンクは1時間以内に1回だけ使えます。",
+    "resetTitle": "新しいパスワードを設定",
+    "resetLead": "保存すると、すべての端末でログアウトされます。",
+    "newPassword": "新しいパスワード",
+    "confirmPassword": "新しいパスワード（確認）",
+    "submitNewPassword": "パスワードを保存",
+    "requestNewLink": "新しいリンクを受け取る",
+    "resetLinkInvalidTitle": "この再設定リンクは期限切れか、すでに使用されています",
+    "resetLinkInvalidBody": "再設定リンクは1回だけ、1時間以内に使えます。メールアドレスを入力して新しいリンクを受け取ってください。",
+    "passwordUpdatedTitle": "パスワードを変更しました",
+    "passwordUpdatedBody": "安全のため、すべての端末でログアウトしました。新しいパスワードでログインしてください。",
     "errors": {
       "emailInvalid": "有効なメールアドレスを入力してください。",
       "passwordRequired": "パスワードを入力してください。",
@@ -88,7 +104,10 @@
       "invalidDeclaration": "国と生まれた月を確認してください。",
       "weakPassword": "より安全なパスワードを選んでください。",
       "rateLimited": "試行回数が多すぎます。1分待ってからもう一度お試しください。",
-      "unexpected": "問題が発生しました。もう一度お試しください。"
+      "unexpected": "問題が発生しました。もう一度お試しください。",
+      "passwordsDiffer": "パスワードが一致しません。",
+      "samePassword": "現在のパスワードとは異なるパスワードを設定してください。",
+      "recoveryExpired": "再設定の有効時間が終了しました。新しいリンクを受け取ってください。"
     }
   },
   "App": {

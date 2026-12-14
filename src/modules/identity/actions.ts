@@ -4,10 +4,15 @@ import { publicEnv } from "@/lib/env/public";
 import { createClient } from "@/lib/supabase/server";
 import { defaultLocale, type EnabledLocale, isEnabledLocale } from "@/modules/i18n";
 import { redirect } from "@/modules/i18n/navigation";
-import { afterSignInPath } from "./routes";
+import { hasRecentRecovery } from "./recovery";
+import { afterSignInPath, passwordUpdatedPath } from "./routes";
 import {
   birthMonthValue,
+  type ForgotPasswordInput,
   type FormErrorCode,
+  forgotPasswordSchema,
+  type NewPasswordInput,
+  newPasswordSchema,
   resendSchema,
   signInErrorCode,
   type SignInInput,
@@ -15,6 +20,7 @@ import {
   signUpErrorCode,
   type SignUpInput,
   signUpSchema,
+  updatePasswordErrorCode,
 } from "./schemas";
 
 /** What a form action reports back. Field errors are message keys under `Auth.errors`. */
@@ -37,6 +43,11 @@ function fieldErrors(issues: { path: PropertyKey[]; message: string }[]) {
 /** Where confirmation links send the browser: our token-hash handler, in the user's locale. */
 function confirmUrl(locale: EnabledLocale) {
   return new URL(`/${locale}/auth/confirm`, publicEnv.NEXT_PUBLIC_APP_URL).toString();
+}
+
+/** Where reset links send the browser: our recovery token handler, in the user's locale. */
+function recoveryUrl(locale: EnabledLocale) {
+  return new URL(`/${locale}/auth/recovery`, publicEnv.NEXT_PUBLIC_APP_URL).toString();
 }
 
 /**
@@ -110,6 +121,50 @@ export async function resendConfirmation(
   if (error?.code === "over_email_send_rate_limit" || error?.code === "over_request_rate_limit") {
     return { ok: false, error: "rateLimited" };
   }
+  return { ok: true };
+}
+
+/**
+ * Emails a one-time reset link. Always reports success unless rate limited, so the form never
+ * reveals which emails have accounts.
+ */
+export async function requestPasswordReset(
+  input: ForgotPasswordInput,
+  locale: string,
+): Promise<FormResult> {
+  const parsed = forgotPasswordSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, fieldErrors: fieldErrors(parsed.error.issues) };
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(parsed.data.email, {
+    redirectTo: recoveryUrl(localeOrDefault(locale)),
+  });
+  if (error?.code === "over_email_send_rate_limit" || error?.code === "over_request_rate_limit") {
+    return { ok: false, error: "rateLimited" };
+  }
+  return { ok: true };
+}
+
+/**
+ * Sets a new password in a session opened by a reset link, then signs the account out on every
+ * device, which also ends this recovery session: the link and the session work once. A normal
+ * session can't use this action; changing a known password belongs to settings (task 1.21).
+ */
+export async function updatePassword(input: NewPasswordInput, locale: string): Promise<FormResult> {
+  const parsed = newPasswordSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, fieldErrors: fieldErrors(parsed.error.issues) };
+  const ui = localeOrDefault(locale);
+
+  const supabase = await createClient();
+  const { data: auth } = await supabase.auth.getClaims();
+  if (!hasRecentRecovery(auth?.claims.amr, Math.floor(Date.now() / 1000))) {
+    return { ok: false, error: "recoveryExpired" };
+  }
+
+  const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
+  if (error) return { ok: false, error: updatePasswordErrorCode(error.code) };
+
+  await supabase.auth.signOut({ scope: "global" });
+  redirect({ href: passwordUpdatedPath, locale: ui });
   return { ok: true };
 }
 

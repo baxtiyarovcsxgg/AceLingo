@@ -69,8 +69,11 @@ Migrations cover the database. Also set, in the Supabase dashboard
 ([ADR 0015](docs/adr/0015-email-auth-and-registration-gate.md)):
 
 - Authentication > Hooks: "Before user created" → Postgres function `private.before_user_created`.
-- Authentication > Emails: the "Confirm signup" template from `supabase/templates/confirmation.html`.
-- Authentication > Providers > Email: "Confirm email" on, minimum password length 10.
+- Authentication > Emails: the "Confirm signup" template from `supabase/templates/confirmation.html`
+  and the "Reset password" template from `supabase/templates/recovery.html`
+  ([ADR 0016](docs/adr/0016-password-reset.md)).
+- Authentication > Providers > Email: "Confirm email" on, "Secure password change" on, minimum
+  password length 10.
 - Authentication > URL configuration: site URL and redirect allow-list for the app's domains.
 - Staging only: `insert into private.deployment (environment) values ('staging');` and placeholder
   `age_rules`. Production gets reviewed `age_rules` rows only.

@@ -70,6 +70,22 @@
     "pendingBody": "Devam etmeden önce ülkene ve doğum ayına ihtiyacımız var. Bu adım yakında geliyor.",
     "loading": "Hesabın yükleniyor…",
     "backHome": "Ana sayfaya dön",
+    "forgotPassword": "Şifrenizi mi unuttunuz?",
+    "forgotTitle": "Şifrenizi sıfırlayın",
+    "forgotLead": "Hesabınızın e-posta adresini girin, yeni bir şifre seçmeniz için bağlantı gönderelim.",
+    "submitResetRequest": "Bağlantı gönder",
+    "backToSignIn": "Girişe dön",
+    "resetSentBody": "{email} bir hesaba aitse, yeni şifre seçmek için bir bağlantı gönderdik. Bağlantı bir saat içinde bir kez çalışır.",
+    "resetTitle": "Yeni bir şifre seçin",
+    "resetLead": "Kaydettikten sonra tüm cihazlarınızda oturumunuz kapatılır.",
+    "newPassword": "Yeni şifre",
+    "confirmPassword": "Yeni şifreyi tekrarlayın",
+    "submitNewPassword": "Şifreyi kaydet",
+    "requestNewLink": "Yeni bağlantı al",
+    "resetLinkInvalidTitle": "Bu sıfırlama bağlantısının süresi doldu veya zaten kullanıldı",
+    "resetLinkInvalidBody": "Sıfırlama bağlantıları bir kez ve yalnızca bir saat çalışır. Yenisini almak için e-postanızı girin.",
+    "passwordUpdatedTitle": "Şifreniz değiştirildi",
+    "passwordUpdatedBody": "Güvenliğiniz için tüm cihazlarda oturumunuzu kapattık. Yeni şifrenizle giriş yapın.",
     "errors": {
       "emailInvalid": "Geçerli bir e-posta adresi gir.",
       "passwordRequired": "Şifreni gir.",
@@ -88,7 +104,10 @@
       "invalidDeclaration": "Ülkeni ve doğum ayını kontrol et.",
       "weakPassword": "Daha güçlü bir şifre seç.",
       "rateLimited": "Çok fazla deneme. Bir dakika bekleyip yeniden dene.",
-      "unexpected": "Bir şeyler ters gitti. Yeniden dene."
+      "unexpected": "Bir şeyler ters gitti. Yeniden dene.",
+      "passwordsDiffer": "Şifreler eşleşmiyor.",
+      "samePassword": "Mevcut şifrenizden farklı bir şifre seçin.",
+      "recoveryExpired": "Sıfırlama oturumu sona erdi. Yeni bir bağlantı alın."
     }
   },
   "App": {

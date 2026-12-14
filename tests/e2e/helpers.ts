@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { type BrowserContext, expect, type Page } from "@playwright/test";
 
 /** Shared helpers for tests that need real accounts on the local Supabase stack. */
 export const MAILPIT = process.env.MAILPIT_URL ?? "http://127.0.0.1:54324";
@@ -8,7 +8,9 @@ export function uniqueEmail(tag: string) {
   return `e2e-${tag}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.test`;
 }
 
-export async function confirmationLink(email: string) {
+/** The newest link to `path` in an email sent to `email`, read from the local Mailpit. */
+export async function emailLink(email: string, path: string) {
+  const pattern = new RegExp(`href="([^"]+${path}[^"]+)"`);
   let link: string | undefined;
   await expect
     .poll(
@@ -16,18 +18,27 @@ export async function confirmationLink(email: string) {
         const search = await fetch(
           `${MAILPIT}/api/v1/search?query=${encodeURIComponent(`to:"${email}"`)}`,
         ).then((r) => r.json() as Promise<{ messages: { ID: string }[] }>);
-        const id = search.messages[0]?.ID;
-        if (!id) return undefined;
-        const message = await fetch(`${MAILPIT}/api/v1/message/${id}`).then(
-          (r) => r.json() as Promise<{ HTML: string }>,
-        );
-        link = /href="([^"]+auth\/confirm[^"]+)"/.exec(message.HTML)?.[1]?.replaceAll("&amp;", "&");
-        return link;
+        for (const { ID } of search.messages) {
+          const message = await fetch(`${MAILPIT}/api/v1/message/${ID}`).then(
+            (r) => r.json() as Promise<{ HTML: string }>,
+          );
+          link = pattern.exec(message.HTML)?.[1]?.replaceAll("&amp;", "&");
+          if (link) return link;
+        }
+        return undefined;
       },
       { timeout: 15_000 },
     )
     .toBeTruthy();
   return link!;
+}
+
+export function confirmationLink(email: string) {
+  return emailLink(email, "auth/confirm");
+}
+
+export function recoveryLink(email: string) {
+  return emailLink(email, "auth/recovery");
 }
 
 export async function waitForHydration(page: Page) {
@@ -76,3 +87,31 @@ export async function signIn(page: Page, email: string, password = PASSWORD) {
 
 /** Storage state of a confirmed, eligible user created by auth.setup.ts. */
 export const USER_STATE = "tests/e2e/.auth/user.json";
+
+/** The Supabase session cookie: @supabase/ssr stores base64url JSON split into .0, .1, ... */
+export async function readSession(context: BrowserContext) {
+  const chunks = (await context.cookies())
+    .filter((c) => /^sb-[^-]+-auth-token\.\d+$/.test(c.name))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const joined = chunks.map((c) => c.value).join("");
+  const session = JSON.parse(
+    Buffer.from(joined.replace(/^base64-/, ""), "base64url").toString("utf8"),
+  ) as { access_token: string; expires_at: number };
+  return { chunks, session };
+}
+
+/** Pretends the access token expired a minute ago, so the next request must use the refresh token. */
+export async function expireAccessToken(context: BrowserContext) {
+  const { chunks, session } = await readSession(context);
+  const expired = { ...session, expires_at: Math.floor(Date.now() / 1000) - 60 };
+  const encoded = `base64-${Buffer.from(JSON.stringify(expired)).toString("base64url")}`;
+  const size = chunks[0]!.value.length;
+  const pieces = Array.from({ length: Math.ceil(encoded.length / size) }, (_, i) =>
+    encoded.slice(i * size, (i + 1) * size),
+  );
+  const base = chunks[0]!.name.replace(/\.0$/, "");
+  await context.clearCookies({ name: new RegExp(`^${base}\\.`) });
+  await context.addCookies(
+    pieces.map((value, i) => ({ ...chunks[0]!, name: `${base}.${i}`, value })),
+  );
+}

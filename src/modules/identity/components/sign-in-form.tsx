@@ -72,6 +72,14 @@ export function SignInForm() {
           {...form.register("password")}
         />
       </Field>
+      <p className="-mt-2 text-end text-sm">
+        <Link
+          href="/forgot-password"
+          className="font-medium text-primary underline-offset-4 hover:underline"
+        >
+          {t("forgotPassword")}
+        </Link>
+      </p>
 
       <Button type="submit" variant="brand" size="lg" disabled={pending}>
         {pending ? <Spinner aria-hidden /> : null}

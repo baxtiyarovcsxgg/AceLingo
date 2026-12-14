@@ -70,6 +70,22 @@
     "pendingBody": "Antes de continuar, precisamos do seu país e do seu mês de nascimento. Esta etapa chega em breve.",
     "loading": "Carregando sua conta…",
     "backHome": "Voltar ao início",
+    "forgotPassword": "Esqueceu a senha?",
+    "forgotTitle": "Redefinir a senha",
+    "forgotLead": "Digite o e-mail da sua conta e enviaremos um link para escolher uma nova senha.",
+    "submitResetRequest": "Enviar link",
+    "backToSignIn": "Voltar para entrar",
+    "resetSentBody": "Se {email} pertence a uma conta, enviamos um link para escolher uma nova senha. O link funciona uma vez, dentro de uma hora.",
+    "resetTitle": "Escolha uma nova senha",
+    "resetLead": "Depois de salvar, você sairá da conta em todos os dispositivos.",
+    "newPassword": "Nova senha",
+    "confirmPassword": "Repita a nova senha",
+    "submitNewPassword": "Salvar senha",
+    "requestNewLink": "Obter um novo link",
+    "resetLinkInvalidTitle": "Este link expirou ou já foi usado",
+    "resetLinkInvalidBody": "Links de redefinição funcionam uma vez e só por uma hora. Digite seu e-mail para receber um novo.",
+    "passwordUpdatedTitle": "Sua senha foi alterada",
+    "passwordUpdatedBody": "Por segurança, encerramos sua sessão em todos os dispositivos. Entre com a nova senha.",
     "errors": {
       "emailInvalid": "Digite um e-mail válido.",
       "passwordRequired": "Digite sua senha.",
@@ -88,7 +104,10 @@
       "invalidDeclaration": "Confira seu país e seu mês de nascimento.",
       "weakPassword": "Escolha uma senha mais forte.",
       "rateLimited": "Tentativas demais. Espere um minuto e tente de novo.",
-      "unexpected": "Algo deu errado. Tente de novo."
+      "unexpected": "Algo deu errado. Tente de novo.",
+      "passwordsDiffer": "As senhas não coincidem.",
+      "samePassword": "Escolha uma senha diferente da atual.",
+      "recoveryExpired": "A sessão de redefinição terminou. Peça um novo link."
     }
   },
   "App": {

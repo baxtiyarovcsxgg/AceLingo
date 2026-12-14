@@ -14,6 +14,10 @@ const PAGES = [
   "/en/sign-up",
   "/ar/sign-up",
   "/en/link-expired",
+  "/en/forgot-password",
+  "/ar/forgot-password",
+  "/en/reset-link-expired",
+  "/en/password-updated",
 ];
 /** Pages that need a signed-in user. */
 const APP_PAGES = ["/en/dashboard", "/ar/dashboard"];

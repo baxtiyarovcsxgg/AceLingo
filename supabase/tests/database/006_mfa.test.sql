@@ -63,16 +63,16 @@ select is(
       join pg_namespace n on n.oid = c.relnamespace and n.nspname = 'public'
       join pg_attribute a on a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped
      where c.relkind = 'r'
-       and (a.attname = 'user_id'
+       and (a.attname in ('user_id', 'actor_id')
             or exists (select 1 from pg_constraint k
                         where k.conrelid = c.oid and k.contype = 'f'
-                          and k.confrelid = 'auth.users'::regclass))
+                          and k.confrelid in ('auth.users'::regclass, 'public.profiles'::regclass)))
        and not exists (select 1 from pg_policy p
                         where p.polrelid = c.oid and not p.polpermissive
                           and pg_get_expr(p.polqual, p.polrelid) like '%mfa_satisfied%')
      order by 1),
   array[]::text[],
-  'every table holding user data has the restrictive MFA policy');
+  'every table holding user data (a user column or a link to a person) has the restrictive MFA policy');
 select ok(not has_function_privilege('anon', 'private.mfa_satisfied()', 'execute'),
   'signed-out visitors cannot call the MFA check');
 select ok((select prosecdef from pg_proc where oid = 'private.mfa_satisfied()'::regprocedure),

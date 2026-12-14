@@ -1,5 +1,18 @@
 /**
- * Public API of the `i18n` module. Other modules and the app import from here only.
- * Contents arrive in the roadmap task that builds this module.
+ * Public API of the `i18n` module, safe to import from the proxy.
+ *
+ * - Locale-aware Link, redirect and router hooks live in `@/modules/i18n/navigation`, a
+ *   second entry point, because they pull in server-only next-intl code.
+ * - `request.ts` is not exported at all: only the next-intl plugin loads it.
  */
-export {};
+export {
+  defaultLocale,
+  enabledLocales,
+  interfaceLocales,
+  isEnabledLocale,
+  localeDirection,
+  redirectForUnknownLocale,
+  type EnabledLocale,
+  type InterfaceLocale,
+} from "./locales";
+export { routing } from "./routing";

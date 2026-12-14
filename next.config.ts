@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
 import { parseServerEnv } from "./src/lib/env/schema";
 
 // Fail `next build` and `next dev` at once when a variable is missing or malformed,
@@ -18,4 +19,6 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+const withNextIntl = createNextIntlPlugin("./src/modules/i18n/request.ts");
+
+export default withNextIntl(nextConfig);

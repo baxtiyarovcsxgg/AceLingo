@@ -17,7 +17,7 @@ import boundaries from "eslint-plugin-boundaries";
  * repositories and adapters.
  *
  * Executable spec: tests/unit/architecture.test.ts. Change both together.
- * src/proxy.ts is added (with its own element) in task 1.6.
+ * src/proxy.ts (Next.js proxy, formerly middleware) is classified as a file, not an element.
  */
 export const boundaryElements = [
   { type: "app", pattern: "src/app", partialMatch: false },
@@ -30,9 +30,16 @@ export const boundaryElements = [
 
 // File roles inside elements. Order matters: the first exclusive match wins.
 export const boundaryFiles = [
+  { category: "proxy", pattern: "src/proxy.ts", exclusive: true },
   { category: "admin-client", pattern: "src/lib/supabase/admin.ts", exclusive: true },
   { category: "shared", pattern: "src/lib/**", exclusive: true },
-  { category: "public", pattern: "src/modules/*/index.ts", exclusive: true },
+  // A module may split its public API when one part must not be bundled with the rest
+  // (i18n: navigation pulls in server code that the proxy must not import).
+  {
+    category: "public",
+    pattern: ["src/modules/*/index.ts", "src/modules/*/navigation.ts"],
+    exclusive: true,
+  },
   { category: "ui", pattern: "src/modules/*/components/**", exclusive: true },
   { category: "actions", pattern: "src/modules/*/actions.ts", exclusive: true },
   {
@@ -55,6 +62,9 @@ const adminClient = { element: { type: "lib" }, file: { categories: "admin-clien
 export const boundaryPolicies = [
   // Only files under src/ are classified; package imports are governed by the
   // no-restricted-imports block below.
+
+  // Request entry point: locale routing and, later, session refresh.
+  { from: { file: { categories: "proxy" } }, allow: { to: [lib, mod("public"), el("types")] } },
 
   // Presentation
   {
@@ -135,7 +145,9 @@ const eslintConfig = defineConfig([
     // Domain services, policies and repositories stay framework-free so they can be unit
     // tested and reused from route handlers, Server Actions and jobs alike.
     files: ["src/modules/*/*.ts", "src/modules/*/repo/**/*.ts", "src/adapters/**/*.ts"],
-    ignores: ["src/modules/*/actions.ts", "src/modules/*/index.ts"],
+    // The i18n module is the framework binding for next-intl (routing, request config),
+    // so it is exempt.
+    ignores: ["src/modules/*/actions.ts", "src/modules/*/index.ts", "src/modules/i18n/**"],
     rules: {
       "no-restricted-imports": [
         "error",

@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const PAGES = ["/dev/tokens", "/dev/typography", "/dev/ui"];
+const PAGES = ["/en/dev/tokens", "/en/dev/typography", "/en/dev/ui"];
 const SCHEMES = ["light", "dark"] as const;
 
 for (const path of PAGES) {
@@ -28,7 +28,7 @@ for (const path of PAGES) {
 }
 
 test("keyboard focus is visible on interactive elements", async ({ page }) => {
-  await page.goto("/dev/ui");
+  await page.goto("/en/dev/ui");
   const button = page.getByRole("button", { name: "Primary", exact: true });
   await button.focus();
   await page.keyboard.press("Shift+Tab");

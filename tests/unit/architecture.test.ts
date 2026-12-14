@@ -71,7 +71,9 @@ const cases: Array<[string, string, boolean]> = [
   ["src/modules/identity/repo.ts", "@/modules/identity/service", true],
   ["src/modules/identity/service.ts", "@/modules/identity", false],
 
-  // Modules talk to each other only through index.ts.
+  // Modules talk to each other only through index.ts (or a navigation.ts entry point).
+  ["src/app/page.tsx", "@/modules/identity/navigation", true],
+  ["src/modules/organizations/service.ts", "@/modules/identity/navigation", true],
   ["src/modules/identity/service.ts", "@/modules/organizations", true],
   ["src/modules/identity/service.ts", "@/modules/organizations/service", false],
 
@@ -81,6 +83,12 @@ const cases: Array<[string, string, boolean]> = [
   ["src/lib/logger.ts", "@/lib/supabase/admin", false],
   ["src/lib/supabase/admin.ts", "@/lib/env", true],
   ["src/adapters/ai.ts", "@/modules/identity", false],
+
+  // The proxy reaches modules through their public API only.
+  ["src/proxy.ts", "@/modules/identity", true],
+  ["src/proxy.ts", "@/modules/identity/service", false],
+  ["src/proxy.ts", "@/lib/env", true],
+  ["src/proxy.ts", "@/lib/supabase/admin", false],
 
   // Domain code stays framework-free; packages like zod are fine.
   ["src/modules/identity/service.ts", "react", false],

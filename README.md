@@ -10,6 +10,18 @@ decisions are in [`docs/adr`](docs/adr/README.md).
 - Node.js 22 or newer (`.nvmrc`)
 - pnpm 10 (`corepack enable`)
 
+## Setup
+
+```sh
+cp .env.example .env.local   # then fill in the values
+pnpm install
+pnpm dev
+```
+
+`pnpm dev` and `pnpm build` stop with a list of missing or malformed variables until
+`.env.local` is complete. The contract lives in `src/lib/env/schema.ts`; server code reads
+`serverEnv` from `@/lib/env/server`, client code reads `publicEnv` from `@/lib/env/public`.
+
 ## Commands
 
 | Command                             | What it does                                                    |

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ThemeProvider } from "@/components/theme/theme-provider";
+import { fontVariables } from "./fonts";
 import "./globals.css";
 
-// Fonts (task 1.4) and locale-aware `lang`/`dir` (tasks 1.6-1.7) replace these placeholders.
+// Locale-aware `lang`/`dir` (tasks 1.6-1.7) replace these placeholders.
 export const metadata: Metadata = {
   title: "AceLingo",
 };
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     // next-themes sets the theme class on <html> before hydration.
-    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+    <html lang="en" className={`${fontVariables} h-full antialiased`} suppressHydrationWarning>
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <ThemeProvider>{children}</ThemeProvider>
       </body>

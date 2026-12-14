@@ -91,7 +91,49 @@
   --shadow-color: 230 70% 2%;
 }
 
+/*
+ * Font stacks. Families come from src/app/fonts.ts as --ff-* variables. Han characters are
+ * shared by Chinese and Japanese (and appear in Korean), so the CJK order follows the language
+ * of the text: <span lang="ja"> renders kanji with Japanese glyph shapes.
+ *
+ * Custom properties resolve where they are declared, so the stacks are re-declared on every
+ * element that sets `lang`, and `[lang]` re-applies font-family (see @layer base).
+ */
+:root {
+  --font-cjk: var(--ff-zh), var(--ff-ja), var(--ff-ko);
+}
+
+:lang(ja) {
+  --font-cjk: var(--ff-ja), var(--ff-zh), var(--ff-ko);
+}
+
+:lang(ko) {
+  --font-cjk: var(--ff-ko), var(--ff-ja), var(--ff-zh);
+}
+
+:lang(zh) {
+  --font-cjk: var(--ff-zh), var(--ff-ja), var(--ff-ko);
+}
+
+:root,
+[lang] {
+  --font-stack:
+    var(--ff-text), var(--ff-arabic), var(--font-cjk), ui-sans-serif, system-ui, sans-serif;
+  --font-display-stack: var(--ff-display), var(--font-stack);
+}
+
+/* Wide display letterforms do not exist for these scripts; use the text face instead. */
+:lang(ar),
+:lang(ja),
+:lang(ko),
+:lang(zh) {
+  --font-display-stack: var(--font-stack);
+}
+
 @theme inline {
+  --font-sans: var(--font-stack);
+  --font-display: var(--font-display-stack);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
@@ -158,6 +200,28 @@
   html {
     background-color: var(--background);
     color: var(--foreground);
+    font-family: var(--font-stack);
+    text-rendering: optimizeLegibility;
+  }
+
+  :where([lang]) {
+    font-family: var(--font-stack);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display-stack);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  /* Arabic and CJK need more line height than Latin for diacritics and dense glyphs. */
+  :lang(ar),
+  :lang(ja),
+  :lang(ko),
+  :lang(zh) {
+    line-height: 1.75;
   }
 
   :focus-visible {

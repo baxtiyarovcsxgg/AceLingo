@@ -30,7 +30,7 @@ describe("redirectForUnknownLocale", () => {
   it.each([
     ["/xx", "/en"],
     ["/xx/", "/en/"],
-    ["/fr/dashboard", "/en/dashboard"],
+    ["/pl/dashboard", "/en/dashboard"],
     ["/pt-BR/settings/profile", "/en/settings/profile"],
     ["/uz-Cyrl/dashboard", "/en/dashboard"],
   ])("sends %s to %s", (from, to) => {

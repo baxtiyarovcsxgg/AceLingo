@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { hasRecentRecovery } from "./recovery";
 
 export type Eligibility = "pending" | "eligible" | "rejected";
 
@@ -29,4 +30,11 @@ export async function getCurrentAccount(): Promise<CurrentAccount | null> {
     displayName: profile.display_name,
     eligibility: state.eligibility as Eligibility,
   };
+}
+
+/** True when this request's session was opened by an email link within the recovery window. */
+export async function hasRecoverySession(): Promise<boolean> {
+  const supabase = await createClient();
+  const { data: auth } = await supabase.auth.getClaims();
+  return hasRecentRecovery(auth?.claims.amr, Math.floor(Date.now() / 1000));
 }

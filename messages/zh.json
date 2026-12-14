@@ -70,6 +70,22 @@
     "pendingBody": "继续之前，我们需要你的国家和出生月份。这一步即将上线。",
     "loading": "正在加载你的账户…",
     "backHome": "返回首页",
+    "forgotPassword": "忘记密码？",
+    "forgotTitle": "重置密码",
+    "forgotLead": "请输入账户的邮箱地址，我们会发送一个用于设置新密码的链接。",
+    "submitResetRequest": "发送链接",
+    "backToSignIn": "返回登录",
+    "resetSentBody": "如果 {email} 关联了账户，我们已向其发送设置新密码的链接。该链接在一小时内只能使用一次。",
+    "resetTitle": "设置新密码",
+    "resetLead": "保存后，你将在所有设备上退出登录。",
+    "newPassword": "新密码",
+    "confirmPassword": "再次输入新密码",
+    "submitNewPassword": "保存密码",
+    "requestNewLink": "获取新链接",
+    "resetLinkInvalidTitle": "此重置链接已过期或已被使用",
+    "resetLinkInvalidBody": "重置链接只能使用一次，且仅在一小时内有效。请输入邮箱以获取新链接。",
+    "passwordUpdatedTitle": "密码已修改",
+    "passwordUpdatedBody": "为了你的安全，我们已在所有设备上退出登录。请使用新密码登录。",
     "errors": {
       "emailInvalid": "请输入有效的邮箱地址。",
       "passwordRequired": "请输入密码。",
@@ -88,7 +104,10 @@
       "invalidDeclaration": "请检查你的国家和出生月份。",
       "weakPassword": "请选择更安全的密码。",
       "rateLimited": "尝试次数过多，请等一分钟后再试。",
-      "unexpected": "出了点问题，请重试。"
+      "unexpected": "出了点问题，请重试。",
+      "passwordsDiffer": "两次输入的密码不一致。",
+      "samePassword": "请设置一个与当前密码不同的密码。",
+      "recoveryExpired": "重置会话已结束。请获取新链接后重试。"
     }
   },
   "App": {

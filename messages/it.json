@@ -70,6 +70,22 @@
     "pendingBody": "Prima di continuare ci servono il tuo paese e il mese di nascita. Questo passaggio arriverà presto.",
     "loading": "Caricamento del tuo account…",
     "backHome": "Torna alla home",
+    "forgotPassword": "Password dimenticata?",
+    "forgotTitle": "Reimposta la password",
+    "forgotLead": "Inserisci l’email del tuo account e ti invieremo un link per scegliere una nuova password.",
+    "submitResetRequest": "Invia link",
+    "backToSignIn": "Torna all’accesso",
+    "resetSentBody": "Se {email} appartiene a un account, gli abbiamo inviato un link per scegliere una nuova password. Il link funziona una volta, entro un’ora.",
+    "resetTitle": "Scegli una nuova password",
+    "resetLead": "Dopo il salvataggio uscirai dall’account su tutti i dispositivi.",
+    "newPassword": "Nuova password",
+    "confirmPassword": "Ripeti la nuova password",
+    "submitNewPassword": "Salva password",
+    "requestNewLink": "Ottieni un nuovo link",
+    "resetLinkInvalidTitle": "Questo link è scaduto o è già stato usato",
+    "resetLinkInvalidBody": "I link di reimpostazione funzionano una volta e solo per un’ora. Inserisci la tua email per riceverne uno nuovo.",
+    "passwordUpdatedTitle": "La password è stata cambiata",
+    "passwordUpdatedBody": "Per sicurezza ti abbiamo disconnesso da tutti i dispositivi. Accedi con la nuova password.",
     "errors": {
       "emailInvalid": "Inserisci un indirizzo email valido.",
       "passwordRequired": "Inserisci la password.",
@@ -88,7 +104,10 @@
       "invalidDeclaration": "Controlla il paese e il mese di nascita.",
       "weakPassword": "Scegli una password più sicura.",
       "rateLimited": "Troppi tentativi. Aspetta un minuto e riprova.",
-      "unexpected": "Qualcosa è andato storto. Riprova."
+      "unexpected": "Qualcosa è andato storto. Riprova.",
+      "passwordsDiffer": "Le password non coincidono.",
+      "samePassword": "Scegli una password diversa da quella attuale.",
+      "recoveryExpired": "La sessione di reimpostazione è terminata. Richiedi un nuovo link."
     }
   },
   "App": {

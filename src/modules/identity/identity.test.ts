@@ -1,7 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { countryCodes, countryOptions } from "./countries";
-import { isGuestOnlyPath, isProtectedPath, splitLocale } from "./routes";
-import { birthMonthValue, signInErrorCode, signUpErrorCode, signUpSchema } from "./schemas";
+import { hasRecentRecovery, recoveryWindowSeconds } from "./recovery";
+import { isGuestOnlyPath, isProtectedPath, resetPasswordPath, splitLocale } from "./routes";
+import {
+  birthMonthValue,
+  forgotPasswordSchema,
+  newPasswordSchema,
+  signInErrorCode,
+  signUpErrorCode,
+  signUpSchema,
+  updatePasswordErrorCode,
+} from "./schemas";
 
 const valid = {
   displayName: " Aziza K. ",
@@ -87,5 +96,66 @@ describe("countries", () => {
     const ru = countryOptions("ru");
     expect(ru.find((c) => c.code === "UZ")?.name).toBe("Узбекистан");
     expect(ru.length).toBe(countryCodes.length);
+  });
+});
+
+describe("password reset", () => {
+  it("requires the new password twice, identically", () => {
+    expect(
+      newPasswordSchema.safeParse({ password: "long-enough-1", confirm: "long-enough-1" }).success,
+    ).toBe(true);
+    const differ = newPasswordSchema.safeParse({ password: "long-enough-1", confirm: "other" });
+    expect(differ.success).toBe(false);
+    expect(differ.error?.issues[0]).toMatchObject({
+      path: ["confirm"],
+      message: "passwordsDiffer",
+    });
+    const short = newPasswordSchema.safeParse({ password: "short", confirm: "short" });
+    expect(short.error?.issues[0]?.message).toBe("passwordTooShort");
+  });
+
+  it("normalises the reset email", () => {
+    expect(forgotPasswordSchema.parse({ email: "  Aziza@Example.COM " }).email).toBe(
+      "aziza@example.com",
+    );
+    expect(forgotPasswordSchema.safeParse({ email: "nope" }).success).toBe(false);
+  });
+
+  it("maps Supabase errors from updateUser", () => {
+    expect(updatePasswordErrorCode("same_password")).toBe("samePassword");
+    expect(updatePasswordErrorCode("weak_password")).toBe("weakPassword");
+    expect(updatePasswordErrorCode("session_not_found")).toBe("recoveryExpired");
+    expect(updatePasswordErrorCode("reauthentication_needed")).toBe("recoveryExpired");
+    expect(updatePasswordErrorCode(undefined)).toBe("unexpected");
+  });
+
+  it("accepts only a session opened by an email link within the last hour", () => {
+    const now = 2_000_000_000;
+    const recovery = (age: number) => [{ method: "otp", timestamp: now - age }];
+    expect(hasRecentRecovery(recovery(0), now)).toBe(true);
+    expect(hasRecentRecovery(recovery(recoveryWindowSeconds - 1), now)).toBe(true);
+    expect(hasRecentRecovery(recovery(recoveryWindowSeconds), now)).toBe(false);
+    expect(hasRecentRecovery(recovery(-3600), now)).toBe(false);
+    expect(hasRecentRecovery([{ method: "password", timestamp: now }], now)).toBe(false);
+    expect(hasRecentRecovery([{ method: "recovery", timestamp: now }], now)).toBe(true);
+    expect(hasRecentRecovery([{ method: "oauth", timestamp: now }], now)).toBe(false);
+    expect(hasRecentRecovery([{ method: "totp", timestamp: now }], now)).toBe(false);
+    expect(hasRecentRecovery(undefined, now)).toBe(false);
+    expect(hasRecentRecovery(["recovery"], now)).toBe(false);
+    expect(
+      hasRecentRecovery(
+        [
+          { method: "password", timestamp: now },
+          { method: "otp", timestamp: now - 60 },
+        ],
+        now,
+      ),
+    ).toBe(true);
+  });
+
+  it("keeps the reset form for guests and the new-password form open to recovery sessions", () => {
+    expect(isGuestOnlyPath("/forgot-password")).toBe(true);
+    expect(isGuestOnlyPath(resetPasswordPath)).toBe(false);
+    expect(isProtectedPath(resetPasswordPath)).toBe(false);
   });
 });

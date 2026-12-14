@@ -21,3 +21,4 @@ status; a new ADR supersedes it instead.
 | [0013](0013-database-foundation.md)              | Default grants revoked, private schema, shared timestamps trigger, CI security invariants           | Accepted, amended by 0014                      |
 | [0014](0014-public-catalogs.md)                  | Catalog tables are readable by signed-out visitors; framework-native level codes                    | Accepted                                       |
 | [0015](0015-email-auth-and-registration-gate.md) | Cookie sessions refreshed in the proxy, token-hash email links, one database gate for every sign-up | Accepted                                       |
+| [0016](0016-password-reset.md)                   | One-time reset link, email-proof session required, every session signed out after the change        | Accepted                                       |

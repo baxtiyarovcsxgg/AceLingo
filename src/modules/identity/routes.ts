@@ -5,10 +5,15 @@
 export const protectedPrefixes = ["/dashboard"] as const;
 
 /** Paths only for signed-out visitors; signed-in users are sent to the dashboard. */
-export const guestOnlyPaths = ["/sign-in", "/sign-up"] as const;
+export const guestOnlyPaths = ["/sign-in", "/sign-up", "/forgot-password"] as const;
 
 export const signInPath = "/sign-in";
 export const afterSignInPath = "/dashboard";
+
+/** Password reset: the form behind a reset link, its failure page and its success page. */
+export const resetPasswordPath = "/reset-password";
+export const resetLinkInvalidPath = "/reset-link-expired";
+export const passwordUpdatedPath = "/password-updated";
 
 function matches(path: string, prefix: string) {
   return path === prefix || path.startsWith(`${prefix}/`);

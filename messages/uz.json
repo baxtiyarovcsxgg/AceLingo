@@ -70,6 +70,22 @@
     "pendingBody": "Davom etishdan oldin mamlakatingiz va tugʻilgan oyingiz kerak. Bu qadam tez orada qoʻshiladi.",
     "loading": "Hisobingiz yuklanmoqda…",
     "backHome": "Bosh sahifaga",
+    "forgotPassword": "Parolni unutdingizmi?",
+    "forgotTitle": "Parolni tiklash",
+    "forgotLead": "Hisobingiz emailini kiriting, yangi parol tanlash uchun havola yuboramiz.",
+    "submitResetRequest": "Havolani yuborish",
+    "backToSignIn": "Kirishga qaytish",
+    "resetSentBody": "Agar {email} biror hisobga tegishli bo‘lsa, unga yangi parol tanlash havolasini yubordik. Havola bir soat ichida bir marta ishlaydi.",
+    "resetTitle": "Yangi parol tanlang",
+    "resetLead": "Saqlaganingizdan so‘ng barcha qurilmalarda hisobdan chiqasiz.",
+    "newPassword": "Yangi parol",
+    "confirmPassword": "Yangi parolni takrorlang",
+    "submitNewPassword": "Parolni saqlash",
+    "requestNewLink": "Yangi havola olish",
+    "resetLinkInvalidTitle": "Tiklash havolasining muddati o‘tgan yoki u allaqachon ishlatilgan",
+    "resetLinkInvalidBody": "Tiklash havolasi bir marta va faqat bir soat ishlaydi. Yangisini olish uchun emailingizni kiriting.",
+    "passwordUpdatedTitle": "Parolingiz o‘zgartirildi",
+    "passwordUpdatedBody": "Xavfsizlik uchun barcha qurilmalarda hisobdan chiqdik. Yangi parolingiz bilan kiring.",
     "errors": {
       "emailInvalid": "Toʻgʻri pochta manzilini kiriting.",
       "passwordRequired": "Parolni kiriting.",
@@ -88,7 +104,10 @@
       "invalidDeclaration": "Mamlakat va tugʻilgan oyingizni tekshiring.",
       "weakPassword": "Mustahkamroq parol tanlang.",
       "rateLimited": "Urinishlar juda koʻp. Bir daqiqa kutib, qayta urinib koʻring.",
-      "unexpected": "Nimadir xato ketdi. Qayta urinib koʻring."
+      "unexpected": "Nimadir xato ketdi. Qayta urinib koʻring.",
+      "passwordsDiffer": "Parollar mos kelmadi.",
+      "samePassword": "Joriy parolingizdan farqli parol tanlang.",
+      "recoveryExpired": "Tiklash seansi tugadi. Qayta urinish uchun yangi havola oling."
     }
   },
   "App": {

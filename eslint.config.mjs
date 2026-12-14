@@ -55,6 +55,7 @@ const adminClient = { element: { type: "lib" }, file: { categories: "admin-clien
 export const boundaryPolicies = [
   // Only files under src/ are classified; package imports are governed by the
   // no-restricted-imports block below.
+
   // Presentation
   {
     from: el("app"),
@@ -99,7 +100,7 @@ export const boundaryPolicies = [
     from: mod("repo"),
     allow: { to: [sameMod("repo"), sameMod("domain"), el("types"), lib, adminClient] },
   },
-  { from: el("lib"), allow: { to: [el("lib", "types")] } },
+  { from: el("lib"), allow: { to: [lib, el("types")] } },
   { from: el("adapters"), allow: { to: [el("adapters", "lib", "types")] } },
   { from: el("types"), allow: { to: [el("types")] } },
 

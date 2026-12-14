@@ -78,6 +78,8 @@ const cases: Array<[string, string, boolean]> = [
   // Infrastructure never depends on modules or the app.
   ["src/lib/logger.ts", "@/modules/identity", false],
   ["src/lib/logger.ts", "@/lib/env", true],
+  ["src/lib/logger.ts", "@/lib/supabase/admin", false],
+  ["src/lib/supabase/admin.ts", "@/lib/env", true],
   ["src/adapters/ai.ts", "@/modules/identity", false],
 
   // Domain code stays framework-free; packages like zod are fine.

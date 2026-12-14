@@ -46,7 +46,8 @@ The schema changes only through `supabase/migrations`. Nothing is reachable thro
 until its migration grants it, and every table needs RLS, explicit `TO authenticated` policies,
 `created_at`/`updated_at` with the shared `private.set_updated_at` trigger, and indexed foreign
 keys. `supabase/tests/database/000_security_invariants.test.sql` fails CI otherwise; see
-[ADR 0013](docs/adr/0013-database-foundation.md).
+[ADR 0013](docs/adr/0013-database-foundation.md). Signed-out visitors can read only the catalog
+tables ([ADR 0014](docs/adr/0014-public-catalogs.md)).
 
 ## Layout
 

@@ -1,6 +1,6 @@
 # 0013. Database foundation: nothing is exposed until granted
 
-- Status: Accepted
+- Status: Accepted; anon access to catalogs amended by [0014](0014-public-catalogs.md)
 - Date: 2026-12-14
 
 ## Context

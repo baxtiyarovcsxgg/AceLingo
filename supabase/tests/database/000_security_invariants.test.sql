@@ -12,11 +12,18 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
 
-select plan(28);
+select plan(30);
 
 -- ---------------------------------------------------------------------------
 -- Checks, as temporary views so Part 2 can reuse them.
 -- ---------------------------------------------------------------------------
+
+-- anon_readable: the only tables signed-out visitors may read (ADR 0014), and only with
+-- SELECT through a FOR SELECT policy. Adding a table here is a reviewed decision.
+create temp table anon_readable (name text primary key);
+insert into anon_readable values
+  ('language_frameworks'), ('language_level_coverage'), ('languages'),
+  ('proficiency_frameworks'), ('proficiency_levels'), ('ui_locales');
 
 -- Functions that belong to an extension are not ours to police.
 create temp view our_functions as
@@ -43,18 +50,24 @@ create temp view check_rls_missing as
 select name from our_relations
  where schema = 'public' and relkind in ('r', 'p') and not relrowsecurity;
 
--- 2. No policy applies to anon, either by name or through PUBLIC (a policy without TO).
+-- 2. No policy applies to PUBLIC (a policy without TO). A policy applies to anon only if it
+--    is a FOR SELECT policy on an anon_readable table.
 create temp view check_anon_policies as
 select format('%I.%I: %s', schemaname, tablename, policyname) as name
   from pg_policies
  where schemaname in ('public', 'private')
-   and roles && array['anon', 'public']::name[];
+   and (roles && array['public']::name[]
+     or (roles && array['anon']::name[]
+         and not (schemaname = 'public' and cmd = 'SELECT'
+                  and tablename in (select name from anon_readable))));
 
--- 3. anon cannot touch any table, view or column in public or private.
+-- 3. anon can only SELECT, and only from anon_readable tables.
 create temp view check_anon_table_grants as
 select name from our_relations
- where has_table_privilege('anon', oid, 'select, insert, update, delete, truncate, references, trigger')
-    or has_any_column_privilege('anon', oid, 'select, insert, update, references');
+ where has_table_privilege('anon', oid, 'insert, update, delete, truncate, references, trigger')
+    or has_any_column_privilege('anon', oid, 'insert, update, references')
+    or ((has_table_privilege('anon', oid, 'select') or has_any_column_privilege('anon', oid, 'select'))
+        and not (schema = 'public' and relkind in ('r', 'p') and name in (select name from anon_readable)));
 
 -- 4. Nothing in private is readable or writable by signed-in users or the Data API roles.
 create temp view check_private_table_grants as
@@ -151,8 +164,8 @@ select role as name
 -- ---------------------------------------------------------------------------
 
 select is_empty('select name from check_rls_missing', 'every table in public has RLS enabled');
-select is_empty('select name from check_anon_policies', 'no RLS policy applies to anon or PUBLIC');
-select is_empty('select name from check_anon_table_grants', 'anon has no table or column privileges');
+select is_empty('select name from check_anon_policies', 'no RLS policy applies to PUBLIC, or to anon beyond reading catalogs');
+select is_empty('select name from check_anon_table_grants', 'anon can only read the reviewed catalog tables');
 select is_empty('select name from check_private_table_grants', 'no API role can touch tables in private');
 select is_empty('select name from check_unsafe_views', 'every view in public is security_invoker');
 select is_empty('select name from check_public_functions', 'no function is executable by PUBLIC or anon');
@@ -203,6 +216,15 @@ create policy ci_probe_anon on public.ci_probe for select to anon using (true);
 select is(array(select name from check_anon_policies), array['public.ci_probe: ci_probe_anon'],
   'a policy for anon is caught');
 drop policy ci_probe_anon on public.ci_probe;
+
+grant insert on public.languages to anon;
+select is(array(select name from check_anon_table_grants), array['languages'],
+  'anon write access to a catalog table is caught');
+revoke insert on public.languages from anon;
+create policy ci_probe_catalog_write on public.languages for insert to anon with check (true);
+select is(array(select name from check_anon_policies), array['public.languages: ci_probe_catalog_write'],
+  'an anon policy other than FOR SELECT on a catalog is caught');
+drop policy ci_probe_catalog_write on public.languages;
 
 grant select (id) on public.ci_probe to anon;
 select is(array(select name from check_anon_table_grants), array['ci_probe'], 'a column grant to anon is caught');

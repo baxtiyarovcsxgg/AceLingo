@@ -18,4 +18,5 @@ status; a new ADR supersedes it instead.
 | [0010](0010-independent-teachers.md)           | A `personal` organization per independent teacher                                         | Accepted                                       |
 | [0011](0011-data-lifecycle.md)                 | Self-service export, 30-day soft delete, retention per data type                          | Accepted, amended by 0012                      |
 | [0012](0012-manual-account-deletion-first.md)  | Manual, audited account deletion until the automated purge ships before public launch     | Accepted                                       |
-| [0013](0013-database-foundation.md)            | Default grants revoked, private schema, shared timestamps trigger, CI security invariants | Accepted                                       |
+| [0013](0013-database-foundation.md)            | Default grants revoked, private schema, shared timestamps trigger, CI security invariants | Accepted, amended by 0014                      |
+| [0014](0014-public-catalogs.md)                | Catalog tables are readable by signed-out visitors; framework-native level codes          | Accepted                                       |

@@ -126,6 +126,46 @@ export type Database = {
         };
         Relationships: [];
       };
+      audit_logs: {
+        Row: {
+          action: string;
+          actor_id: string | null;
+          created_at: string;
+          id: number;
+          ip: unknown;
+          metadata: NonNullable<Json>;
+          org_id: string | null;
+          target_id: string | null;
+          target_type: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          action: string;
+          actor_id?: string | null;
+          created_at?: string;
+          id?: never;
+          ip?: unknown;
+          metadata?: NonNullable<Json>;
+          org_id?: string | null;
+          target_id?: string | null;
+          target_type?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          action?: string;
+          actor_id?: string | null;
+          created_at?: string;
+          id?: never;
+          ip?: unknown;
+          metadata?: NonNullable<Json>;
+          org_id?: string | null;
+          target_id?: string | null;
+          target_type?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       consent_records: {
         Row: {
           created_at: string;
@@ -273,6 +313,139 @@ export type Database = {
           updated_at?: string;
         };
         Relationships: [];
+      };
+      organization_members: {
+        Row: {
+          created_at: string;
+          expires_at: string | null;
+          id: string;
+          joined_at: string;
+          org_id: string;
+          revoked_at: string | null;
+          revoked_by: string | null;
+          role: Database["public"]["Enums"]["org_role"];
+          status: Database["public"]["Enums"]["membership_status"];
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          expires_at?: string | null;
+          id?: string;
+          joined_at?: string;
+          org_id: string;
+          revoked_at?: string | null;
+          revoked_by?: string | null;
+          role: Database["public"]["Enums"]["org_role"];
+          status?: Database["public"]["Enums"]["membership_status"];
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          expires_at?: string | null;
+          id?: string;
+          joined_at?: string;
+          org_id?: string;
+          revoked_at?: string | null;
+          revoked_by?: string | null;
+          role?: Database["public"]["Enums"]["org_role"];
+          status?: Database["public"]["Enums"]["membership_status"];
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "organization_members_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "organization_members_revoked_by_fkey";
+            columns: ["revoked_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "organization_members_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      organizations: {
+        Row: {
+          country_code: string;
+          created_at: string;
+          created_by: string | null;
+          default_ui_locale: string | null;
+          deleted_at: string | null;
+          id: string;
+          logo_path: string | null;
+          name: string;
+          personal_owner_id: string | null;
+          slug: string;
+          type: Database["public"]["Enums"]["org_type"];
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          country_code: string;
+          created_at?: string;
+          created_by?: string | null;
+          default_ui_locale?: string | null;
+          deleted_at?: string | null;
+          id?: string;
+          logo_path?: string | null;
+          name: string;
+          personal_owner_id?: string | null;
+          slug: string;
+          type: Database["public"]["Enums"]["org_type"];
+          updated_at?: string;
+        };
+        Update: {
+          country_code?: string;
+          created_at?: string;
+          created_by?: string | null;
+          default_ui_locale?: string | null;
+          deleted_at?: string | null;
+          id?: string;
+          logo_path?: string | null;
+          name?: string;
+          personal_owner_id?: string | null;
+          slug?: string;
+          type?: Database["public"]["Enums"]["org_type"];
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "organizations_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "organizations_default_ui_locale_fkey";
+            columns: ["default_ui_locale"];
+            isOneToOne: false;
+            referencedRelation: "ui_locales";
+            referencedColumns: ["code"];
+          },
+          {
+            foreignKeyName: "organizations_personal_owner_id_fkey";
+            columns: ["personal_owner_id"];
+            isOneToOne: true;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       proficiency_frameworks: {
         Row: {
@@ -468,6 +641,16 @@ export type Database = {
         Args: { p_birth_month: string; p_country: string; p_terms_accepted: boolean };
         Returns: string;
       };
+      create_organization: {
+        Args: {
+          p_country: string;
+          p_name: string;
+          p_slug: string;
+          p_type: Database["public"]["Enums"]["org_type"];
+        };
+        Returns: string;
+      };
+      ensure_personal_organization: { Args: Record<PropertyKey, never>; Returns: string };
       record_consent: {
         Args: { p_granted: boolean; p_purpose: string };
         Returns: {
@@ -490,6 +673,9 @@ export type Database = {
     };
     Enums: {
       cefr_band: "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
+      membership_status: "active" | "suspended" | "revoked" | "left";
+      org_role: "student" | "teacher" | "institution_admin";
+      org_type: "school" | "language_school" | "company" | "other" | "personal";
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -605,6 +791,9 @@ export const Constants = {
   public: {
     Enums: {
       cefr_band: ["A1", "A2", "B1", "B2", "C1", "C2"],
+      membership_status: ["active", "suspended", "revoked", "left"],
+      org_role: ["student", "teacher", "institution_admin"],
+      org_type: ["school", "language_school", "company", "other", "personal"],
     },
   },
 } as const;

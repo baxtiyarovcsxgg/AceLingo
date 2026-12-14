@@ -22,7 +22,7 @@ select plan(30);
 -- SELECT through a FOR SELECT policy. Adding a table here is a reviewed decision.
 create temp table anon_readable (name text primary key);
 insert into anon_readable values
-  ('language_frameworks'), ('language_level_coverage'), ('languages'),
+  ('age_rules'), ('language_frameworks'), ('language_level_coverage'), ('languages'),
   ('proficiency_frameworks'), ('proficiency_levels'), ('ui_locales');
 
 -- Functions that belong to an extension are not ours to police.
@@ -174,6 +174,8 @@ select is(
   array(select name from definer_inventory order by name),
   -- expected_definers: one entry per SECURITY DEFINER function, '<signature> -> <grantees>'.
   array[
+    'complete_eligibility(text,date) -> authenticated',   -- T5 eligibility step (task 1.12)
+    'private.before_user_created(jsonb) -> supabase_auth_admin', -- T5 auth hook (task 1.12)
     'private.handle_new_user() -> (owner only)',          -- trigger on auth.users (task 1.11)
     'record_consent(text,boolean) -> authenticated'       -- R1 (task 1.11)
   ]::text[],

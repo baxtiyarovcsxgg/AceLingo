@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+  <body style="font-family: system-ui, sans-serif; line-height: 1.5; color: #111">
+    <h1 style="font-size: 20px">Confirm your AceLingo account</h1>
+    <p>Open this link to confirm your email address and finish signing up:</p>
+    <p>
+      <a href="{{ .RedirectTo }}?token_hash={{ .TokenHash }}&amp;type=email">Confirm my email</a>
+    </p>
+    <p>If you did not create an AceLingo account, you can ignore this email.</p>
+  </body>
+</html>

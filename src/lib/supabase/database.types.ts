@@ -1,0 +1,607 @@
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
+
+export type Database = {
+  graphql_public: {
+    Tables: {
+      [_ in never]: never;
+    };
+    Views: {
+      [_ in never]: never;
+    };
+    Functions: {
+      graphql: {
+        Args: { extensions?: Json; operationName?: string; query?: string; variables?: Json };
+        Returns: Json;
+      };
+    };
+    Enums: {
+      [_ in never]: never;
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
+  };
+  public: {
+    Tables: {
+      account_state: {
+        Row: {
+          age_basis: string;
+          age_declared_at: string | null;
+          birth_month: string | null;
+          created_at: string;
+          deletion_requested_at: string | null;
+          deletion_scheduled_for: string | null;
+          eligibility: string;
+          eligibility_checked_at: string | null;
+          eligibility_reason: string | null;
+          onboarding_step: string;
+          residence_country: string | null;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          age_basis?: string;
+          age_declared_at?: string | null;
+          birth_month?: string | null;
+          created_at?: string;
+          deletion_requested_at?: string | null;
+          deletion_scheduled_for?: string | null;
+          eligibility?: string;
+          eligibility_checked_at?: string | null;
+          eligibility_reason?: string | null;
+          onboarding_step?: string;
+          residence_country?: string | null;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          age_basis?: string;
+          age_declared_at?: string | null;
+          birth_month?: string | null;
+          created_at?: string;
+          deletion_requested_at?: string | null;
+          deletion_scheduled_for?: string | null;
+          eligibility?: string;
+          eligibility_checked_at?: string | null;
+          eligibility_reason?: string | null;
+          onboarding_step?: string;
+          residence_country?: string | null;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "account_state_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: true;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      age_rules: {
+        Row: {
+          age_of_majority: number;
+          country_code: string;
+          created_at: string;
+          digital_consent_age: number;
+          guardian_consent_ok: boolean;
+          is_placeholder: boolean;
+          next_review_due: string;
+          reviewed_at: string;
+          reviewed_by: string;
+          school_attestation_ok: boolean;
+          source_ref: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          age_of_majority: number;
+          country_code: string;
+          created_at?: string;
+          digital_consent_age: number;
+          guardian_consent_ok?: boolean;
+          is_placeholder?: boolean;
+          next_review_due: string;
+          reviewed_at: string;
+          reviewed_by: string;
+          school_attestation_ok?: boolean;
+          source_ref: string;
+          updated_at?: string;
+        };
+        Update: {
+          age_of_majority?: number;
+          country_code?: string;
+          created_at?: string;
+          digital_consent_age?: number;
+          guardian_consent_ok?: boolean;
+          is_placeholder?: boolean;
+          next_review_due?: string;
+          reviewed_at?: string;
+          reviewed_by?: string;
+          school_attestation_ok?: boolean;
+          source_ref?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      consent_records: {
+        Row: {
+          created_at: string;
+          granted: boolean;
+          id: string;
+          policy_version: string;
+          purpose: string;
+          subject_pseudonym: string | null;
+          updated_at: string;
+          user_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          granted: boolean;
+          id?: string;
+          policy_version: string;
+          purpose: string;
+          subject_pseudonym?: string | null;
+          updated_at?: string;
+          user_id?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          granted?: boolean;
+          id?: string;
+          policy_version?: string;
+          purpose?: string;
+          subject_pseudonym?: string | null;
+          updated_at?: string;
+          user_id?: string | null;
+        };
+        Relationships: [];
+      };
+      language_frameworks: {
+        Row: {
+          created_at: string;
+          framework_code: string;
+          is_default: boolean;
+          language_code: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          framework_code: string;
+          is_default?: boolean;
+          language_code: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          framework_code?: string;
+          is_default?: boolean;
+          language_code?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "language_frameworks_framework_code_fkey";
+            columns: ["framework_code"];
+            isOneToOne: false;
+            referencedRelation: "proficiency_frameworks";
+            referencedColumns: ["code"];
+          },
+          {
+            foreignKeyName: "language_frameworks_language_code_fkey";
+            columns: ["language_code"];
+            isOneToOne: false;
+            referencedRelation: "languages";
+            referencedColumns: ["code"];
+          },
+        ];
+      };
+      language_level_coverage: {
+        Row: {
+          created_at: string;
+          framework_code: string;
+          language_code: string;
+          level_id: string;
+          status: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          framework_code: string;
+          language_code: string;
+          level_id: string;
+          status?: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          framework_code?: string;
+          language_code?: string;
+          level_id?: string;
+          status?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "language_level_coverage_framework_code_level_id_fkey";
+            columns: ["framework_code", "level_id"];
+            isOneToOne: false;
+            referencedRelation: "proficiency_levels";
+            referencedColumns: ["framework_code", "id"];
+          },
+          {
+            foreignKeyName: "language_level_coverage_language_code_framework_code_fkey";
+            columns: ["language_code", "framework_code"];
+            isOneToOne: false;
+            referencedRelation: "language_frameworks";
+            referencedColumns: ["language_code", "framework_code"];
+          },
+        ];
+      };
+      languages: {
+        Row: {
+          code: string;
+          created_at: string;
+          direction: string;
+          is_learnable: boolean;
+          name_native: string;
+          script: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          code: string;
+          created_at?: string;
+          direction: string;
+          is_learnable?: boolean;
+          name_native: string;
+          script: string;
+          updated_at?: string;
+        };
+        Update: {
+          code?: string;
+          created_at?: string;
+          direction?: string;
+          is_learnable?: boolean;
+          name_native?: string;
+          script?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      proficiency_frameworks: {
+        Row: {
+          authority_url: string | null;
+          code: string;
+          created_at: string;
+          is_active: boolean;
+          name: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          authority_url?: string | null;
+          code: string;
+          created_at?: string;
+          is_active?: boolean;
+          name: string;
+          updated_at?: string;
+        };
+        Update: {
+          authority_url?: string | null;
+          code?: string;
+          created_at?: string;
+          is_active?: boolean;
+          name?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      proficiency_levels: {
+        Row: {
+          cefr_max: Database["public"]["Enums"]["cefr_band"] | null;
+          cefr_min: Database["public"]["Enums"]["cefr_band"] | null;
+          code: string;
+          created_at: string;
+          framework_code: string;
+          id: string;
+          mapping_quality: string;
+          rank: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          cefr_max?: Database["public"]["Enums"]["cefr_band"] | null;
+          cefr_min?: Database["public"]["Enums"]["cefr_band"] | null;
+          code: string;
+          created_at?: string;
+          framework_code: string;
+          id?: string;
+          mapping_quality?: string;
+          rank: number;
+          updated_at?: string;
+        };
+        Update: {
+          cefr_max?: Database["public"]["Enums"]["cefr_band"] | null;
+          cefr_min?: Database["public"]["Enums"]["cefr_band"] | null;
+          code?: string;
+          created_at?: string;
+          framework_code?: string;
+          id?: string;
+          mapping_quality?: string;
+          rank?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "proficiency_levels_framework_code_fkey";
+            columns: ["framework_code"];
+            isOneToOne: false;
+            referencedRelation: "proficiency_frameworks";
+            referencedColumns: ["code"];
+          },
+        ];
+      };
+      profiles: {
+        Row: {
+          avatar_path: string | null;
+          created_at: string;
+          display_name: string;
+          id: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          avatar_path?: string | null;
+          created_at?: string;
+          display_name: string;
+          id: string;
+          updated_at?: string;
+        };
+        Update: {
+          avatar_path?: string | null;
+          created_at?: string;
+          display_name?: string;
+          id?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      ui_locales: {
+        Row: {
+          code: string;
+          created_at: string;
+          direction: string;
+          is_enabled: boolean;
+          name_native: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          code: string;
+          created_at?: string;
+          direction: string;
+          is_enabled?: boolean;
+          name_native: string;
+          updated_at?: string;
+        };
+        Update: {
+          code?: string;
+          created_at?: string;
+          direction?: string;
+          is_enabled?: boolean;
+          name_native?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      user_settings: {
+        Row: {
+          created_at: string;
+          daily_goal_minutes: number;
+          share_external_assessments: boolean;
+          theme: string;
+          timezone: string;
+          ui_locale: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          daily_goal_minutes?: number;
+          share_external_assessments?: boolean;
+          theme?: string;
+          timezone?: string;
+          ui_locale?: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          daily_goal_minutes?: number;
+          share_external_assessments?: boolean;
+          theme?: string;
+          timezone?: string;
+          ui_locale?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "user_settings_ui_locale_fkey";
+            columns: ["ui_locale"];
+            isOneToOne: false;
+            referencedRelation: "ui_locales";
+            referencedColumns: ["code"];
+          },
+          {
+            foreignKeyName: "user_settings_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: true;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+    };
+    Views: {
+      current_consents: {
+        Row: {
+          created_at: string;
+          granted: boolean;
+          policy_version: string;
+          purpose: string;
+          user_id: string | null;
+        };
+        ComputedFields: never;
+        Relationships: [];
+      };
+    };
+    Functions: {
+      complete_eligibility: { Args: { p_birth_month: string; p_country: string }; Returns: string };
+      record_consent: {
+        Args: { p_granted: boolean; p_purpose: string };
+        Returns: {
+          created_at: string;
+          granted: boolean;
+          id: string;
+          policy_version: string;
+          purpose: string;
+          subject_pseudonym: string | null;
+          updated_at: string;
+          user_id: string | null;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "consent_records";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+    };
+    Enums: {
+      cefr_band: "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
+  };
+};
+
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">;
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">];
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R;
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R;
+      }
+      ? R
+      : never
+    : never;
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I;
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I;
+      }
+      ? I
+      : never
+    : never;
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U;
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U;
+      }
+      ? U
+      : never
+    : never;
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    keyof DefaultSchema["Enums"] | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never) = never,
+> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+    : never;
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    keyof DefaultSchema["CompositeTypes"] | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never;
+
+export const Constants = {
+  graphql_public: {
+    Enums: {},
+  },
+  public: {
+    Enums: {
+      cefr_band: ["A1", "A2", "B1", "B2", "C1", "C2"],
+    },
+  },
+} as const;

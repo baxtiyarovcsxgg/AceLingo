@@ -1,9 +1,14 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { USER_STATE } from "./helpers";
+
+// Every page here is viewed by a signed-in user (created by auth.setup.ts).
+test.use({ storageState: USER_STATE });
 
 const WIDTHS = [360, 768, 1280] as const;
 const SHELLS = [
   { name: "marketing", path: "" },
-  { name: "auth", path: "/sign-in" },
+  // Sign-in and sign-up redirect signed-in users, so the auth shell is checked on link-expired.
+  { name: "auth", path: "/link-expired" },
   { name: "app", path: "/dashboard" },
 ] as const;
 const LOCALES = [

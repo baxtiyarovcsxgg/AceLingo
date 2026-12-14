@@ -7,11 +7,13 @@ set local search_path = extensions, public;
 
 select plan(33);
 
--- Two users, created the way Supabase Auth creates them.
+-- Two eligible users, created the way Supabase Auth creates them (the seed's placeholder UZ
+-- rule applies; eligibility itself is tested in 004).
 insert into auth.users (id, email, raw_user_meta_data) values
   ('11111111-1111-4111-8111-111111111111', 'a@example.test',
-   '{"display_name": "  Aziza K.  ", "ui_locale": "uz"}'),
-  ('22222222-2222-4222-8222-222222222222', 'b@example.test', '{"ui_locale": "xx"}');
+   '{"display_name": "  Aziza K.  ", "ui_locale": "uz", "residence_country": "UZ", "birth_month": "1990-05"}'),
+  ('22222222-2222-4222-8222-222222222222', 'b@example.test',
+   '{"ui_locale": "xx", "residence_country": "UZ", "birth_month": "1991-07"}');
 
 create temp table ids as
 select '11111111-1111-4111-8111-111111111111'::uuid as a,

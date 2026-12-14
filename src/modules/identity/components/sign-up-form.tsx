@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { MailCheck } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useId, useMemo, useState, useTransition } from "react";
+import { useId, useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { StatePanel } from "@/components/patterns/state-panel";
 import { Button } from "@/components/ui/button";
@@ -11,16 +11,15 @@ import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { Link } from "@/modules/i18n/navigation";
 import { signUp } from "../actions";
-import { countryOptions } from "../countries";
 import {
-  birthYearRange,
   type FormErrorCode,
   minPasswordLength,
   type SignUpData,
   type SignUpInput,
   signUpSchema,
 } from "../schemas";
-import { describedBy, Field, FormError, selectClassName, useErrorText } from "./form-parts";
+import { DeclarationFields } from "./declaration-fields";
+import { describedBy, Field, FormError, useErrorText } from "./form-parts";
 import { ResendConfirmation } from "./resend-confirmation";
 
 /**
@@ -50,16 +49,6 @@ export function SignUpForm({ currentYear }: { currentYear: number }) {
     },
   });
   const { errors } = form.formState;
-
-  const countries = useMemo(() => countryOptions(locale), [locale]);
-  const months = useMemo(() => {
-    const format = new Intl.DateTimeFormat(locale, { month: "long", timeZone: "UTC" });
-    return Array.from({ length: 12 }, (_, i) => format.format(Date.UTC(2000, i, 1)));
-  }, [locale]);
-  const years = useMemo(() => {
-    const { earliest, latest } = birthYearRange(currentYear);
-    return Array.from({ length: latest - earliest + 1 }, (_, i) => latest - i);
-  }, [currentYear]);
 
   const onSubmit = form.handleSubmit(() => {
     setFormError(undefined);
@@ -137,90 +126,12 @@ export function SignUpForm({ currentYear }: { currentYear: number }) {
         />
       </Field>
 
-      <Field
-        id={f("country")}
-        label={t("country")}
-        error={errorText(errors.residenceCountry?.message)}
-      >
-        <select
-          id={f("country")}
-          className={selectClassName}
-          autoComplete="country"
-          {...describedBy(f("country"), errors.residenceCountry?.message)}
-          {...form.register("residenceCountry")}
-        >
-          <option value="">{t("countryPlaceholder")}</option>
-          {countries.map((country) => (
-            <option key={country.code} value={country.code}>
-              {country.name}
-            </option>
-          ))}
-        </select>
-      </Field>
-
-      <fieldset
-        className="flex flex-col gap-1.5"
-        aria-describedby={
-          errors.birthYear || errors.birthMonth ? f("birth-error") : f("birth-hint")
-        }
-      >
-        <legend className="mb-1.5 text-sm leading-none font-medium">{t("birthMonth")}</legend>
-        <div className="grid grid-cols-2 gap-3">
-          <select
-            aria-label={t("month")}
-            className={selectClassName}
-            aria-invalid={errors.birthMonth || errors.birthYear ? true : undefined}
-            {...form.register("birthMonth")}
-          >
-            <option value="">{t("month")}</option>
-            {months.map((name, i) => (
-              <option key={name} value={String(i + 1)}>
-                {name}
-              </option>
-            ))}
-          </select>
-          <select
-            aria-label={t("year")}
-            className={selectClassName}
-            aria-invalid={errors.birthMonth || errors.birthYear ? true : undefined}
-            {...form.register("birthYear")}
-          >
-            <option value="">{t("year")}</option>
-            {years.map((year) => (
-              <option key={year} value={String(year)}>
-                {year}
-              </option>
-            ))}
-          </select>
-        </div>
-        {errors.birthYear || errors.birthMonth ? (
-          <p id={f("birth-error")} className="text-xs text-destructive">
-            {errorText(errors.birthYear?.message ?? errors.birthMonth?.message)}
-          </p>
-        ) : (
-          <p id={f("birth-hint")} className="text-xs text-muted-foreground">
-            {t("birthMonthHint")}
-          </p>
-        )}
-      </fieldset>
-
-      <div className="flex flex-col gap-1.5">
-        <label className="flex items-start gap-2 text-sm" htmlFor={f("terms")}>
-          <input
-            id={f("terms")}
-            type="checkbox"
-            className="mt-0.5 size-4 accent-primary"
-            {...describedBy(f("terms"), errors.termsAccepted?.message)}
-            {...form.register("termsAccepted")}
-          />
-          <span>{t("terms")}</span>
-        </label>
-        {errors.termsAccepted ? (
-          <p id={`${f("terms")}-error`} className="text-xs text-destructive">
-            {errorText(errors.termsAccepted.message)}
-          </p>
-        ) : null}
-      </div>
+      <DeclarationFields
+        idPrefix={id}
+        currentYear={currentYear}
+        register={(name) => form.register(name)}
+        errors={errors}
+      />
 
       <Button type="submit" variant="brand" size="lg" disabled={pending}>
         {pending ? <Spinner aria-hidden /> : null}

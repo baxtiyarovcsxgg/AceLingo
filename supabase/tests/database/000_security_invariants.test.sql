@@ -174,7 +174,7 @@ select is(
   array(select name from definer_inventory order by name),
   -- expected_definers: one entry per SECURITY DEFINER function, '<signature> -> <grantees>'.
   array[
-    'complete_eligibility(text,date) -> authenticated',   -- T5 eligibility step (task 1.12)
+    'complete_eligibility(text,date,boolean) -> authenticated',   -- T5 eligibility step (tasks 1.12, 1.14)
     'private.before_user_created(jsonb) -> supabase_auth_admin', -- T5 auth hook (task 1.12)
     'private.handle_new_user() -> (owner only)',          -- trigger on auth.users (task 1.11)
     'record_consent(text,boolean) -> authenticated'       -- R1 (task 1.11)

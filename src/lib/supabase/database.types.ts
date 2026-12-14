@@ -464,7 +464,10 @@ export type Database = {
       };
     };
     Functions: {
-      complete_eligibility: { Args: { p_birth_month: string; p_country: string }; Returns: string };
+      complete_eligibility: {
+        Args: { p_birth_month: string; p_country: string; p_terms_accepted: boolean };
+        Returns: string;
+      };
       record_consent: {
         Args: { p_granted: boolean; p_purpose: string };
         Returns: {

@@ -60,8 +60,15 @@ For `pnpm build` and `pnpm e2e`, point the app at the local stack (values from
 ```sh
 APP_ENV=development NEXT_PUBLIC_APP_URL=http://localhost:3100 \
 NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<PUBLISHABLE_KEY> \
+NEXT_PUBLIC_AUTH_PROVIDERS=google E2E_SUPABASE_SECRET_KEY=<SECRET_KEY> \
 pnpm build && pnpm e2e
 ```
+
+`E2E_SUPABASE_SECRET_KEY` is the local stack's secret key. Only the test fixtures use it, to
+create accounts the way Google sign-in does; the app never reads it. Locally, Google sign-in
+stops at Google's consent page unless `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID` and
+`SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET` name a Google OAuth client of your own
+([ADR 0017](docs/adr/0017-google-sign-in.md)).
 
 ### Hosted Supabase settings (staging and production)
 
@@ -75,6 +82,10 @@ Migrations cover the database. Also set, in the Supabase dashboard
 - Authentication > Providers > Email: "Confirm email" on, "Secure password change" on, minimum
   password length 10.
 - Authentication > URL configuration: site URL and redirect allow-list for the app's domains.
+- Authentication > Sign In / Providers > Google: on, with the Google Cloud OAuth client ID and
+  secret; in Google Cloud, the authorized redirect URI is the project's
+  `https://<ref>.supabase.co/auth/v1/callback`. Then set `NEXT_PUBLIC_AUTH_PROVIDERS=google` in
+  Vercel for that environment ([ADR 0017](docs/adr/0017-google-sign-in.md)).
 - Staging only: `insert into private.deployment (environment) values ('staging');` and placeholder
   `age_rules`. Production gets reviewed `age_rules` rows only.
 

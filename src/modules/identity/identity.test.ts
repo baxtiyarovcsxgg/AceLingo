@@ -4,6 +4,8 @@ import { hasRecentRecovery, recoveryWindowSeconds } from "./recovery";
 import { isGuestOnlyPath, isProtectedPath, resetPasswordPath, splitLocale } from "./routes";
 import {
   birthMonthValue,
+  declarationSchema,
+  eligibilityErrorCode,
   forgotPasswordSchema,
   newPasswordSchema,
   signInErrorCode,
@@ -157,5 +159,42 @@ describe("password reset", () => {
     expect(isGuestOnlyPath("/forgot-password")).toBe(true);
     expect(isGuestOnlyPath(resetPasswordPath)).toBe(false);
     expect(isProtectedPath(resetPasswordPath)).toBe(false);
+  });
+});
+
+describe("eligibility step", () => {
+  const declaration = {
+    residenceCountry: "UZ",
+    birthYear: "1990",
+    birthMonth: "5",
+    termsAccepted: true as const,
+  };
+
+  it("accepts the same declaration as sign-up", () => {
+    const data = declarationSchema.parse(declaration);
+    expect(birthMonthValue(data)).toBe("1990-05");
+  });
+
+  it("refuses a missing country, a future month and unaccepted terms", () => {
+    const year = new Date().getUTCFullYear();
+    const result = declarationSchema.safeParse({
+      residenceCountry: "",
+      birthYear: String(year + 1),
+      birthMonth: "1",
+      termsAccepted: false,
+    });
+    const messages = Object.fromEntries(
+      (result.error?.issues ?? []).map((issue) => [String(issue.path[0]), issue.message]),
+    );
+    expect(messages).toMatchObject({
+      residenceCountry: "countryRequired",
+      termsAccepted: "termsRequired",
+    });
+  });
+
+  it("maps results that keep the account pending", () => {
+    expect(eligibilityErrorCode("terms_not_accepted")).toBe("termsRequired");
+    expect(eligibilityErrorCode("invalid_declaration")).toBe("invalidDeclaration");
+    expect(eligibilityErrorCode("something_new")).toBe("unexpected");
   });
 });

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
 import { getTranslations } from "next-intl/server";
 import { SignUpForm } from "@/modules/identity/components/sign-up-form";
+import { OAuthButtons } from "@/modules/identity/components/oauth-buttons";
 import { AuthCard } from "../auth-card";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,6 +22,7 @@ export default async function SignUpPage() {
   const year = await currentYear();
   return (
     <AuthCard title={t("signUpTitle")} lead={t("signUpLead")}>
+      <OAuthButtons />
       <SignUpForm currentYear={year} />
     </AuthCard>
   );

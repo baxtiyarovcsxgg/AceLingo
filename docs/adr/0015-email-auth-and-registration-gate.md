@@ -1,6 +1,6 @@
 # 0015. Email sign-up, sessions and the registration gate
 
-- Status: Accepted
+- Status: Accepted, amended by 0017 (`complete_eligibility` takes the terms and records consent)
 - Date: 2026-12-14
 
 ## Context

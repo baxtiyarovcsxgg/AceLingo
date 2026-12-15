@@ -1,5 +1,11 @@
 import { expect, type Page, test } from "@playwright/test";
-import { createPendingAccount, signIn, uniqueEmail, waitForHydration } from "./helpers";
+import {
+  completeOnboarding,
+  createPendingAccount,
+  signIn,
+  uniqueEmail,
+  waitForHydration,
+} from "./helpers";
 
 /**
  * Google sign-in and the eligibility step. Google itself can't be reached from tests, so the
@@ -44,7 +50,9 @@ test("a failed or replayed Google return lands on a page that explains it", asyn
   await expect(page.getByRole("heading", { name: "Google sign-in didn't finish" })).toBeVisible();
 });
 
-test("a new Google account declares once, then reaches the dashboard", async ({ page }) => {
+test("a new Google account declares once, sets up, then reaches the dashboard", async ({
+  page,
+}) => {
   const email = uniqueEmail("google");
   await createPendingAccount(email);
   await signIn(page, email);
@@ -58,6 +66,8 @@ test("a new Google account declares once, then reaches the dashboard", async ({ 
   await expect(page.getByText("Accept the terms to continue.")).toBeVisible();
 
   await declare(page, "UZ");
+  await expect(page).toHaveURL(/\/en\/onboarding$/);
+  await completeOnboarding(page);
   await expect(page.getByRole("heading", { level: 1, name: "Dashboard" })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("heading", { level: 1, name: "Dashboard" })).toBeVisible();

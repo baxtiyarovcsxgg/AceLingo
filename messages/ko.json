@@ -158,5 +158,95 @@
     "settings": "설정",
     "dashboardTitle": "대시보드를 준비하고 있어요",
     "dashboardBody": "여기에 언어, 목표, 진도가 표시됩니다."
+  },
+  "Onboarding": {
+    "metaTitle": "계정 설정",
+    "stepOf": "{total}단계 중 {step}단계",
+    "continue": "계속",
+    "back": "뒤로",
+    "finish": "학습 시작하기",
+    "signOut": "로그아웃",
+    "localeTitle": "언어를 선택하세요",
+    "localeLead": "AceLingo의 메뉴와 메시지에 이 언어가 사용됩니다. 언제든지 바꿀 수 있습니다.",
+    "intentTitle": "AceLingo를 찾은 이유는 무엇인가요?",
+    "intentLead": "가장 중요한 것을 선택하세요. 나머지는 나중에 해도 됩니다.",
+    "intents": {
+      "learn": {
+        "title": "언어를 배우고 싶어요",
+        "body": "언어별 강좌, 연습, 진도."
+      },
+      "teach": {
+        "title": "혼자서 가르쳐요",
+        "body": "내 수업과 학생을 위한 개인 공간."
+      },
+      "school": {
+        "title": "학교나 팀을 운영해요",
+        "body": "기관을 만들고 교사와 학생을 초대하세요."
+      }
+    },
+    "profileTitle": "내 정보",
+    "profileLead": "교사와 같은 반 학생에게 이렇게 보입니다.",
+    "displayName": "이름",
+    "displayNameHint": "이름과 성의 첫 글자면 충분합니다.",
+    "dailyGoal": "하루 목표",
+    "dailyGoalHint": "매일 연습하고 싶은 시간입니다.",
+    "minutesPerDay": "하루 {minutes}분",
+    "roleTitle": {
+      "learn": "첫 번째 언어",
+      "teach": "나의 수업 공간",
+      "school": "나의 기관"
+    },
+    "roleLead": {
+      "learn": "시작할 언어를 선택하세요. 나중에 더 추가할 수 있습니다.",
+      "teach": "수업을 열고 학생을 초대할 수 있는 개인 공간을 만들어 드립니다.",
+      "school": "학교, 어학원 또는 회사를 추가하세요. 내가 관리자가 됩니다."
+    },
+    "languageLabel": "배울 언어",
+    "languagePlaceholder": "언어 선택",
+    "levelLabel": "내 수준",
+    "levelHint": "스스로 판단한 수준입니다. 나중에 레벨 테스트로 더 정확해질 수 있습니다.",
+    "levelUnknown": "아직 잘 모르겠어요",
+    "startTeaching": "내 공간 만들기",
+    "continueWithSchool": "대시보드로 이동",
+    "errors": {
+      "unexpected": "문제가 발생했습니다. 다시 시도해 주세요.",
+      "intentRequired": "하나를 선택하세요.",
+      "displayNameRequired": "이름을 입력하세요.",
+      "displayNameTooLong": "최대 80자까지 입력할 수 있습니다.",
+      "goalRequired": "하루 목표를 선택하세요.",
+      "languageRequired": "언어를 선택하세요.",
+      "languageUnavailable": "이 언어는 아직 제공되지 않습니다.",
+      "levelInvalid": "목록에서 수준을 선택하세요.",
+      "stepNotReady": "먼저 이 단계를 완료하세요.",
+      "tooManyLanguages": "동시에 최대 10개 언어를 배울 수 있습니다."
+    }
+  },
+  "Organizations": {
+    "name": "기관 이름",
+    "slug": "웹 주소",
+    "slugHint": "라틴 소문자, 숫자, 하이픈으로 3~48자.",
+    "type": "유형",
+    "country": "국가",
+    "create": "기관 만들기",
+    "creating": "만드는 중…",
+    "types": {
+      "school": "학교",
+      "language_school": "어학원",
+      "company": "회사",
+      "other": "기타"
+    },
+    "errors": {
+      "unexpected": "문제가 발생했습니다. 다시 시도해 주세요.",
+      "nameRequired": "기관 이름을 입력하세요.",
+      "nameTooLong": "최대 120자까지 입력할 수 있습니다.",
+      "slugInvalid": "라틴 소문자, 숫자, 하이픈으로 3~48자를 사용하세요.",
+      "slugTaken": "이미 사용 중인 주소입니다. 다른 주소를 입력하세요.",
+      "typeRequired": "유형을 선택하세요.",
+      "countryRequired": "국가를 선택하세요.",
+      "countryNotReviewed": "이 국가에서는 아직 기관을 만들 수 없습니다.",
+      "rateLimited": "오늘 이미 여러 기관을 만들었습니다. 내일 다시 시도하세요.",
+      "notEligible": "이 계정으로는 기관을 만들 수 없습니다.",
+      "stepNotReady": "먼저 이 단계를 완료하세요."
+    }
   }
 }

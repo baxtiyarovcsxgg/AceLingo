@@ -1,6 +1,13 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
-import { createPendingAccount, signIn, uniqueEmail, USER_STATE } from "./helpers";
+import {
+  createPendingAccount,
+  signIn,
+  signUpToOnboarding,
+  uniqueEmail,
+  USER_STATE,
+  waitForHydration,
+} from "./helpers";
 
 const PAGES = [
   "/en/dev/tokens",
@@ -75,6 +82,31 @@ test.describe("eligibility step", () => {
       await signIn(page, email);
       await expect(page.getByRole("heading", { level: 1, name: "One more step" })).toBeVisible();
       await expectNoViolations(page, "/en/dashboard", colorScheme);
+    });
+  }
+});
+
+test.describe("onboarding steps", () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+  for (const colorScheme of SCHEMES) {
+    test(`have no WCAG 2.2 AA violations in ${colorScheme} mode`, async ({ page }) => {
+      await signUpToOnboarding(page, uniqueEmail(`a11y-onb-${colorScheme}`));
+      await expectNoViolations(page, "/en/onboarding", colorScheme);
+      await waitForHydration(page);
+      await page.getByRole("button", { name: "Continue" }).click();
+      await expect(
+        page.getByRole("heading", { name: "What brings you to AceLingo?" }),
+      ).toBeVisible();
+      await expectNoViolations(page, "/en/onboarding", colorScheme);
+      await waitForHydration(page);
+      await page.getByRole("radio", { name: /I run a school or a team/ }).check();
+      await page.getByRole("button", { name: "Continue" }).click();
+      await expect(page.getByRole("heading", { name: "About you" })).toBeVisible();
+      await expectNoViolations(page, "/en/onboarding", colorScheme);
+      await waitForHydration(page);
+      await page.getByRole("button", { name: "Continue" }).click();
+      await expect(page.getByRole("heading", { name: "Your organization" })).toBeVisible();
+      await expectNoViolations(page, "/en/onboarding", colorScheme);
     });
   }
 });

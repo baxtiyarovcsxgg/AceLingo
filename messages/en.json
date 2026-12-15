@@ -158,5 +158,95 @@
     "settings": "Settings",
     "dashboardTitle": "Your dashboard is on its way",
     "dashboardBody": "Your languages, goals and progress will appear here."
+  },
+  "Onboarding": {
+    "metaTitle": "Set up your account",
+    "stepOf": "Step {step} of {total}",
+    "continue": "Continue",
+    "back": "Back",
+    "finish": "Start learning",
+    "signOut": "Sign out",
+    "localeTitle": "Choose your language",
+    "localeLead": "AceLingo will use it for menus and messages. You can change it at any time.",
+    "intentTitle": "What brings you to AceLingo?",
+    "intentLead": "Pick the main one. You can do the others later too.",
+    "intents": {
+      "learn": {
+        "title": "I want to learn a language",
+        "body": "Courses, practice and progress for each language you learn."
+      },
+      "teach": {
+        "title": "I teach on my own",
+        "body": "A personal space for your classes and students."
+      },
+      "school": {
+        "title": "I run a school or a team",
+        "body": "Create your organization and invite teachers and students."
+      }
+    },
+    "profileTitle": "About you",
+    "profileLead": "This is how teachers and classmates will see you.",
+    "displayName": "Your name",
+    "displayNameHint": "Your first name and an initial are enough.",
+    "dailyGoal": "Daily goal",
+    "dailyGoalHint": "How much time you want to practise each day.",
+    "minutesPerDay": "{minutes} minutes a day",
+    "roleTitle": {
+      "learn": "Your first language",
+      "teach": "Your teaching space",
+      "school": "Your organization"
+    },
+    "roleLead": {
+      "learn": "Pick a language to start with. You can add more later.",
+      "teach": "We will create a personal space where you can open classes and invite students.",
+      "school": "Add your school, language school or company. You will be its administrator."
+    },
+    "languageLabel": "Language to learn",
+    "languagePlaceholder": "Choose a language",
+    "levelLabel": "Your level",
+    "levelHint": "Your own estimate. A placement test can refine it later.",
+    "levelUnknown": "Not sure yet",
+    "startTeaching": "Create my teaching space",
+    "continueWithSchool": "Continue to the dashboard",
+    "errors": {
+      "unexpected": "Something went wrong. Please try again.",
+      "intentRequired": "Choose one option.",
+      "displayNameRequired": "Enter your name.",
+      "displayNameTooLong": "Use at most 80 characters.",
+      "goalRequired": "Choose a daily goal.",
+      "languageRequired": "Choose a language.",
+      "languageUnavailable": "This language is not available yet.",
+      "levelInvalid": "Choose a level from the list.",
+      "stepNotReady": "Finish this step first.",
+      "tooManyLanguages": "You can learn up to 10 languages at once."
+    }
+  },
+  "Organizations": {
+    "name": "Organization name",
+    "slug": "Web address",
+    "slugHint": "Lowercase Latin letters, digits and hyphens, 3 to 48 characters.",
+    "type": "Type",
+    "country": "Country",
+    "create": "Create organization",
+    "creating": "Creating…",
+    "types": {
+      "school": "School",
+      "language_school": "Language school",
+      "company": "Company",
+      "other": "Other"
+    },
+    "errors": {
+      "unexpected": "Something went wrong. Please try again.",
+      "nameRequired": "Enter the organization's name.",
+      "nameTooLong": "Use at most 120 characters.",
+      "slugInvalid": "Use 3 to 48 lowercase Latin letters, digits or hyphens.",
+      "slugTaken": "This address is taken. Try another one.",
+      "typeRequired": "Choose a type.",
+      "countryRequired": "Choose a country.",
+      "countryNotReviewed": "Organizations cannot be opened in this country yet.",
+      "rateLimited": "You have created several organizations today. Try again tomorrow.",
+      "notEligible": "Your account cannot create organizations.",
+      "stepNotReady": "Finish this step first."
+    }
   }
 }

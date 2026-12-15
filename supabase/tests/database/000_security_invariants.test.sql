@@ -175,8 +175,10 @@ select is(
   -- expected_definers: one entry per SECURITY DEFINER function, '<signature> -> <grantees>'.
   array[
     'accept_invitation(text) -> authenticated',             -- section 7 RPC (task 1.17)
+    'add_learner_language(text,text,uuid) -> authenticated', -- onboarding (task 1.19)
     'attest_student(uuid,text,text,text) -> authenticated', -- U4 attestation (task 1.17)
     'change_member_role(uuid,org_role) -> authenticated',   -- section 7 RPC (task 1.17)
+    'choose_onboarding_intent(text) -> authenticated',     -- onboarding (task 1.19)
     'complete_eligibility(text,date,boolean,text) -> authenticated', -- T5 eligibility step (tasks 1.12, 1.14, 1.17)
     'create_organization(text,text,org_type,text) -> authenticated',  -- section 7 RPC (task 1.16)
     'ensure_personal_organization() -> authenticated',     -- section 7 RPC (task 1.16)
@@ -195,7 +197,9 @@ select is(
     'revoke_attestation(uuid) -> authenticated',           -- U4 attestation (task 1.17)
     'revoke_invitation(uuid) -> authenticated',            -- section 7 RPC (task 1.17)
     'revoke_membership(uuid) -> authenticated',            -- section 7 RPC (task 1.17)
-    'set_classroom_member(uuid,uuid,text,boolean) -> authenticated' -- section 7 RPC (task 1.18)
+    'set_classroom_member(uuid,uuid,text,boolean) -> authenticated', -- section 7 RPC (task 1.18)
+    'set_onboarding_step(text) -> authenticated',          -- onboarding (task 1.19)
+    'set_self_level(uuid,uuid) -> authenticated'           -- R6 level history (task 1.19)
   ]::text[],
   'SECURITY DEFINER functions and their grants match the reviewed list'
 );

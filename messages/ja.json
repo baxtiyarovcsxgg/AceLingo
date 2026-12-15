@@ -158,5 +158,95 @@
     "settings": "設定",
     "dashboardTitle": "ダッシュボードは準備中です",
     "dashboardBody": "ここに言語、目標、進捗が表示されます。"
+  },
+  "Onboarding": {
+    "metaTitle": "アカウントの設定",
+    "stepOf": "ステップ {step}/{total}",
+    "continue": "次へ",
+    "back": "戻る",
+    "finish": "学習を始める",
+    "signOut": "ログアウト",
+    "localeTitle": "言語を選んでください",
+    "localeLead": "AceLingo のメニューやメッセージに使われます。いつでも変更できます。",
+    "intentTitle": "AceLingo を使う目的は何ですか？",
+    "intentLead": "いちばんの目的を選んでください。ほかのことは後からでもできます。",
+    "intents": {
+      "learn": {
+        "title": "言語を学びたい",
+        "body": "言語ごとのコース、練習、進捗。"
+      },
+      "teach": {
+        "title": "個人で教えている",
+        "body": "クラスと生徒のための個人スペース。"
+      },
+      "school": {
+        "title": "学校やチームを運営している",
+        "body": "組織を作成し、教師と生徒を招待します。"
+      }
+    },
+    "profileTitle": "あなたについて",
+    "profileLead": "教師やクラスメートにはこのように表示されます。",
+    "displayName": "お名前",
+    "displayNameHint": "名前と姓のイニシャルで十分です。",
+    "dailyGoal": "1日の目標",
+    "dailyGoalHint": "毎日どれくらい練習したいか。",
+    "minutesPerDay": "1日 {minutes} 分",
+    "roleTitle": {
+      "learn": "最初の言語",
+      "teach": "あなたの指導スペース",
+      "school": "あなたの組織"
+    },
+    "roleLead": {
+      "learn": "始める言語を選んでください。あとから追加できます。",
+      "teach": "クラスを開いて生徒を招待できる個人スペースを作成します。",
+      "school": "学校、語学学校、または会社を追加してください。あなたが管理者になります。"
+    },
+    "languageLabel": "学ぶ言語",
+    "languagePlaceholder": "言語を選択",
+    "levelLabel": "あなたのレベル",
+    "levelHint": "自己評価です。あとでレベルチェックテストで調整できます。",
+    "levelUnknown": "まだわからない",
+    "startTeaching": "スペースを作成",
+    "continueWithSchool": "ダッシュボードへ進む",
+    "errors": {
+      "unexpected": "問題が発生しました。もう一度お試しください。",
+      "intentRequired": "1つ選んでください。",
+      "displayNameRequired": "名前を入力してください。",
+      "displayNameTooLong": "80文字以内で入力してください。",
+      "goalRequired": "1日の目標を選んでください。",
+      "languageRequired": "言語を選んでください。",
+      "languageUnavailable": "この言語はまだ利用できません。",
+      "levelInvalid": "一覧からレベルを選んでください。",
+      "stepNotReady": "先にこのステップを完了してください。",
+      "tooManyLanguages": "同時に学べる言語は10までです。"
+    }
+  },
+  "Organizations": {
+    "name": "組織名",
+    "slug": "ウェブアドレス",
+    "slugHint": "半角英小文字、数字、ハイフンで3〜48文字。",
+    "type": "種類",
+    "country": "国",
+    "create": "組織を作成",
+    "creating": "作成中…",
+    "types": {
+      "school": "学校",
+      "language_school": "語学学校",
+      "company": "会社",
+      "other": "その他"
+    },
+    "errors": {
+      "unexpected": "問題が発生しました。もう一度お試しください。",
+      "nameRequired": "組織名を入力してください。",
+      "nameTooLong": "120文字以内で入力してください。",
+      "slugInvalid": "半角英小文字、数字、ハイフンで3〜48文字にしてください。",
+      "slugTaken": "このアドレスは使われています。別のものをお試しください。",
+      "typeRequired": "種類を選んでください。",
+      "countryRequired": "国を選んでください。",
+      "countryNotReviewed": "この国ではまだ組織を作成できません。",
+      "rateLimited": "本日はすでに複数の組織を作成しています。明日もう一度お試しください。",
+      "notEligible": "このアカウントでは組織を作成できません。",
+      "stepNotReady": "先にこのステップを完了してください。"
+    }
   }
 }

@@ -27,3 +27,4 @@ status; a new ADR supersedes it instead.
 | [0019](0019-organizations-and-memberships.md)    | Organizations and memberships checked in RLS by one helper; database invariants; append-only audit log         | Accepted                                       |
 | [0020](0020-invitations-and-membership-rpcs.md)  | Membership changes only through audited RPCs; hashed single-use invitations; per-invitation school attestation | Accepted                                       |
 | [0021](0021-classrooms-and-teacher-access.md)    | Classroom access through one helper that re-checks the organization role; NULL-safe permission checks          | Accepted                                       |
+| [0022](0022-onboarding-and-learner-languages.md) | Onboarding step stored and advanced in the database; learner languages with append-only level history          | Accepted                                       |

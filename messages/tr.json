@@ -158,5 +158,95 @@
     "settings": "Ayarlar",
     "dashboardTitle": "Panon yolda",
     "dashboardBody": "Dillerin, hedeflerin ve ilerlemen burada görünecek."
+  },
+  "Onboarding": {
+    "metaTitle": "Hesabını ayarla",
+    "stepOf": "Adım {step}/{total}",
+    "continue": "Devam",
+    "back": "Geri",
+    "finish": "Öğrenmeye başla",
+    "signOut": "Çıkış yap",
+    "localeTitle": "Dilini seç",
+    "localeLead": "AceLingo menüleri ve mesajları bu dilde gösterecek. İstediğin zaman değiştirebilirsin.",
+    "intentTitle": "Seni AceLingo'ya ne getirdi?",
+    "intentLead": "En önemlisini seç. Diğerlerini sonra da yapabilirsin.",
+    "intents": {
+      "learn": {
+        "title": "Bir dil öğrenmek istiyorum",
+        "body": "Her dil için kurslar, alıştırmalar ve ilerleme."
+      },
+      "teach": {
+        "title": "Kendi başıma ders veriyorum",
+        "body": "Sınıfların ve öğrencilerin için kişisel bir alan."
+      },
+      "school": {
+        "title": "Bir okul veya ekip yönetiyorum",
+        "body": "Kurumunu oluştur, öğretmenleri ve öğrencileri davet et."
+      }
+    },
+    "profileTitle": "Hakkında",
+    "profileLead": "Öğretmenler ve sınıf arkadaşların seni böyle görecek.",
+    "displayName": "Adın",
+    "displayNameHint": "Adın ve soyadının baş harfi yeterli.",
+    "dailyGoal": "Günlük hedef",
+    "dailyGoalHint": "Her gün ne kadar pratik yapmak istediğin.",
+    "minutesPerDay": "Günde {minutes} dakika",
+    "roleTitle": {
+      "learn": "İlk dilin",
+      "teach": "Öğretim alanın",
+      "school": "Kurumun"
+    },
+    "roleLead": {
+      "learn": "Başlamak için bir dil seç. Daha sonra başkalarını ekleyebilirsin.",
+      "teach": "Sınıf açıp öğrenci davet edebileceğin kişisel bir alan oluşturacağız.",
+      "school": "Okulunu, dil okulunu veya şirketini ekle. Yöneticisi sen olacaksın."
+    },
+    "languageLabel": "Öğrenilecek dil",
+    "languagePlaceholder": "Bir dil seç",
+    "levelLabel": "Seviyen",
+    "levelHint": "Kendi tahminin. Daha sonra bir seviye testi bunu netleştirebilir.",
+    "levelUnknown": "Henüz emin değilim",
+    "startTeaching": "Alanımı oluştur",
+    "continueWithSchool": "Panele git",
+    "errors": {
+      "unexpected": "Bir sorun oluştu. Lütfen tekrar dene.",
+      "intentRequired": "Bir seçenek seç.",
+      "displayNameRequired": "Adını gir.",
+      "displayNameTooLong": "En fazla 80 karakter kullan.",
+      "goalRequired": "Günlük bir hedef seç.",
+      "languageRequired": "Bir dil seç.",
+      "languageUnavailable": "Bu dil henüz kullanılamıyor.",
+      "levelInvalid": "Listeden bir seviye seç.",
+      "stepNotReady": "Önce bu adımı tamamla.",
+      "tooManyLanguages": "Aynı anda en fazla 10 dil öğrenebilirsin."
+    }
+  },
+  "Organizations": {
+    "name": "Kurum adı",
+    "slug": "Web adresi",
+    "slugHint": "Küçük Latin harfleri, rakamlar ve kısa çizgiler, 3 ila 48 karakter.",
+    "type": "Tür",
+    "country": "Ülke",
+    "create": "Kurum oluştur",
+    "creating": "Oluşturuluyor…",
+    "types": {
+      "school": "Okul",
+      "language_school": "Dil okulu",
+      "company": "Şirket",
+      "other": "Diğer"
+    },
+    "errors": {
+      "unexpected": "Bir sorun oluştu. Lütfen tekrar dene.",
+      "nameRequired": "Kurumun adını gir.",
+      "nameTooLong": "En fazla 120 karakter kullan.",
+      "slugInvalid": "3 ila 48 küçük Latin harfi, rakam veya kısa çizgi kullan.",
+      "slugTaken": "Bu adres alınmış. Başka bir tane dene.",
+      "typeRequired": "Bir tür seç.",
+      "countryRequired": "Bir ülke seç.",
+      "countryNotReviewed": "Bu ülkede henüz kurum açılamıyor.",
+      "rateLimited": "Bugün zaten birkaç kurum oluşturdun. Yarın tekrar dene.",
+      "notEligible": "Hesabın kurum oluşturamaz.",
+      "stepNotReady": "Önce bu adımı tamamla."
+    }
   }
 }

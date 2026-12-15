@@ -158,5 +158,95 @@
     "settings": "Impostazioni",
     "dashboardTitle": "La tua dashboard è in arrivo",
     "dashboardBody": "Qui compariranno le tue lingue, i tuoi obiettivi e i tuoi progressi."
+  },
+  "Onboarding": {
+    "metaTitle": "Configura il tuo account",
+    "stepOf": "Passaggio {step} di {total}",
+    "continue": "Continua",
+    "back": "Indietro",
+    "finish": "Inizia a imparare",
+    "signOut": "Esci",
+    "localeTitle": "Scegli la tua lingua",
+    "localeLead": "AceLingo la userà per menu e messaggi. Puoi cambiarla in qualsiasi momento.",
+    "intentTitle": "Cosa ti porta su AceLingo?",
+    "intentLead": "Scegli la cosa principale. Il resto puoi farlo anche dopo.",
+    "intents": {
+      "learn": {
+        "title": "Voglio imparare una lingua",
+        "body": "Corsi, esercizi e progressi per ogni lingua."
+      },
+      "teach": {
+        "title": "Insegno in autonomia",
+        "body": "Uno spazio personale per le tue classi e i tuoi studenti."
+      },
+      "school": {
+        "title": "Gestisco una scuola o un team",
+        "body": "Crea la tua organizzazione e invita docenti e studenti."
+      }
+    },
+    "profileTitle": "Su di te",
+    "profileLead": "È così che ti vedranno docenti e compagni.",
+    "displayName": "Il tuo nome",
+    "displayNameHint": "Bastano il nome e un'iniziale.",
+    "dailyGoal": "Obiettivo giornaliero",
+    "dailyGoalHint": "Quanto tempo vuoi esercitarti ogni giorno.",
+    "minutesPerDay": "{minutes} minuti al giorno",
+    "roleTitle": {
+      "learn": "La tua prima lingua",
+      "teach": "Il tuo spazio di insegnamento",
+      "school": "La tua organizzazione"
+    },
+    "roleLead": {
+      "learn": "Scegli una lingua per iniziare. Potrai aggiungerne altre in seguito.",
+      "teach": "Creeremo uno spazio personale dove potrai aprire classi e invitare studenti.",
+      "school": "Aggiungi la tua scuola, scuola di lingue o azienda. Ne sarai l'amministratore."
+    },
+    "languageLabel": "Lingua da imparare",
+    "languagePlaceholder": "Scegli una lingua",
+    "levelLabel": "Il tuo livello",
+    "levelHint": "La tua stima. Un test di livello potrà precisarla in seguito.",
+    "levelUnknown": "Non lo so ancora",
+    "startTeaching": "Crea il mio spazio",
+    "continueWithSchool": "Vai alla dashboard",
+    "errors": {
+      "unexpected": "Qualcosa è andato storto. Riprova.",
+      "intentRequired": "Scegli un'opzione.",
+      "displayNameRequired": "Inserisci il tuo nome.",
+      "displayNameTooLong": "Usa al massimo 80 caratteri.",
+      "goalRequired": "Scegli un obiettivo giornaliero.",
+      "languageRequired": "Scegli una lingua.",
+      "languageUnavailable": "Questa lingua non è ancora disponibile.",
+      "levelInvalid": "Scegli un livello dall'elenco.",
+      "stepNotReady": "Completa prima questo passaggio.",
+      "tooManyLanguages": "Puoi imparare fino a 10 lingue contemporaneamente."
+    }
+  },
+  "Organizations": {
+    "name": "Nome dell'organizzazione",
+    "slug": "Indirizzo web",
+    "slugHint": "Lettere latine minuscole, cifre e trattini, da 3 a 48 caratteri.",
+    "type": "Tipo",
+    "country": "Paese",
+    "create": "Crea organizzazione",
+    "creating": "Creazione…",
+    "types": {
+      "school": "Scuola",
+      "language_school": "Scuola di lingue",
+      "company": "Azienda",
+      "other": "Altro"
+    },
+    "errors": {
+      "unexpected": "Qualcosa è andato storto. Riprova.",
+      "nameRequired": "Inserisci il nome dell'organizzazione.",
+      "nameTooLong": "Usa al massimo 120 caratteri.",
+      "slugInvalid": "Usa da 3 a 48 lettere latine minuscole, cifre o trattini.",
+      "slugTaken": "Questo indirizzo è già in uso. Provane un altro.",
+      "typeRequired": "Scegli un tipo.",
+      "countryRequired": "Scegli un paese.",
+      "countryNotReviewed": "In questo paese non è ancora possibile aprire organizzazioni.",
+      "rateLimited": "Oggi hai già creato diverse organizzazioni. Riprova domani.",
+      "notEligible": "Il tuo account non può creare organizzazioni.",
+      "stepNotReady": "Completa prima questo passaggio."
+    }
   }
 }

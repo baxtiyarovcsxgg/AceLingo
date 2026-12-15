@@ -158,5 +158,95 @@
     "settings": "الإعدادات",
     "dashboardTitle": "لوحة التحكم الخاصة بك في الطريق",
     "dashboardBody": "ستظهر هنا لغاتك وأهدافك وتقدّمك."
+  },
+  "Onboarding": {
+    "metaTitle": "إعداد حسابك",
+    "stepOf": "الخطوة {step} من {total}",
+    "continue": "متابعة",
+    "back": "رجوع",
+    "finish": "ابدأ التعلّم",
+    "signOut": "تسجيل الخروج",
+    "localeTitle": "اختر لغتك",
+    "localeLead": "سيستخدمها AceLingo في القوائم والرسائل. يمكنك تغييرها في أي وقت.",
+    "intentTitle": "ما الذي جاء بك إلى AceLingo؟",
+    "intentLead": "اختر الأهم. يمكنك القيام بالباقي لاحقًا.",
+    "intents": {
+      "learn": {
+        "title": "أريد تعلّم لغة",
+        "body": "دورات وتدريب وتقدّم لكل لغة تتعلّمها."
+      },
+      "teach": {
+        "title": "أدرّس بشكل مستقل",
+        "body": "مساحة شخصية لصفوفك وطلابك."
+      },
+      "school": {
+        "title": "أدير مدرسة أو فريقًا",
+        "body": "أنشئ مؤسستك وادعُ المعلمين والطلاب."
+      }
+    },
+    "profileTitle": "عنك",
+    "profileLead": "هكذا سيراك المعلمون وزملاء الصف.",
+    "displayName": "اسمك",
+    "displayNameHint": "يكفي اسمك الأول والحرف الأول من اسم العائلة.",
+    "dailyGoal": "الهدف اليومي",
+    "dailyGoalHint": "الوقت الذي تريد التدرّب فيه كل يوم.",
+    "minutesPerDay": "{minutes} دقيقة يوميًا",
+    "roleTitle": {
+      "learn": "لغتك الأولى",
+      "teach": "مساحتك التعليمية",
+      "school": "مؤسستك"
+    },
+    "roleLead": {
+      "learn": "اختر لغة للبدء. يمكنك إضافة المزيد لاحقًا.",
+      "teach": "سننشئ مساحة شخصية يمكنك فيها فتح صفوف ودعوة الطلاب.",
+      "school": "أضف مدرستك أو مدرسة اللغات أو شركتك. ستكون مسؤولها."
+    },
+    "languageLabel": "اللغة التي تريد تعلّمها",
+    "languagePlaceholder": "اختر لغة",
+    "levelLabel": "مستواك",
+    "levelHint": "تقديرك الشخصي. يمكن لاختبار تحديد المستوى أن يدقّقه لاحقًا.",
+    "levelUnknown": "لست متأكدًا بعد",
+    "startTeaching": "أنشئ مساحتي",
+    "continueWithSchool": "الانتقال إلى لوحة التحكم",
+    "errors": {
+      "unexpected": "حدث خطأ ما. حاول مرة أخرى.",
+      "intentRequired": "اختر خيارًا واحدًا.",
+      "displayNameRequired": "أدخل اسمك.",
+      "displayNameTooLong": "80 حرفًا كحد أقصى.",
+      "goalRequired": "اختر هدفًا يوميًا.",
+      "languageRequired": "اختر لغة.",
+      "languageUnavailable": "هذه اللغة غير متاحة بعد.",
+      "levelInvalid": "اختر مستوى من القائمة.",
+      "stepNotReady": "أكمل هذه الخطوة أولًا.",
+      "tooManyLanguages": "يمكنك تعلّم حتى 10 لغات في الوقت نفسه."
+    }
+  },
+  "Organizations": {
+    "name": "اسم المؤسسة",
+    "slug": "عنوان الويب",
+    "slugHint": "أحرف لاتينية صغيرة وأرقام وشرطات، من 3 إلى 48 حرفًا.",
+    "type": "النوع",
+    "country": "البلد",
+    "create": "إنشاء المؤسسة",
+    "creating": "جارٍ الإنشاء…",
+    "types": {
+      "school": "مدرسة",
+      "language_school": "مدرسة لغات",
+      "company": "شركة",
+      "other": "أخرى"
+    },
+    "errors": {
+      "unexpected": "حدث خطأ ما. حاول مرة أخرى.",
+      "nameRequired": "أدخل اسم المؤسسة.",
+      "nameTooLong": "120 حرفًا كحد أقصى.",
+      "slugInvalid": "من 3 إلى 48 حرفًا لاتينيًا صغيرًا أو رقمًا أو شرطة.",
+      "slugTaken": "هذا العنوان مستخدم. جرّب عنوانًا آخر.",
+      "typeRequired": "اختر نوعًا.",
+      "countryRequired": "اختر بلدًا.",
+      "countryNotReviewed": "لا يمكن فتح مؤسسات في هذا البلد بعد.",
+      "rateLimited": "أنشأت عدة مؤسسات اليوم. حاول غدًا.",
+      "notEligible": "لا يمكن لحسابك إنشاء مؤسسات.",
+      "stepNotReady": "أكمل هذه الخطوة أولًا."
+    }
   }
 }

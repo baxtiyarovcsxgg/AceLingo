@@ -1,5 +1,8 @@
 /**
  * Public API of the `organizations` module. Other modules and the app import from here only.
- * Contents arrive in the roadmap task that builds this module.
+ * Organizations, memberships, invitations and classrooms live in the database (tasks
+ * 1.16-1.18); this module holds the screens that create them.
  */
-export {};
+export { ContinueButton } from "./components/continue-button";
+export { CreateOrganizationForm } from "./components/create-organization-form";
+export { administersOrganization } from "./membership";

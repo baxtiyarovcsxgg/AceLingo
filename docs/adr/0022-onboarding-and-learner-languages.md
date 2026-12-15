@@ -1,6 +1,6 @@
 # 0022. Onboarding flow, learner languages and level history
 
-- Status: Accepted
+- Status: Accepted; language status updates amended by [0023](0023-dashboard-and-settings.md)
 - Date: 2026-12-15
 
 ## Context

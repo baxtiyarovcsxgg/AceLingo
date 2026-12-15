@@ -1197,7 +1197,12 @@ export type Database = {
         Args: { p_active: boolean; p_classroom: string; p_role: string; p_user: string };
         Returns: undefined;
       };
+      set_learner_language_status: {
+        Args: { p_learner_language: string; p_status: string };
+        Returns: undefined;
+      };
       set_onboarding_step: { Args: { p_step: string }; Returns: string };
+      set_primary_language: { Args: { p_learner_language: string }; Returns: undefined };
       set_self_level: { Args: { p_learner_language: string; p_level: string }; Returns: undefined };
     };
     Enums: {

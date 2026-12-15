@@ -64,43 +64,6 @@ export async function getProfileDefaults(userId: string): Promise<ProfileDefault
   };
 }
 
-export type LearnableLanguage = {
-  code: string;
-  nativeName: string;
-  framework: string;
-  levels: { id: string; code: string }[];
-};
-
-/**
- * Languages a learner can add, each with its default framework and that framework's levels
- * in order (public catalog data).
- */
-export async function getLearnableLanguages(): Promise<LearnableLanguage[]> {
-  const supabase = await createClient();
-  const [{ data: languages }, { data: frameworks }, { data: levels }] = await Promise.all([
-    supabase.from("languages").select("code, name_native").eq("is_learnable", true).order("code"),
-    supabase
-      .from("language_frameworks")
-      .select("language_code, framework_code")
-      .eq("is_default", true),
-    supabase.from("proficiency_levels").select("id, code, framework_code, rank").order("rank"),
-  ]);
-  return (languages ?? []).flatMap((language) => {
-    const framework = frameworks?.find((f) => f.language_code === language.code)?.framework_code;
-    if (!framework) return [];
-    return [
-      {
-        code: language.code,
-        nativeName: language.name_native,
-        framework,
-        levels: (levels ?? [])
-          .filter((level) => level.framework_code === framework)
-          .map((level) => ({ id: level.id, code: level.code })),
-      },
-    ];
-  });
-}
-
 /** True when this request's session was opened by an email link within the recovery window. */
 export async function hasRecoverySession(): Promise<boolean> {
   const supabase = await createClient();
@@ -126,5 +89,37 @@ export async function getAssurance(): Promise<Assurance> {
       .filter((factor) => factor.factor_type === "totp" && factor.status === "verified")
       .sort((a, b) => a.created_at.localeCompare(b.created_at))
       .map((factor) => ({ id: factor.id, name: factor.friendly_name ?? "" })),
+  };
+}
+
+export type AccountSettings = {
+  displayName: string;
+  uiLocale: string;
+  theme: string;
+  timezone: string;
+  dailyGoalMinutes: number;
+};
+
+/** The caller's editable settings, or null when signed out. */
+export async function getAccountSettings(): Promise<AccountSettings | null> {
+  const supabase = await createClient();
+  const { data: auth } = await supabase.auth.getClaims();
+  const userId = auth?.claims.sub;
+  if (!userId) return null;
+  const [{ data: profile }, { data: settings }] = await Promise.all([
+    supabase.from("profiles").select("display_name").eq("id", userId).maybeSingle(),
+    supabase
+      .from("user_settings")
+      .select("ui_locale, theme, timezone, daily_goal_minutes")
+      .eq("user_id", userId)
+      .maybeSingle(),
+  ]);
+  if (!profile || !settings) return null;
+  return {
+    displayName: profile.display_name,
+    uiLocale: settings.ui_locale,
+    theme: settings.theme,
+    timezone: settings.timezone,
+    dailyGoalMinutes: settings.daily_goal_minutes,
   };
 }

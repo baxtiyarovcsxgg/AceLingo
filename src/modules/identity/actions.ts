@@ -27,12 +27,14 @@ import {
   profileSchema,
 } from "./onboarding";
 import { hasRecentRecovery } from "./recovery";
+import { type SettingsInput, settingsSchema } from "./settings";
 import {
   afterSignInPath,
   mfaChallengePath,
   oauthFailedPath,
   onboardingPath,
   passwordUpdatedPath,
+  settingsPath,
   signInPath,
 } from "./routes";
 import {
@@ -494,6 +496,49 @@ export async function goBackInOnboarding(step: string): Promise<StepResult> {
   if (!isOnboardingStep(step) || step === "completed") return { ok: false, error: "unexpected" };
   const failed = await moveTo(step);
   if (failed) return { ok: false, error: failed };
+  refresh();
+  return { ok: true };
+}
+
+// ---------------------------------------------------------------------------
+// Settings (task 1.21)
+// ---------------------------------------------------------------------------
+
+/**
+ * Saves the settings page. RLS limits both updates to the caller's own rows and the database
+ * validates the time zone. A new interface language reopens the page in that language.
+ */
+export async function saveSettings(input: SettingsInput, locale: string): Promise<StepResult> {
+  const parsed = settingsSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, fieldErrors: fieldErrors(parsed.error.issues) };
+  const data = parsed.data;
+  const supabase = await createClient();
+  const { data: auth } = await supabase.auth.getClaims();
+  const userId = auth?.claims.sub;
+  if (!userId) return { ok: false, error: "unexpected" };
+
+  const { error: profileError } = await supabase
+    .from("profiles")
+    .update({ display_name: data.displayName })
+    .eq("id", userId);
+  if (profileError) return { ok: false, error: "unexpected" };
+  const { error: settingsError } = await supabase
+    .from("user_settings")
+    .update({
+      ui_locale: data.uiLocale,
+      theme: data.theme,
+      timezone: data.timezone,
+      daily_goal_minutes: data.dailyGoalMinutes,
+    })
+    .eq("user_id", userId);
+  if (settingsError) {
+    return settingsError.message.startsWith("unknown time zone")
+      ? { ok: false, fieldErrors: { timezone: "timezoneInvalid" } }
+      : { ok: false, error: "unexpected" };
+  }
+  if (data.uiLocale !== locale && isEnabledLocale(data.uiLocale)) {
+    redirect({ href: settingsPath, locale: data.uiLocale });
+  }
   refresh();
   return { ok: true };
 }

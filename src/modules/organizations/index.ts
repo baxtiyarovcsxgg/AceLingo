@@ -5,4 +5,5 @@
  */
 export { ContinueButton } from "./components/continue-button";
 export { CreateOrganizationForm } from "./components/create-organization-form";
+export { MyOrganizationsCard } from "./components/my-organizations-card";
 export { administersOrganization } from "./membership";

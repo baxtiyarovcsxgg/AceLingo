@@ -28,7 +28,16 @@ const PAGES = [
   "/en/sign-in-failed",
 ];
 /** Pages that need a signed-in user. */
-const APP_PAGES = ["/en/dashboard", "/ar/dashboard", "/en/security", "/ar/security"];
+const APP_PAGES = [
+  "/en/dashboard",
+  "/ar/dashboard",
+  "/en/languages",
+  "/ar/languages",
+  "/en/settings",
+  "/ar/settings",
+  "/en/security",
+  "/ar/security",
+];
 const SCHEMES = ["light", "dark"] as const;
 
 async function expectNoViolations(page: Page, path: string, colorScheme: (typeof SCHEMES)[number]) {

@@ -155,9 +155,7 @@
     "vocabulary": "词汇",
     "progress": "进度",
     "security": "安全",
-    "settings": "设置",
-    "dashboardTitle": "你的仪表盘即将上线",
-    "dashboardBody": "这里将显示你的语言、目标和进度。"
+    "settings": "设置"
   },
   "Onboarding": {
     "metaTitle": "设置你的账户",
@@ -247,6 +245,106 @@
       "rateLimited": "你今天已创建多个机构，请明天再试。",
       "notEligible": "你的账户无法创建机构。",
       "stepNotReady": "请先完成这一步。"
+    },
+    "dashboardTitle": "你的机构",
+    "dashboardEmpty": "你还不是任何学校或教学空间的成员。",
+    "personalSpace": "我的教学空间",
+    "workspacesSoon": "机构工作区即将推出。",
+    "roles": {
+      "institution_admin": "管理员",
+      "teacher": "教师",
+      "student": "学生"
+    }
+  },
+  "Dashboard": {
+    "title": "仪表板",
+    "greeting": "你好，{name}",
+    "intro": "你的语言、目标和机构都在这里。",
+    "dailyGoalTitle": "每日目标",
+    "dailyGoalValue": "每天 {minutes} 分钟",
+    "dailyGoalHint": "课程开放后，学习课程的时间将计入这一目标。",
+    "changeGoal": "在设置中更改",
+    "coursesTitle": "课程即将上线",
+    "coursesBody": "课程、练习和学习进度将显示在这里。"
+  },
+  "Languages": {
+    "title": "我的语言",
+    "description": "选择你的水平和主要语言，暂停或归档目前不学的语言。",
+    "dashboardTitle": "你的语言",
+    "manage": "管理语言",
+    "emptyTitle": "还没有语言",
+    "emptyBody": "添加你想学习的语言即可开始。",
+    "currentTitle": "正在学习",
+    "archivedTitle": "已归档",
+    "archivedNote": "已归档的语言会保留水平记录。恢复后即可继续学习。",
+    "primary": "主要",
+    "status": {
+      "active": "进行中",
+      "paused": "已暂停",
+      "archived": "已归档"
+    },
+    "levelLabel": "你的水平",
+    "levelValue": "水平：{level}",
+    "levelNotSet": "未设置水平",
+    "levelHint": "这是你自己的估计。以后可以通过分级测试来核实。",
+    "placementValue": "分级测试结果：{level}",
+    "saveLevel": "保存水平",
+    "saved": "已保存。",
+    "makePrimary": "设为主要语言",
+    "primaryNote": "归档此语言前，请先将另一种语言设为主要语言。",
+    "pause": "暂停",
+    "resume": "继续",
+    "archive": "归档",
+    "restore": "恢复",
+    "addTitle": "添加语言",
+    "limitNote": "你最多可以同时学习 {max} 种语言。已归档的语言不计入。",
+    "allAdded": "你已添加目前所有可用的语言。",
+    "languageLabel": "语言",
+    "languagePlaceholder": "选择语言",
+    "levelOptional": "你的水平（可选）",
+    "levelUnknown": "我还不知道",
+    "add": "添加语言",
+    "errors": {
+      "unexpected": "出了点问题，请重试。",
+      "languageRequired": "请选择一种语言。",
+      "languageUnavailable": "这种语言暂不可用。",
+      "levelInvalid": "请从列表中选择水平。",
+      "tooManyLanguages": "你已经在学习 {max} 种语言。归档一种后才能添加新的。",
+      "primaryArchived": "归档此语言前，请先将另一种语言设为主要语言。",
+      "notFound": "这种语言已不在你的列表中。请刷新页面。"
+    }
+  },
+  "Settings": {
+    "title": "设置",
+    "securityNote": "密码和两步验证位于<link>安全</link>页面。",
+    "profileTitle": "个人资料",
+    "displayName": "你的名字",
+    "displayNameHint": "你的老师和同学会看到。",
+    "preferencesTitle": "偏好",
+    "interfaceLanguage": "界面语言",
+    "theme": "主题",
+    "themes": {
+      "system": "跟随设备",
+      "light": "浅色",
+      "dark": "深色"
+    },
+    "timezone": "时区",
+    "timezoneHint": "用于每日目标，以后也用于提醒。",
+    "dailyGoal": "每日目标",
+    "dailyGoalHint": "你每天想学习多长时间。",
+    "minutesPerDay": "每天 {minutes} 分钟",
+    "save": "保存更改",
+    "saved": "更改已保存。",
+    "loadFailedTitle": "无法加载设置",
+    "loadFailedBody": "请刷新页面。如果问题仍然存在，请退出后重新登录。",
+    "errors": {
+      "unexpected": "出了点问题，请重试。",
+      "displayNameRequired": "请输入你的名字。",
+      "displayNameTooLong": "最多 80 个字符。",
+      "localeInvalid": "请从列表中选择语言。",
+      "themeInvalid": "请从列表中选择主题。",
+      "timezoneInvalid": "请从列表中选择时区。",
+      "goalRequired": "请选择每日目标。"
     }
   }
 }

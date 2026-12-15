@@ -5,9 +5,8 @@ import { useId, useState, useTransition } from "react";
 import { describedBy, Field, FormError, selectClassName } from "@/components/patterns/form-field";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import type { LearnableLanguage } from "../../account";
+import type { LearnableLanguage } from "@/modules/learning";
 import { addFirstLanguage } from "../../actions";
-import { levelLabel } from "../../onboarding";
 import { useStepErrorText } from "./step-parts";
 
 /**
@@ -79,7 +78,7 @@ export function FirstLanguageStep({ languages }: { languages: LearnableLanguage[
           <option value="">{t("levelUnknown")}</option>
           {selected?.levels.map((item) => (
             <option key={item.id} value={item.id}>
-              {levelLabel(item.code)}
+              {item.label}
             </option>
           ))}
         </select>

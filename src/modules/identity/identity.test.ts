@@ -85,6 +85,8 @@ describe("routes", () => {
   it("protects app pages and nothing else", () => {
     expect(isProtectedPath("/dashboard")).toBe(true);
     expect(isProtectedPath("/dashboard/x")).toBe(true);
+    expect(isProtectedPath("/languages")).toBe(true);
+    expect(isProtectedPath("/settings")).toBe(true);
     expect(isProtectedPath("/dashboards")).toBe(false);
     expect(isProtectedPath("/sign-in")).toBe(false);
     expect(isGuestOnlyPath("/sign-up")).toBe(true);

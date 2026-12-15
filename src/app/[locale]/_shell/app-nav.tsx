@@ -27,15 +27,19 @@ type NavKey =
   | "settings";
 
 // Items without `href` are planned but not built: shown as "Soon", never as dead links.
-const ITEMS: Array<{ key: NavKey; Icon: LucideIcon; href?: "/dashboard" | "/security" }> = [
+const ITEMS: Array<{
+  key: NavKey;
+  Icon: LucideIcon;
+  href?: "/dashboard" | "/languages" | "/security" | "/settings";
+}> = [
   { key: "dashboard", Icon: LayoutDashboard, href: "/dashboard" },
-  { key: "languages", Icon: Languages },
+  { key: "languages", Icon: Languages, href: "/languages" },
   { key: "learningPath", Icon: Route },
   { key: "courses", Icon: BookOpen },
   { key: "vocabulary", Icon: SpellCheck },
   { key: "progress", Icon: ChartNoAxesColumn },
   { key: "security", Icon: ShieldCheck, href: "/security" },
-  { key: "settings", Icon: Settings },
+  { key: "settings", Icon: Settings, href: "/settings" },
 ];
 
 export function AppNav({ onNavigate }: { onNavigate?: () => void }) {

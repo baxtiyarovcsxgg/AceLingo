@@ -155,9 +155,7 @@
     "vocabulary": "Lugʻat",
     "progress": "Natijalar",
     "security": "Xavfsizlik",
-    "settings": "Sozlamalar",
-    "dashboardTitle": "Boshqaruv panelingiz tez orada tayyor boʻladi",
-    "dashboardBody": "Bu yerda tillaringiz, maqsadlaringiz va natijalaringiz koʻrinadi."
+    "settings": "Sozlamalar"
   },
   "Onboarding": {
     "metaTitle": "Hisobni sozlash",
@@ -247,6 +245,106 @@
       "rateLimited": "Bugun bir nechta tashkilot yaratdingiz. Ertaga urinib koʻring.",
       "notEligible": "Hisobingiz tashkilot yarata olmaydi.",
       "stepNotReady": "Avval bu qadamni yakunlang."
+    },
+    "dashboardTitle": "Tashkilotlaringiz",
+    "dashboardEmpty": "Siz hech qaysi maktab yoki o‘qituvchi makonining a’zosi emassiz.",
+    "personalSpace": "Mening o‘qituvchi makonim",
+    "workspacesSoon": "Tashkilotlarning ish maydonlari tez orada paydo bo‘ladi.",
+    "roles": {
+      "institution_admin": "Administrator",
+      "teacher": "O‘qituvchi",
+      "student": "O‘quvchi"
+    }
+  },
+  "Dashboard": {
+    "title": "Bosh sahifa",
+    "greeting": "Salom, {name}",
+    "intro": "Tillaringiz, maqsadingiz va tashkilotlaringiz bir joyda.",
+    "dailyGoalTitle": "Kunlik maqsad",
+    "dailyGoalValue": "Kuniga {minutes} daqiqa",
+    "dailyGoalHint": "Darslar ochilgach, darsda o‘tkazilgan vaqt shu maqsadga hisoblanadi.",
+    "changeGoal": "Sozlamalarda o‘zgartirish",
+    "coursesTitle": "Kurslar tez orada",
+    "coursesBody": "Bu yerda darslar, mashqlar va natijalarni kuzatish paydo bo‘ladi."
+  },
+  "Languages": {
+    "title": "Mening tillarim",
+    "description": "Darajalaringiz va asosiy tilingizni tanlang, hozir o‘rganmayotgan tillarni pauza yoki arxivga qo‘ying.",
+    "dashboardTitle": "Tillaringiz",
+    "manage": "Tillarni boshqarish",
+    "emptyTitle": "Hali til yo‘q",
+    "emptyBody": "Boshlash uchun o‘rganmoqchi bo‘lgan tilni qo‘shing.",
+    "currentTitle": "Hozir o‘rganyapman",
+    "archivedTitle": "Arxiv",
+    "archivedNote": "Arxivdagi tillar daraja tarixini saqlaydi. Davom etish uchun tilni tiklang.",
+    "primary": "Asosiy",
+    "status": {
+      "active": "Faol",
+      "paused": "Pauzada",
+      "archived": "Arxivda"
+    },
+    "levelLabel": "Darajangiz",
+    "levelValue": "Daraja: {level}",
+    "levelNotSet": "Daraja ko‘rsatilmagan",
+    "levelHint": "Bu sizning o‘z bahoingiz. Keyinroq uni daraja testi bilan tekshirish mumkin bo‘ladi.",
+    "placementValue": "Daraja testi natijasi: {level}",
+    "saveLevel": "Darajani saqlash",
+    "saved": "Saqlandi.",
+    "makePrimary": "Asosiy qilish",
+    "primaryNote": "Bu tilni arxivga qo‘yishdan oldin boshqa tilni asosiy qiling.",
+    "pause": "Pauza",
+    "resume": "Davom etish",
+    "archive": "Arxivga",
+    "restore": "Tiklash",
+    "addTitle": "Til qo‘shish",
+    "limitNote": "Bir vaqtda {max} tagacha til o‘rganish mumkin. Arxivdagi tillar hisoblanmaydi.",
+    "allAdded": "Hozir mavjud barcha tillarni qo‘shdingiz.",
+    "languageLabel": "Til",
+    "languagePlaceholder": "Tilni tanlang",
+    "levelOptional": "Darajangiz (ixtiyoriy)",
+    "levelUnknown": "Hali bilmayman",
+    "add": "Til qo‘shish",
+    "errors": {
+      "unexpected": "Nimadir xato ketdi. Qaytadan urinib ko‘ring.",
+      "languageRequired": "Tilni tanlang.",
+      "languageUnavailable": "Bu til hozircha mavjud emas.",
+      "levelInvalid": "Ro‘yxatdan darajani tanlang.",
+      "tooManyLanguages": "Siz allaqachon {max} ta til o‘rganyapsiz. Boshqasini qo‘shish uchun bittasini arxivga qo‘ying.",
+      "primaryArchived": "Bu tilni arxivga qo‘yishdan oldin boshqa tilni asosiy qiling.",
+      "notFound": "Bu til endi ro‘yxatingizda yo‘q. Sahifani yangilang."
+    }
+  },
+  "Settings": {
+    "title": "Sozlamalar",
+    "securityNote": "Parol va ikki bosqichli tekshiruv <link>Xavfsizlik</link> sahifasida.",
+    "profileTitle": "Profil",
+    "displayName": "Ismingiz",
+    "displayNameHint": "Uni o‘qituvchilaringiz va guruhdoshlaringiz ko‘radi.",
+    "preferencesTitle": "Afzalliklar",
+    "interfaceLanguage": "Interfeys tili",
+    "theme": "Mavzu",
+    "themes": {
+      "system": "Qurilmadagidek",
+      "light": "Yorug‘",
+      "dark": "Qorong‘i"
+    },
+    "timezone": "Vaqt mintaqasi",
+    "timezoneHint": "Kunlik maqsad va keyinchalik eslatmalar uchun ishlatiladi.",
+    "dailyGoal": "Kunlik maqsad",
+    "dailyGoalHint": "Har kuni qancha vaqt shug‘ullanmoqchisiz.",
+    "minutesPerDay": "Kuniga {minutes} daqiqa",
+    "save": "O‘zgarishlarni saqlash",
+    "saved": "O‘zgarishlar saqlandi.",
+    "loadFailedTitle": "Sozlamalarni yuklab bo‘lmadi",
+    "loadFailedBody": "Sahifani yangilang. Xato takrorlansa, chiqib, qaytadan kiring.",
+    "errors": {
+      "unexpected": "Nimadir xato ketdi. Qaytadan urinib ko‘ring.",
+      "displayNameRequired": "Ismingizni kiriting.",
+      "displayNameTooLong": "Ko‘pi bilan 80 ta belgi.",
+      "localeInvalid": "Ro‘yxatdan tilni tanlang.",
+      "themeInvalid": "Ro‘yxatdan mavzuni tanlang.",
+      "timezoneInvalid": "Ro‘yxatdan vaqt mintaqasini tanlang.",
+      "goalRequired": "Kunlik maqsadni tanlang."
     }
   }
 }

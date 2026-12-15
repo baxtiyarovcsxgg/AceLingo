@@ -155,9 +155,7 @@
     "vocabulary": "Vocabulário",
     "progress": "Progresso",
     "security": "Segurança",
-    "settings": "Configurações",
-    "dashboardTitle": "Seu painel está a caminho",
-    "dashboardBody": "Seus idiomas, metas e progresso aparecerão aqui."
+    "settings": "Configurações"
   },
   "Onboarding": {
     "metaTitle": "Configure sua conta",
@@ -247,6 +245,106 @@
       "rateLimited": "Você já criou várias organizações hoje. Tente amanhã.",
       "notEligible": "Sua conta não pode criar organizações.",
       "stepNotReady": "Conclua esta etapa primeiro."
+    },
+    "dashboardTitle": "Suas organizações",
+    "dashboardEmpty": "Você não é membro de nenhuma escola nem espaço de ensino.",
+    "personalSpace": "Meu espaço de ensino",
+    "workspacesSoon": "Os espaços de trabalho das organizações chegarão em breve.",
+    "roles": {
+      "institution_admin": "Administração",
+      "teacher": "Professor(a)",
+      "student": "Aluno(a)"
+    }
+  },
+  "Dashboard": {
+    "title": "Painel",
+    "greeting": "Olá, {name}",
+    "intro": "Seus idiomas, sua meta e suas organizações em um só lugar.",
+    "dailyGoalTitle": "Meta diária",
+    "dailyGoalValue": "{minutes} minutos por dia",
+    "dailyGoalHint": "O tempo nas aulas contará para esta meta quando as aulas forem abertas.",
+    "changeGoal": "Alterar nas configurações",
+    "coursesTitle": "Os cursos estão a caminho",
+    "coursesBody": "Aulas, prática e acompanhamento do progresso aparecerão aqui."
+  },
+  "Languages": {
+    "title": "Meus idiomas",
+    "description": "Escolha seus níveis e seu idioma principal, e pause ou arquive os idiomas que você não está estudando agora.",
+    "dashboardTitle": "Seus idiomas",
+    "manage": "Gerenciar idiomas",
+    "emptyTitle": "Nenhum idioma ainda",
+    "emptyBody": "Adicione o idioma que você quer aprender para começar.",
+    "currentTitle": "Estudando agora",
+    "archivedTitle": "Arquivados",
+    "archivedNote": "Idiomas arquivados mantêm o histórico de níveis. Restaure um para continuar.",
+    "primary": "Principal",
+    "status": {
+      "active": "Ativo",
+      "paused": "Pausado",
+      "archived": "Arquivado"
+    },
+    "levelLabel": "Seu nível",
+    "levelValue": "Nível: {level}",
+    "levelNotSet": "Nível não informado",
+    "levelHint": "Sua própria estimativa. Mais tarde, um teste de nivelamento poderá verificá-la.",
+    "placementValue": "Resultado do teste de nivelamento: {level}",
+    "saveLevel": "Salvar nível",
+    "saved": "Salvo.",
+    "makePrimary": "Tornar principal",
+    "primaryNote": "Torne outro idioma principal antes de arquivar este.",
+    "pause": "Pausar",
+    "resume": "Retomar",
+    "archive": "Arquivar",
+    "restore": "Restaurar",
+    "addTitle": "Adicionar um idioma",
+    "limitNote": "Você pode estudar até {max} idiomas ao mesmo tempo. Idiomas arquivados não contam.",
+    "allAdded": "Você adicionou todos os idiomas disponíveis no momento.",
+    "languageLabel": "Idioma",
+    "languagePlaceholder": "Escolha um idioma",
+    "levelOptional": "Seu nível (opcional)",
+    "levelUnknown": "Ainda não sei",
+    "add": "Adicionar idioma",
+    "errors": {
+      "unexpected": "Algo deu errado. Tente novamente.",
+      "languageRequired": "Escolha um idioma.",
+      "languageUnavailable": "Este idioma ainda não está disponível.",
+      "levelInvalid": "Escolha um nível da lista.",
+      "tooManyLanguages": "Você já está estudando {max} idiomas. Arquive um para adicionar outro.",
+      "primaryArchived": "Torne outro idioma principal antes de arquivar este.",
+      "notFound": "Este idioma não está mais na sua lista. Recarregue a página."
+    }
+  },
+  "Settings": {
+    "title": "Configurações",
+    "securityNote": "A senha e a verificação em duas etapas ficam na página <link>Segurança</link>.",
+    "profileTitle": "Perfil",
+    "displayName": "Seu nome",
+    "displayNameHint": "Visível para seus professores e colegas.",
+    "preferencesTitle": "Preferências",
+    "interfaceLanguage": "Idioma da interface",
+    "theme": "Tema",
+    "themes": {
+      "system": "Igual ao dispositivo",
+      "light": "Claro",
+      "dark": "Escuro"
+    },
+    "timezone": "Fuso horário",
+    "timezoneHint": "Usado para sua meta diária e, mais tarde, para lembretes.",
+    "dailyGoal": "Meta diária",
+    "dailyGoalHint": "Quanto tempo você quer estudar por dia.",
+    "minutesPerDay": "{minutes} minutos por dia",
+    "save": "Salvar alterações",
+    "saved": "Alterações salvas.",
+    "loadFailedTitle": "Não foi possível carregar as configurações",
+    "loadFailedBody": "Recarregue a página. Se continuar acontecendo, saia e entre novamente.",
+    "errors": {
+      "unexpected": "Algo deu errado. Tente novamente.",
+      "displayNameRequired": "Digite seu nome.",
+      "displayNameTooLong": "Use no máximo 80 caracteres.",
+      "localeInvalid": "Escolha um idioma da lista.",
+      "themeInvalid": "Escolha um tema da lista.",
+      "timezoneInvalid": "Escolha um fuso horário da lista.",
+      "goalRequired": "Escolha uma meta diária."
     }
   }
 }

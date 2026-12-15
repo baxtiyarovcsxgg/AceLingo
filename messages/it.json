@@ -354,7 +354,6 @@
     "exporting": "Preparazione dell’esportazione…",
     "ready": "La tua esportazione del {date} è pronta: <link>scaricala</link>. Il link funziona fino al {expires}.",
     "nextAllowed": "Potrai richiedere una nuova esportazione dopo il {date}.",
-    "deletionSoon": "L’eliminazione dell’account dalle impostazioni arriverà presto. Nel frattempo contatta l’assistenza per eliminarlo.",
     "errors": {
       "unexpected": "Impossibile creare l’esportazione. Riprova.",
       "inProgress": "Un’esportazione è già in preparazione. Attendi un momento e ricarica la pagina.",
@@ -364,6 +363,29 @@
       "title": "Esportazione dati AceLingo",
       "generated": "Creata: {date} (UTC)",
       "format": "Ogni file contiene un tipo di dati in formato JSON. Gli orari sono in UTC."
+    },
+    "exportTitle": "Esporta i miei dati",
+    "deletion": {
+      "title": "Elimina il mio account",
+      "body": "L’account viene bloccato subito ed eliminato dopo {days} giorni. Fino ad allora puoi accedere per annullare o esportare i tuoi dati. Le scuole di cui fai parte conservano i propri registri, senza i tuoi dati personali.",
+      "password": "La tua password",
+      "passwordHint": "Inseriscila per confermare che sei tu.",
+      "recentSignInHint": "Per sicurezza, esci e accedi di nuovo con Google se l’ultimo accesso risale a più di 10 minuti fa.",
+      "confirm": "Capisco che il mio account e i miei dati di apprendimento saranno eliminati dopo {days} giorni.",
+      "submit": "Elimina il mio account",
+      "pendingTitle": "Il tuo account sarà eliminato",
+      "pendingBody": "Account e dati saranno eliminati il {date}. Fino ad allora l’account è bloccato. Puoi conservarlo o scaricare i tuoi dati.",
+      "cancel": "Conserva il mio account",
+      "errors": {
+        "unexpected": "Qualcosa è andato storto. Riprova.",
+        "confirmRequired": "Seleziona la casella per confermare.",
+        "passwordRequired": "Inserisci la password.",
+        "passwordWrong": "La password non è corretta.",
+        "signInAgain": "Esci e accedi di nuovo, poi riprova entro 10 minuti.",
+        "soleAdmin": "Sei l’unico amministratore di un’organizzazione. Nomina prima un’altra persona.",
+        "alreadyRequested": "L’eliminazione è già stata richiesta.",
+        "notRequested": "Questo account non è in attesa di eliminazione."
+      }
     }
   }
 }

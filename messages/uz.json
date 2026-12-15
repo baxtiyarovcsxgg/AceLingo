@@ -354,7 +354,6 @@
     "exporting": "Eksport tayyorlanmoqda…",
     "ready": "{date} dagi eksportingiz tayyor: <link>yuklab olish</link>. Havola {expires} gacha ishlaydi.",
     "nextAllowed": "Yangi eksportni {date} dan keyin so‘rash mumkin.",
-    "deletionSoon": "Hisobni sozlamalardan o‘chirish tez orada qo‘shiladi. Hozircha hisobni o‘chirish uchun yordam xizmatiga yozing.",
     "errors": {
       "unexpected": "Eksportni yaratib bo‘lmadi. Qaytadan urinib ko‘ring.",
       "inProgress": "Eksport allaqachon tayyorlanmoqda. Biroz kuting va sahifani yangilang.",
@@ -364,6 +363,29 @@
       "title": "AceLingo ma’lumotlar eksporti",
       "generated": "Yaratilgan: {date} (UTC)",
       "format": "Har bir fayl bir turdagi ma’lumotni JSON formatida saqlaydi. Vaqt UTC bo‘yicha."
+    },
+    "exportTitle": "Ma’lumotlarni eksport qilish",
+    "deletion": {
+      "title": "Hisobni o‘chirish",
+      "body": "Hisob darhol bloklanadi va {days} kundan keyin o‘chiriladi. Shu vaqtgacha kirib, o‘chirishni bekor qilishingiz yoki ma’lumotlaringizni yuklab olishingiz mumkin. Siz a’zo bo‘lgan maktablar o‘z yozuvlarini shaxsiy ma’lumotlaringizsiz saqlaydi.",
+      "password": "Parolingiz",
+      "passwordHint": "Bu siz ekaningizni tasdiqlash uchun kiriting.",
+      "recentSignInHint": "Xavfsizlik uchun, oxirgi kirish 10 daqiqadan oldin bo‘lgan bo‘lsa, chiqib, Google orqali qaytadan kiring.",
+      "confirm": "Hisobim va o‘quv ma’lumotlarim {days} kundan keyin o‘chirilishini tushunaman.",
+      "submit": "Hisobni o‘chirish",
+      "pendingTitle": "Hisobingiz o‘chiriladi",
+      "pendingBody": "Hisob va ma’lumotlar {date} kuni o‘chiriladi. Shu vaqtgacha hisob bloklangan. Uni saqlab qolishingiz yoki ma’lumotlaringizni yuklab olishingiz mumkin.",
+      "cancel": "Hisobni saqlab qolish",
+      "errors": {
+        "unexpected": "Nimadir xato ketdi. Qaytadan urinib ko‘ring.",
+        "confirmRequired": "Tasdiqlash uchun belgini qo‘ying.",
+        "passwordRequired": "Parolni kiriting.",
+        "passwordWrong": "Parol noto‘g‘ri.",
+        "signInAgain": "Chiqib, qaytadan kiring, so‘ng 10 daqiqa ichida takrorlang.",
+        "soleAdmin": "Siz tashkilotning yagona administratorisiz. Avval boshqa kishini administrator qiling.",
+        "alreadyRequested": "O‘chirish allaqachon so‘ralgan.",
+        "notRequested": "Bu hisob o‘chirishni kutmayapti."
+      }
     }
   }
 }

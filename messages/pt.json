@@ -354,7 +354,6 @@
     "exporting": "Preparando a exportação…",
     "ready": "Sua exportação de {date} está pronta: <link>baixe aqui</link>. O link funciona até {expires}.",
     "nextAllowed": "Você pode solicitar uma nova exportação depois de {date}.",
-    "deletionSoon": "Em breve será possível excluir a conta pelas configurações. Até lá, fale com o suporte para excluí-la.",
     "errors": {
       "unexpected": "Não foi possível criar a exportação. Tente novamente.",
       "inProgress": "Uma exportação já está sendo preparada. Aguarde um pouco e recarregue a página.",
@@ -364,6 +363,29 @@
       "title": "Exportação de dados do AceLingo",
       "generated": "Criada em: {date} (UTC)",
       "format": "Cada arquivo contém um tipo de dado em JSON. Os horários estão em UTC."
+    },
+    "exportTitle": "Exportar meus dados",
+    "deletion": {
+      "title": "Excluir minha conta",
+      "body": "Sua conta é bloqueada na hora e excluída após {days} dias. Até lá, você pode entrar para cancelar ou exportar seus dados. As escolas das quais você participa mantêm os próprios registros, sem seus dados pessoais.",
+      "password": "Sua senha",
+      "passwordHint": "Digite-a para confirmar que é você.",
+      "recentSignInHint": "Por segurança, saia e entre de novo com o Google se o seu último acesso foi há mais de 10 minutos.",
+      "confirm": "Entendo que minha conta e meus dados de aprendizagem serão excluídos após {days} dias.",
+      "submit": "Excluir minha conta",
+      "pendingTitle": "Sua conta será excluída",
+      "pendingBody": "Sua conta e seus dados serão excluídos em {date}. Até lá, a conta fica bloqueada. Você pode mantê-la ou baixar seus dados.",
+      "cancel": "Manter minha conta",
+      "errors": {
+        "unexpected": "Algo deu errado. Tente novamente.",
+        "confirmRequired": "Marque a caixa para confirmar.",
+        "passwordRequired": "Digite sua senha.",
+        "passwordWrong": "A senha não está correta.",
+        "signInAgain": "Saia e entre de novo; depois tente em até 10 minutos.",
+        "soleAdmin": "Você é a única pessoa administradora de uma organização. Nomeie outra pessoa primeiro.",
+        "alreadyRequested": "A exclusão já foi solicitada.",
+        "notRequested": "Esta conta não está aguardando exclusão."
+      }
     }
   }
 }

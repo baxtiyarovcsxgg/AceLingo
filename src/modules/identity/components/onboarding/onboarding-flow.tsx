@@ -32,7 +32,11 @@ export async function OnboardingFlow({ locale }: { locale: EnabledLocale }) {
   if (needsChallenge(assurance)) redirect({ href: mfaChallengePath, locale });
   const account = await getCurrentAccount();
   if (!account) return redirect({ href: signInPath, locale });
-  if (account.eligibility !== "eligible" || account.onboardingStep === "completed") {
+  if (
+    account.eligibility !== "eligible" ||
+    account.onboardingStep === "completed" ||
+    account.deletionScheduledFor
+  ) {
     return redirect({ href: afterSignInPath, locale });
   }
 

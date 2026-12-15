@@ -18,6 +18,8 @@ export type CurrentAccount = {
   onboardingStep: OnboardingStep;
   onboardingIntent: OnboardingIntent | null;
   residenceCountry: string | null;
+  /** Set while the account waits for deletion (30-day grace period). */
+  deletionScheduledFor: string | null;
 };
 
 /**
@@ -34,7 +36,9 @@ export async function getCurrentAccount(): Promise<CurrentAccount | null> {
     supabase.from("profiles").select("display_name").eq("id", id).maybeSingle(),
     supabase
       .from("account_state")
-      .select("eligibility, onboarding_step, onboarding_intent, residence_country")
+      .select(
+        "eligibility, onboarding_step, onboarding_intent, residence_country, deletion_scheduled_for",
+      )
       .eq("user_id", id)
       .maybeSingle(),
   ]);
@@ -46,6 +50,7 @@ export async function getCurrentAccount(): Promise<CurrentAccount | null> {
     onboardingStep: isOnboardingStep(state.onboarding_step) ? state.onboarding_step : "locale",
     onboardingIntent: isOnboardingIntent(state.onboarding_intent) ? state.onboarding_intent : null,
     residenceCountry: state.residence_country,
+    deletionScheduledFor: state.deletion_scheduled_for,
   };
 }
 

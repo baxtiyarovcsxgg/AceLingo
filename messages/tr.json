@@ -354,7 +354,6 @@
     "exporting": "Dışa aktarma hazırlanıyor…",
     "ready": "{date} tarihli dışa aktarmanız hazır: <link>indirin</link>. Bağlantı {expires} tarihine kadar geçerli.",
     "nextAllowed": "Yeni bir dışa aktarmayı {date} sonrasında isteyebilirsiniz.",
-    "deletionSoon": "Hesabı ayarlardan silme özelliği yakında geliyor. O zamana kadar silmek için destek ekibine yazın.",
     "errors": {
       "unexpected": "Dışa aktarma oluşturulamadı. Lütfen tekrar deneyin.",
       "inProgress": "Bir dışa aktarma zaten hazırlanıyor. Biraz bekleyip sayfayı yenileyin.",
@@ -364,6 +363,29 @@
       "title": "AceLingo veri dışa aktarımı",
       "generated": "Oluşturulma: {date} (UTC)",
       "format": "Her dosya bir tür veriyi JSON olarak içerir. Saatler UTC’dir."
+    },
+    "exportTitle": "Verilerimi dışa aktar",
+    "deletion": {
+      "title": "Hesabımı sil",
+      "body": "Hesabınız hemen kilitlenir ve {days} gün sonra silinir. O zamana kadar giriş yapıp silmeyi iptal edebilir veya verilerinizi dışa aktarabilirsiniz. Üyesi olduğunuz okullar kendi kayıtlarını kişisel verileriniz olmadan saklar.",
+      "password": "Şifreniz",
+      "passwordHint": "Siz olduğunuzu doğrulamak için girin.",
+      "recentSignInHint": "Güvenliğiniz için, son girişiniz 10 dakikadan önceyse çıkış yapıp Google ile yeniden giriş yapın.",
+      "confirm": "Hesabımın ve öğrenme verilerimin {days} gün sonra silineceğini anlıyorum.",
+      "submit": "Hesabımı sil",
+      "pendingTitle": "Hesabınız silinecek",
+      "pendingBody": "Hesabınız ve verileriniz {date} tarihinde silinecek. O zamana kadar hesap kilitli. Hesabı tutabilir veya verilerinizi indirebilirsiniz.",
+      "cancel": "Hesabımı tut",
+      "errors": {
+        "unexpected": "Bir sorun oluştu. Lütfen tekrar deneyin.",
+        "confirmRequired": "Onaylamak için kutuyu işaretleyin.",
+        "passwordRequired": "Şifrenizi girin.",
+        "passwordWrong": "Şifre doğru değil.",
+        "signInAgain": "Çıkış yapıp yeniden giriş yapın, sonra 10 dakika içinde tekrar deneyin.",
+        "soleAdmin": "Bir kurumun tek yöneticisisiniz. Önce başka birini yönetici yapın.",
+        "alreadyRequested": "Silme zaten istendi.",
+        "notRequested": "Bu hesap silinmeyi beklemiyor."
+      }
     }
   }
 }

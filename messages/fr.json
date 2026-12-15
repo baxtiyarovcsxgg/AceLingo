@@ -354,7 +354,6 @@
     "exporting": "Préparation de l’export…",
     "ready": "Votre export du {date} est prêt : <link>téléchargez-le</link>. Le lien fonctionne jusqu’au {expires}.",
     "nextAllowed": "Vous pourrez demander un nouvel export après le {date}.",
-    "deletionSoon": "La suppression du compte depuis les paramètres arrive bientôt. D’ici là, contactez l’assistance pour le supprimer.",
     "errors": {
       "unexpected": "L’export n’a pas pu être créé. Veuillez réessayer.",
       "inProgress": "Un export est déjà en préparation. Patientez un instant puis rechargez la page.",
@@ -364,6 +363,29 @@
       "title": "Export de données AceLingo",
       "generated": "Créé : {date} (UTC)",
       "format": "Chaque fichier contient un type de données au format JSON. Les heures sont en UTC."
+    },
+    "exportTitle": "Exporter mes données",
+    "deletion": {
+      "title": "Supprimer mon compte",
+      "body": "Votre compte est verrouillé immédiatement et supprimé au bout de {days} jours. D’ici là, vous pouvez vous connecter pour annuler ou exporter vos données. Les écoles dont vous êtes membre conservent leurs propres dossiers, sans vos données personnelles.",
+      "password": "Votre mot de passe",
+      "passwordHint": "Saisissez-le pour confirmer que c’est bien vous.",
+      "recentSignInHint": "Pour votre sécurité, déconnectez-vous et reconnectez-vous avec Google si votre dernière connexion date de plus de 10 minutes.",
+      "confirm": "Je comprends que mon compte et mes données d’apprentissage seront supprimés au bout de {days} jours.",
+      "submit": "Supprimer mon compte",
+      "pendingTitle": "Votre compte va être supprimé",
+      "pendingBody": "Votre compte et vos données seront supprimés le {date}. D’ici là, le compte est verrouillé. Vous pouvez le conserver ou télécharger vos données.",
+      "cancel": "Conserver mon compte",
+      "errors": {
+        "unexpected": "Une erreur s’est produite. Veuillez réessayer.",
+        "confirmRequired": "Cochez la case pour confirmer.",
+        "passwordRequired": "Saisissez votre mot de passe.",
+        "passwordWrong": "Le mot de passe est incorrect.",
+        "signInAgain": "Déconnectez-vous et reconnectez-vous, puis réessayez dans les 10 minutes.",
+        "soleAdmin": "Vous êtes le seul administrateur d’une organisation. Nommez d’abord une autre personne.",
+        "alreadyRequested": "La suppression a déjà été demandée.",
+        "notRequested": "Ce compte n’est pas en attente de suppression."
+      }
     }
   }
 }

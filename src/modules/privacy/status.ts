@@ -53,3 +53,10 @@ export async function getExportStatus(): Promise<ExportStatus> {
     nextAllowedAt,
   };
 }
+
+/** True when the account signs in with a password, so deletion asks for it. */
+export async function hasPasswordSignIn(): Promise<boolean> {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  return (data.user?.identities ?? []).some((identity) => identity.provider === "email");
+}

@@ -354,7 +354,6 @@
     "exporting": "正在准备导出…",
     "ready": "你在 {date} 的导出已准备好：<link>下载</link>。链接有效期至 {expires}。",
     "nextAllowed": "你可以在 {date} 之后申请新的导出。",
-    "deletionSoon": "在设置中删除账户的功能即将推出。在此之前，请联系支持团队删除账户。",
     "errors": {
       "unexpected": "无法创建导出，请重试。",
       "inProgress": "导出正在准备中。请稍候并刷新页面。",
@@ -364,6 +363,29 @@
       "title": "AceLingo 数据导出",
       "generated": "创建时间：{date}（UTC）",
       "format": "每个文件以 JSON 格式保存一类数据。时间均为 UTC。"
+    },
+    "exportTitle": "导出我的数据",
+    "deletion": {
+      "title": "删除我的账户",
+      "body": "账户会立即锁定，并在 {days} 天后删除。在此之前，你可以登录取消删除或导出数据。你所在的学校会保留它们自己的记录，但不包含你的个人数据。",
+      "password": "你的密码",
+      "passwordHint": "输入密码以确认是你本人。",
+      "recentSignInHint": "为了你的安全，如果上次登录已超过 10 分钟，请退出后重新使用 Google 登录。",
+      "confirm": "我了解我的账户和学习数据将在 {days} 天后删除。",
+      "submit": "删除我的账户",
+      "pendingTitle": "你的账户将被删除",
+      "pendingBody": "你的账户和数据将于 {date} 删除。在此之前账户处于锁定状态。你可以保留账户或下载数据。",
+      "cancel": "保留我的账户",
+      "errors": {
+        "unexpected": "出了点问题，请重试。",
+        "confirmRequired": "请勾选以确认。",
+        "passwordRequired": "请输入密码。",
+        "passwordWrong": "密码不正确。",
+        "signInAgain": "请退出并重新登录，然后在 10 分钟内重试。",
+        "soleAdmin": "你是某个机构唯一的管理员。请先将其他人设为管理员。",
+        "alreadyRequested": "已经申请删除。",
+        "notRequested": "此账户没有等待删除。"
+      }
     }
   }
 }

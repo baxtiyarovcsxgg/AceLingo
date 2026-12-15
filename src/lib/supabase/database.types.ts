@@ -1185,6 +1185,7 @@ export type Database = {
         };
         Returns: string;
       };
+      cancel_account_deletion: { Args: Record<PropertyKey, never>; Returns: undefined };
       change_member_role: {
         Args: { p_member: string; p_role: Database["public"]["Enums"]["org_role"] };
         Returns: undefined;
@@ -1243,6 +1244,7 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      request_account_deletion: { Args: Record<PropertyKey, never>; Returns: string };
       request_data_export: { Args: Record<PropertyKey, never>; Returns: string };
       revoke_attestation: { Args: { p_attestation: string }; Returns: undefined };
       revoke_invitation: { Args: { p_invitation: string }; Returns: undefined };

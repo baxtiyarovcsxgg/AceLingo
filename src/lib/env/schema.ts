@@ -39,6 +39,8 @@ export const publicEnvSchema = z.object({
       }
       return [...new Set(list)] as OAuthProvider[];
     }),
+  // Error monitoring (ADR 0026). Optional: without it Sentry stays off. One DSN per environment.
+  NEXT_PUBLIC_SENTRY_DSN: z.url({ protocol: /^https$/ }).optional(),
 });
 
 export const serverEnvSchema = publicEnvSchema

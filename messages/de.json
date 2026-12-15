@@ -354,7 +354,6 @@
     "exporting": "Export wird vorbereitet…",
     "ready": "Dein Export vom {date} ist fertig: <link>herunterladen</link>. Der Link gilt bis {expires}.",
     "nextAllowed": "Einen neuen Export kannst du nach {date} anfordern.",
-    "deletionSoon": "Das Löschen des Kontos in den Einstellungen kommt bald. Bis dahin wende dich an den Support, um es zu löschen.",
     "errors": {
       "unexpected": "Der Export konnte nicht erstellt werden. Bitte versuche es erneut.",
       "inProgress": "Ein Export wird bereits vorbereitet. Warte kurz und lade die Seite neu.",
@@ -364,6 +363,29 @@
       "title": "AceLingo-Datenexport",
       "generated": "Erstellt: {date} (UTC)",
       "format": "Jede Datei enthält eine Art von Daten als JSON. Zeiten sind in UTC."
+    },
+    "exportTitle": "Meine Daten exportieren",
+    "deletion": {
+      "title": "Konto löschen",
+      "body": "Dein Konto wird sofort gesperrt und nach {days} Tagen gelöscht. Bis dahin kannst du dich anmelden, um die Löschung abzubrechen oder deine Daten zu exportieren. Schulen, denen du angehörst, behalten ihre eigenen Unterlagen ohne deine persönlichen Daten.",
+      "password": "Dein Passwort",
+      "passwordHint": "Gib es ein, um zu bestätigen, dass du es bist.",
+      "recentSignInHint": "Melde dich zu deiner Sicherheit ab und erneut mit Google an, wenn deine letzte Anmeldung länger als 10 Minuten her ist.",
+      "confirm": "Ich verstehe, dass mein Konto und meine Lerndaten nach {days} Tagen gelöscht werden.",
+      "submit": "Konto löschen",
+      "pendingTitle": "Dein Konto wird gelöscht",
+      "pendingBody": "Dein Konto und deine Daten werden am {date} gelöscht. Bis dahin ist das Konto gesperrt. Du kannst es behalten oder deine Daten herunterladen.",
+      "cancel": "Konto behalten",
+      "errors": {
+        "unexpected": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+        "confirmRequired": "Setze das Häkchen zur Bestätigung.",
+        "passwordRequired": "Gib dein Passwort ein.",
+        "passwordWrong": "Das Passwort ist nicht richtig.",
+        "signInAgain": "Melde dich ab und wieder an und versuche es dann innerhalb von 10 Minuten.",
+        "soleAdmin": "Du bist die einzige Administration einer Organisation. Ernenne zuerst eine andere Person zur Administration.",
+        "alreadyRequested": "Die Löschung wurde bereits beantragt.",
+        "notRequested": "Dieses Konto wartet nicht auf die Löschung."
+      }
     }
   }
 }

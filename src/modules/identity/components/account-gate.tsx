@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { StatePanel } from "@/components/patterns/state-panel";
 import { type EnabledLocale } from "@/modules/i18n";
 import { redirect } from "@/modules/i18n/navigation";
+import { DeletionPending } from "@/modules/privacy";
 import { getAssurance, getCurrentAccount } from "../account";
 import { needsChallenge } from "../mfa";
 import { mfaChallengePath, onboardingPath, signInPath } from "../routes";
@@ -30,6 +31,16 @@ export async function AccountGate({
 
   const account = await getCurrentAccount();
   if (!account) redirect({ href: signInPath, locale });
+  if (account?.deletionScheduledFor) {
+    // During the grace period the account can only keep itself or export its data.
+    const ta = await getTranslations("Auth");
+    return (
+      <DeletionPending
+        scheduledFor={account.deletionScheduledFor}
+        signOut={<SignOutButton locale={locale} label={ta("signOut")} />}
+      />
+    );
+  }
   if (account?.eligibility === "eligible") {
     // Eligible accounts finish onboarding before the app opens; the step is in the database.
     if (account.onboardingStep !== "completed") redirect({ href: onboardingPath, locale });

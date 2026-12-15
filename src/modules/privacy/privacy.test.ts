@@ -8,6 +8,7 @@ import {
   exportFileName,
   notExported,
 } from "./tables";
+import { deletionErrorCode, deletionSchema, signedInRecently } from "./deletion";
 
 /** Table names whose Row type has a `user_id` column, read from the generated types. */
 function tablesWithUserId() {
@@ -42,5 +43,30 @@ describe("data export coverage", () => {
     expect(exportErrorCode("export_rate_limited")).toBe("rateLimited");
     expect(exportErrorCode("export_in_progress")).toBe("inProgress");
     expect(exportErrorCode("other")).toBe("unexpected");
+  });
+});
+
+describe("account deletion", () => {
+  const now = 1_800_000_000;
+
+  it("accepts only a recent sign-in with a timestamp", () => {
+    expect(signedInRecently([{ method: "oauth", timestamp: now - 60 }], now)).toBe(true);
+    expect(signedInRecently([{ method: "password", timestamp: now - 11 * 60 }], now)).toBe(false);
+    expect(signedInRecently(["oauth"], now)).toBe(false);
+    expect(signedInRecently(undefined, now)).toBe(false);
+    expect(signedInRecently([{ method: "oauth", timestamp: now + 3600 }], now)).toBe(false);
+  });
+
+  it("requires the confirmation box", () => {
+    expect(deletionSchema.safeParse({ confirm: true }).success).toBe(true);
+    expect(deletionSchema.safeParse({ confirm: false }).error?.issues[0]?.message).toBe(
+      "confirmRequired",
+    );
+  });
+
+  it("maps database refusals to message keys", () => {
+    expect(deletionErrorCode("sole_admin")).toBe("soleAdmin");
+    expect(deletionErrorCode("deletion_already_requested")).toBe("alreadyRequested");
+    expect(deletionErrorCode("x")).toBe("unexpected");
   });
 });

@@ -354,7 +354,6 @@
     "exporting": "Preparing your export…",
     "ready": "Your export from {date} is ready: <link>download it</link>. The link works until {expires}.",
     "nextAllowed": "You can request a new export after {date}.",
-    "deletionSoon": "Deleting your account from settings is coming soon. Until then, contact support to delete it.",
     "errors": {
       "unexpected": "The export could not be created. Please try again.",
       "inProgress": "An export is already being prepared. Wait a moment and reload the page.",
@@ -364,6 +363,29 @@
       "title": "AceLingo data export",
       "generated": "Created: {date} (UTC)",
       "format": "Each file holds one kind of data as JSON. Times are in UTC."
+    },
+    "exportTitle": "Export my data",
+    "deletion": {
+      "title": "Delete my account",
+      "body": "Your account is locked at once and deleted after {days} days. Until then you can sign in to cancel or export your data. Schools you belong to keep their own records, without your personal data.",
+      "password": "Your password",
+      "passwordHint": "Enter it to confirm that it is you.",
+      "recentSignInHint": "For your security, sign out and sign in again with Google if your last sign-in was more than 10 minutes ago.",
+      "confirm": "I understand that my account and learning data will be deleted after {days} days.",
+      "submit": "Delete my account",
+      "pendingTitle": "Your account will be deleted",
+      "pendingBody": "Your account and data will be deleted on {date}. Until then the account is locked. You can keep it or download your data.",
+      "cancel": "Keep my account",
+      "errors": {
+        "unexpected": "Something went wrong. Please try again.",
+        "confirmRequired": "Tick the box to confirm.",
+        "passwordRequired": "Enter your password.",
+        "passwordWrong": "The password is not correct.",
+        "signInAgain": "Sign out and sign in again, then try within 10 minutes.",
+        "soleAdmin": "You are the only administrator of an organization. Make someone else an administrator first.",
+        "alreadyRequested": "Deletion has already been requested.",
+        "notRequested": "This account is not waiting for deletion."
+      }
     }
   }
 }

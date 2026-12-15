@@ -210,7 +210,9 @@ select is(
     'set_learner_language_status(uuid,text) -> authenticated', -- S3 language status (task 1.21)
     'set_onboarding_step(text) -> authenticated',          -- onboarding (task 1.19)
     'set_primary_language(uuid) -> authenticated',         -- primary language (task 1.21)
-    'set_self_level(uuid,uuid) -> authenticated'           -- R6 level history (task 1.19)
+    'set_self_level(uuid,uuid) -> authenticated',          -- R6 level history (task 1.19)
+    'tidy_export_files(integer) -> service_role',          -- nightly tidy job (ADR 0029)
+    'tidy_records() -> service_role'                       -- nightly tidy job (ADR 0029)
   ]::text[],
   'SECURITY DEFINER functions and their grants match the reviewed list'
 );

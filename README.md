@@ -24,22 +24,22 @@ pnpm dev
 
 ## Commands
 
-| Command                             | What it does                                                    |
-| ----------------------------------- | --------------------------------------------------------------- |
-| `pnpm install`                      | Install dependencies                                            |
-| `pnpm dev`                          | Start the dev server on http://localhost:3000                   |
-| `pnpm build`                        | Production build                                                |
-| `pnpm typecheck`                    | TypeScript, strict mode                                         |
-| `pnpm lint`                         | ESLint, including architecture boundaries; fails on any warning |
-| `pnpm format` / `pnpm format:check` | Prettier                                                        |
-| `pnpm test`                         | Unit tests (Vitest)                                             |
-| `pnpm check`                        | Everything above except the build                               |
-| `pnpm e2e`                          | Playwright end-to-end and accessibility tests                   |
-| `pnpm db:start` / `pnpm db:stop`    | Local Supabase in Docker (database, auth, API)                  |
-| `pnpm db:reset`                     | Rebuild the local database from `supabase/migrations`           |
-| `pnpm db:test`                      | pgTAP tests, including the security invariants                  |
-| `pnpm db:lint`                      | plpgsql_check on every database function                        |
-| `pnpm test:integration`             | The purge worker against the local stack (ADR 0028)             |
+| Command                             | What it does                                                           |
+| ----------------------------------- | ---------------------------------------------------------------------- |
+| `pnpm install`                      | Install dependencies                                                   |
+| `pnpm dev`                          | Start the dev server on http://localhost:3000                          |
+| `pnpm build`                        | Production build                                                       |
+| `pnpm typecheck`                    | TypeScript, strict mode                                                |
+| `pnpm lint`                         | ESLint, including architecture boundaries; fails on any warning        |
+| `pnpm format` / `pnpm format:check` | Prettier                                                               |
+| `pnpm test`                         | Unit tests (Vitest)                                                    |
+| `pnpm check`                        | Everything above except the build                                      |
+| `pnpm e2e`                          | Playwright end-to-end and accessibility tests                          |
+| `pnpm db:start` / `pnpm db:stop`    | Local Supabase in Docker (database, auth, API)                         |
+| `pnpm db:reset`                     | Rebuild the local database from `supabase/migrations`                  |
+| `pnpm db:test`                      | pgTAP tests, including the security invariants                         |
+| `pnpm db:lint`                      | plpgsql_check on every database function                               |
+| `pnpm test:integration`             | The purge worker and tidy job against the local stack (ADR 0028, 0029) |
 
 ## Database
 

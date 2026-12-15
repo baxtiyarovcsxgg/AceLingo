@@ -54,7 +54,7 @@ jobs:
       - name: Purge
         env:
           SUPABASE_URL: ${{ vars.PRODUCTION_SUPABASE_URL }}
-          SUPABASE_SECRET_KEY: ${{ secrets.PURGE_SUPABASE_SECRET_KEY }}
+          SUPABASE_SECRET_KEY: ${{ secrets.JOBS_SUPABASE_SECRET_KEY }}
           PURGE_LEDGER_BUCKET: ${{ vars.PURGE_LEDGER_BUCKET }}
           PURGE_LEDGER_MIN_RETENTION_DAYS: ${{ vars.PURGE_LEDGER_MIN_RETENTION_DAYS || '365' }}
         run: node scripts/purge-accounts.mts

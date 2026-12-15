@@ -1,6 +1,6 @@
 # 0024. Self-service data export under the user's own session
 
-- Status: Accepted
+- Status: Accepted, amended by [0029](0029-nightly-tidy-job.md)
 - Date: 2026-12-15
 
 ## Context

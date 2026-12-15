@@ -36,8 +36,9 @@ CI proves the gate refuses the placeholder row from `supabase/seed.sql` on every
    GitHub. Note the outputs `LedgerBucketName` and `PurgeWorkerRoleArn`.
 2. In GitHub → Settings → Environments → `production`:
    - under deployment branches, allow `main` only;
-   - add the secret `PURGE_SUPABASE_SECRET_KEY`, a secret key of the production project
-     made for this worker only (Supabase → Project Settings → API Keys → new secret key).
+   - add the secret `JOBS_SUPABASE_SECRET_KEY`, a secret key of the production project
+     made for the scheduled jobs only (Supabase → Project Settings → API Keys → new secret
+     key). The purge worker and the nightly tidy job use it.
 3. Add the repository variables `PURGE_LEDGER_BUCKET` and `PURGE_LEDGER_ROLE_ARN` (the stack
    outputs). `PURGE_LEDGER_REGION` and `PURGE_LEDGER_MIN_RETENTION_DAYS` are optional
    (defaults: eu-central-1 and 365).
@@ -45,3 +46,10 @@ CI proves the gate refuses the placeholder row from `supabase/seed.sql` on every
 5. Actions → Purge accounts → Run workflow. Check that it passes and that the bucket has a
    new object under `checkpoints/`.
 6. Run the restore drill on staging (backup-restore.md) and record it in the Phase 1 review.
+
+## Nightly tidy job (ADR 0029), required before public launch
+
+It needs only `PRODUCTION_SUPABASE_URL` and the secret `JOBS_SUPABASE_SECRET_KEY` from the
+section above. Once both exist, run Actions → Nightly tidy → Run workflow once and check
+that it passes. A failed run sends an email from GitHub. Nothing is lost if it fails: the
+next night removes the files.

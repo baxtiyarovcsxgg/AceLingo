@@ -64,6 +64,6 @@ Findings: none that needed a change. Known, accepted limits are listed below.
 | Restore drill and S1 restore drill on staging                   | Staging                  | Public launch      |
 | Automated purge: deploy the AWS stack, set variables (ADR 0028) | Owner's AWS account      | Public launch      |
 | MFA reset support address                                       | Owner's email domain     | Beta               |
-| Nightly tidy job (expired export files, stale requests)         | Build                    | Public launch      |
+| Nightly tidy job: set the jobs' secret (ADR 0029)               | Production project       | Public launch      |
 | Applying stored theme and locale at sign-in                     | Build                    | Nothing (polish)   |
 | Manual screen-reader pass                                       | Tester                   | Beta (recommended) |

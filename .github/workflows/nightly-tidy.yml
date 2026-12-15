@@ -1,0 +1,44 @@
+name: Nightly tidy
+
+# ADR 0029: removes export files nobody can download any more (expired after 7 days, or
+# never completed), fails exports that have been pending for over 15 minutes, and removes
+# IP addresses from audit entries older than 90 days. Skipped until the production project
+# exists (repository variable PRODUCTION_SUPABASE_URL unset).
+
+on:
+  schedule:
+    - cron: "43 3 * * *" # 03:43 UTC every day, after the purge
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-tidy
+  cancel-in-progress: false
+
+jobs:
+  tidy:
+    name: Remove expired export files and close stale records
+    if: ${{ vars.PRODUCTION_SUPABASE_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # The environment's deployment branch rule allows main only.
+    environment: production
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Tidy
+        env:
+          SUPABASE_URL: ${{ vars.PRODUCTION_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.JOBS_SUPABASE_SECRET_KEY }}
+        run: node scripts/tidy.mts

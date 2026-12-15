@@ -1278,6 +1278,8 @@ export type Database = {
       set_onboarding_step: { Args: { p_step: string }; Returns: string };
       set_primary_language: { Args: { p_learner_language: string }; Returns: undefined };
       set_self_level: { Args: { p_learner_language: string; p_level: string }; Returns: undefined };
+      tidy_export_files: { Args: { p_limit?: number }; Returns: string[] };
+      tidy_records: { Args: Record<PropertyKey, never>; Returns: Json };
     };
     Enums: {
       cefr_band: "A1" | "A2" | "B1" | "B2" | "C1" | "C2";

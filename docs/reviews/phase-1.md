@@ -65,5 +65,4 @@ Findings: none that needed a change. Known, accepted limits are listed below.
 | Automated purge: deploy the AWS stack, set variables (ADR 0028) | Owner's AWS account      | Public launch      |
 | MFA reset support address                                       | Owner's email domain     | Beta               |
 | Nightly tidy job: set the jobs' secret (ADR 0029)               | Production project       | Public launch      |
-| Applying stored theme and locale at sign-in                     | Build                    | Nothing (polish)   |
 | Manual screen-reader pass                                       | Tester                   | Beta (recommended) |

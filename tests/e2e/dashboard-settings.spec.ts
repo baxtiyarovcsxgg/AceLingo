@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { signUpAndConfirm, uniqueEmail, waitForHydration } from "./helpers";
+import { signIn, signUpAndConfirm, uniqueEmail, waitForHydration } from "./helpers";
 
 /**
  * Task 1.21: the dashboard, "My languages" and settings show and change real data only.
@@ -128,4 +128,35 @@ test("settings change the name, goal, time zone, theme and interface language", 
     page.getByText("Здравствуйте, Aziza Karimova").filter({ visible: true }),
   ).toBeVisible();
   await expect(page.getByRole("region", { name: "Цель на день" })).toContainText("30 минут в день");
+});
+
+test("a sign-in on another device opens in the stored language and theme", async ({
+  page,
+  browser,
+}) => {
+  const email = uniqueEmail("prefs");
+  await signUpAndConfirm(page, email);
+  await page.goto("/en/settings");
+  await waitForHydration(page);
+  await page.getByLabel("Theme").selectOption("dark");
+  await page.getByLabel("Interface language").selectOption("uz");
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(page).toHaveURL(/\/uz\/settings$/);
+
+  // A new device: no session, no theme in localStorage, English in the address.
+  const other = await browser.newContext({ storageState: { cookies: [], origins: [] } });
+  const otherPage = await other.newPage();
+  await signIn(otherPage, email);
+  await expect(otherPage).toHaveURL(/\/uz\/dashboard$/);
+  await expect(otherPage.locator("html")).toHaveClass(/\bdark\b/);
+  await expect.poll(() => otherPage.evaluate(() => localStorage.getItem("theme"))).toBe("dark");
+  // The hand-over cookie is used once and removed.
+  await expect
+    .poll(async () => (await other.cookies()).some((c) => c.name === "acelingo-theme-sync"))
+    .toBe(false);
+
+  // Only the sign-in applies them: afterwards the address decides the language again.
+  await otherPage.goto("/en/dashboard");
+  await expect(otherPage).toHaveURL(/\/en\/dashboard$/);
+  await other.close();
 });

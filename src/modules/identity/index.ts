@@ -15,3 +15,4 @@ export {
   splitLocale,
 } from "./routes";
 export { countryOptions, isCountryCode } from "./countries";
+export { getSignInPreferences, type SignInPreferences } from "./preferences";

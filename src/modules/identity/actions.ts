@@ -1,10 +1,12 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { cookies } from "next/headers";
 import { redirect as redirectExternal } from "next/navigation";
 import { publicEnv } from "@/lib/env/public";
 import type { OAuthProvider } from "@/lib/env/schema";
-import { createClient } from "@/lib/supabase/server";
+import { themeSyncCookie, themeSyncCookieOptions } from "@/lib/preferences/theme-sync";
+import { createClient, type ServerClient } from "@/lib/supabase/server";
 import { defaultLocale, type EnabledLocale, isEnabledLocale } from "@/modules/i18n";
 import { redirect } from "@/modules/i18n/navigation";
 import { getAssurance } from "./account";
@@ -26,6 +28,7 @@ import {
   type ProfileInput,
   profileSchema,
 } from "./onboarding";
+import { getSignInPreferences } from "./preferences";
 import { hasRecentRecovery } from "./recovery";
 import { type SettingsInput, settingsSchema } from "./settings";
 import {
@@ -66,6 +69,22 @@ export type FormResult =
 
 function localeOrDefault(locale: unknown): EnabledLocale {
   return isEnabledLocale(locale) ? locale : defaultLocale;
+}
+
+/**
+ * At the end of a sign-in (ADR 0030): hands the stored theme to this browser and returns the
+ * stored interface language, or `fallback` while the settings are not readable yet.
+ */
+async function applySignInPreferences(
+  supabase: ServerClient,
+  fallback: EnabledLocale,
+): Promise<EnabledLocale> {
+  const preferences = await getSignInPreferences(supabase);
+  if (preferences.theme) {
+    const secure = publicEnv.NEXT_PUBLIC_APP_URL.startsWith("https://");
+    (await cookies()).set(themeSyncCookie, preferences.theme, themeSyncCookieOptions(secure));
+  }
+  return preferences.locale ?? fallback;
 }
 
 function fieldErrors(issues: { path: PropertyKey[]; message: string }[]) {
@@ -145,7 +164,11 @@ export async function signIn(input: SignInInput, locale: string): Promise<FormRe
 
   // With an authenticator the session is only aal1 (and RLS hides the account) until the code.
   const hasAuthenticator = (data.user.factors ?? []).some((factor) => factor.status === "verified");
-  redirect({ href: hasAuthenticator ? mfaChallengePath : afterSignInPath, locale: ui });
+  if (hasAuthenticator) {
+    redirect({ href: mfaChallengePath, locale: ui });
+    return { ok: true };
+  }
+  redirect({ href: afterSignInPath, locale: await applySignInPreferences(supabase, ui) });
   return { ok: true };
 }
 
@@ -301,7 +324,7 @@ export async function verifyMfaCode(
   if (error) return { ok: false, error: mfaErrorCode(error.code) };
 
   const next = isChallengeTarget(target) ? challengeTargets[target] : afterSignInPath;
-  redirect({ href: next, locale: ui });
+  redirect({ href: next, locale: await applySignInPreferences(supabase, ui) });
   return { ok: true };
 }
 

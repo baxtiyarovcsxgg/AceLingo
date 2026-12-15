@@ -1,6 +1,6 @@
 # 0023. Dashboard, "My languages" and settings with real data only
 
-- Status: Accepted
+- Status: Accepted, amended by [0030](0030-preferences-at-sign-in.md)
 - Date: 2026-12-15
 
 ## Context

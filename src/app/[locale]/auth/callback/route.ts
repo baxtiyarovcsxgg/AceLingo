@@ -1,7 +1,9 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { publicEnv } from "@/lib/env/public";
+import { themeSyncCookie, themeSyncCookieOptions } from "@/lib/preferences/theme-sync";
 import { createClient } from "@/lib/supabase/server";
 import { defaultLocale, isEnabledLocale } from "@/modules/i18n";
-import { afterSignInPath, oauthFailedPath } from "@/modules/identity";
+import { afterSignInPath, getSignInPreferences, oauthFailedPath } from "@/modules/identity";
 
 /**
  * Where Supabase Auth returns the browser after Google consent: exchanges the one-time code
@@ -21,10 +23,23 @@ export async function GET(
   target.search = "";
   target.pathname = `/${locale}${oauthFailedPath}`;
 
+  let theme: string | null = null;
   if (code) {
     const supabase = await createClient();
     const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) target.pathname = `/${locale}${afterSignInPath}`;
+    if (!error) {
+      // The stored interface language and theme apply at sign-in (ADR 0030). A new account
+      // has no settings yet beyond the defaults, and one with an authenticator reads them
+      // only after its code.
+      const preferences = await getSignInPreferences(supabase);
+      target.pathname = `/${preferences.locale ?? locale}${afterSignInPath}`;
+      theme = preferences.theme;
+    }
   }
-  return NextResponse.redirect(target);
+  const response = NextResponse.redirect(target);
+  if (theme) {
+    const secure = publicEnv.NEXT_PUBLIC_APP_URL.startsWith("https://");
+    response.cookies.set(themeSyncCookie, theme, themeSyncCookieOptions(secure));
+  }
+  return response;
 }

@@ -387,5 +387,9 @@
         "notRequested": "Bu hesap silinmeyi beklemiyor."
       }
     }
+  },
+  "Maintenance": {
+    "title": "Bakım çalışması",
+    "body": "AceLingo bakım nedeniyle kısa bir süre kullanılamıyor. Verileriniz güvende. Lütfen birkaç dakika sonra tekrar deneyin."
   }
 }

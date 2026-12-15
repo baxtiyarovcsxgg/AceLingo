@@ -1,0 +1,36 @@
+name: Launch gate
+
+# Architecture T5: production must not open before every launch country has a reviewed,
+# current age rule. Vercel's Deployment Checks require this job before a production
+# deployment is promoted (docs/runbooks/production-launch.md). Until the production project
+# exists (repository variable PRODUCTION_SUPABASE_URL unset), the job is skipped.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: Launch gate (reviewed age rules)
+    if: ${{ vars.PRODUCTION_SUPABASE_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+
+      - name: Every launch country has a reviewed, current age rule
+        env:
+          SUPABASE_URL: ${{ vars.PRODUCTION_SUPABASE_URL }}
+          # Public by design: the same key ships in the browser bundle.
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.PRODUCTION_SUPABASE_PUBLISHABLE_KEY }}
+          LAUNCH_COUNTRIES: ${{ vars.LAUNCH_COUNTRIES || 'UZ' }}
+        run: node scripts/launch-gate.mts

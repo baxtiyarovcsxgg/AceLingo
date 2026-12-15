@@ -51,6 +51,9 @@ export const serverEnvSchema = publicEnvSchema
     SUPABASE_SECRET_KEY: nonEmpty
       .refine((v) => v.startsWith("sb_secret_"), "must be a Supabase secret key (sb_secret_...)")
       .optional(),
+    // "on" shows every page as down for maintenance, e.g. during a restore from backup
+    // (docs/runbooks/backup-restore.md). Changing it needs a redeploy.
+    MAINTENANCE_MODE: z.enum(["on", "off"]).default("off"),
   })
   .superRefine((env, ctx) => {
     if (env.APP_ENV === "development") return;

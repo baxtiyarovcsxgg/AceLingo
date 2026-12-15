@@ -387,5 +387,9 @@
         "notRequested": "Bu hisob o‘chirishni kutmayapti."
       }
     }
+  },
+  "Maintenance": {
+    "title": "Texnik ishlar",
+    "body": "AceLingo texnik ishlar sababli qisqa vaqtga ishlamayapti. Maʼlumotlaringiz xavfsiz. Bir necha daqiqadan soʻng qayta urinib koʻring."
   }
 }

@@ -387,5 +387,9 @@
         "notRequested": "此账户没有等待删除。"
       }
     }
+  },
+  "Maintenance": {
+    "title": "维护中",
+    "body": "AceLingo 正在进行维护，暂时无法使用。您的数据是安全的。请几分钟后再试。"
   }
 }

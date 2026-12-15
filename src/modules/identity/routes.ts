@@ -39,6 +39,9 @@ function matches(path: string, prefix: string) {
 }
 
 /** Splits `/en/dashboard` into `{ locale: "en", rest: "/dashboard" }`. */
+/** Shown for every page while MAINTENANCE_MODE is on (the proxy rewrites to it). */
+export const maintenancePath = "/maintenance";
+
 export function splitLocale(pathname: string) {
   const [, locale = "", ...rest] = pathname.split("/");
   return { locale, rest: `/${rest.join("/")}`.replace(/\/$/, "") || "/" };

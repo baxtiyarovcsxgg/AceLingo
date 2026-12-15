@@ -2,7 +2,9 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 import {
   createPendingAccount,
+  PASSWORD,
   signIn,
+  signUpAndConfirm,
   signUpToOnboarding,
   uniqueEmail,
   USER_STATE,
@@ -129,4 +131,34 @@ test("keyboard focus is visible on interactive elements", async ({ page }) => {
   await expect(button).toBeFocused();
   const boxShadow = await button.evaluate((el) => getComputedStyle(el).boxShadow);
   expect(boxShadow).not.toBe("none");
+});
+
+test.describe("keyboard only", () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  test("signing in needs no mouse", async ({ page }) => {
+    const email = uniqueEmail("a11y-keys");
+    await signUpAndConfirm(page, email);
+    await page.context().clearCookies();
+
+    await page.goto("/en/sign-in");
+    await waitForHydration(page);
+    const emailField = page.getByRole("textbox", { name: "Email" });
+    // Tab from the top of the page until the email field has focus, as a keyboard user would.
+    for (
+      let i = 0;
+      i < 30 && !(await emailField.evaluate((el) => el === document.activeElement));
+      i++
+    ) {
+      await page.keyboard.press("Tab");
+    }
+    await expect(emailField).toBeFocused();
+    await page.keyboard.type(email);
+    await page.keyboard.press("Tab");
+    await expect(page.getByLabel("Password", { exact: true })).toBeFocused();
+    await page.keyboard.type(PASSWORD);
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/en\/dashboard$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Dashboard" })).toBeVisible();
+  });
 });

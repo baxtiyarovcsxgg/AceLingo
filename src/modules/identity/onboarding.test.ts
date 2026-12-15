@@ -3,7 +3,6 @@ import {
   firstLanguageSchema,
   isOnboardingIntent,
   isOnboardingStep,
-  levelLabel,
   onboardingErrorCode,
   previousStep,
   profileSchema,
@@ -71,10 +70,5 @@ describe("onboarding errors and labels", () => {
     expect(onboardingErrorCode("framework_not_available")).toBe("languageUnavailable");
     expect(onboardingErrorCode("step_not_ready")).toBe("stepNotReady");
     expect(onboardingErrorCode("something else")).toBe("unexpected");
-  });
-
-  it("formats level codes the same in every language", () => {
-    expect(levelLabel("TOPIK_1")).toBe("TOPIK 1");
-    expect(levelLabel("B2")).toBe("B2");
   });
 });

@@ -155,9 +155,7 @@
     "vocabulary": "Vocabolario",
     "progress": "Progressi",
     "security": "Sicurezza",
-    "settings": "Impostazioni",
-    "dashboardTitle": "La tua dashboard è in arrivo",
-    "dashboardBody": "Qui compariranno le tue lingue, i tuoi obiettivi e i tuoi progressi."
+    "settings": "Impostazioni"
   },
   "Onboarding": {
     "metaTitle": "Configura il tuo account",
@@ -247,6 +245,106 @@
       "rateLimited": "Oggi hai già creato diverse organizzazioni. Riprova domani.",
       "notEligible": "Il tuo account non può creare organizzazioni.",
       "stepNotReady": "Completa prima questo passaggio."
+    },
+    "dashboardTitle": "Le tue organizzazioni",
+    "dashboardEmpty": "Non fai parte di nessuna scuola né spazio docente.",
+    "personalSpace": "Il mio spazio docente",
+    "workspacesSoon": "Gli spazi di lavoro delle organizzazioni arriveranno presto.",
+    "roles": {
+      "institution_admin": "Amministrazione",
+      "teacher": "Docente",
+      "student": "Studente"
+    }
+  },
+  "Dashboard": {
+    "title": "Pannello",
+    "greeting": "Ciao, {name}",
+    "intro": "Le tue lingue, il tuo obiettivo e le tue organizzazioni in un unico posto.",
+    "dailyGoalTitle": "Obiettivo giornaliero",
+    "dailyGoalValue": "{minutes} minuti al giorno",
+    "dailyGoalHint": "Il tempo nelle lezioni conterà per questo obiettivo quando le lezioni saranno disponibili.",
+    "changeGoal": "Modifica nelle impostazioni",
+    "coursesTitle": "I corsi stanno arrivando",
+    "coursesBody": "Qui compariranno lezioni, esercizi e monitoraggio dei progressi."
+  },
+  "Languages": {
+    "title": "Le mie lingue",
+    "description": "Scegli i tuoi livelli e la lingua principale, e metti in pausa o archivia le lingue che non stai studiando ora.",
+    "dashboardTitle": "Le tue lingue",
+    "manage": "Gestisci lingue",
+    "emptyTitle": "Ancora nessuna lingua",
+    "emptyBody": "Aggiungi la lingua che vuoi imparare per iniziare.",
+    "currentTitle": "In studio ora",
+    "archivedTitle": "Archiviate",
+    "archivedNote": "Le lingue archiviate conservano la cronologia dei livelli. Ripristinane una per continuare.",
+    "primary": "Principale",
+    "status": {
+      "active": "Attiva",
+      "paused": "In pausa",
+      "archived": "Archiviata"
+    },
+    "levelLabel": "Il tuo livello",
+    "levelValue": "Livello: {level}",
+    "levelNotSet": "Livello non indicato",
+    "levelHint": "La tua stima personale. Più avanti un test di livello potrà verificarla.",
+    "placementValue": "Risultato del test di livello: {level}",
+    "saveLevel": "Salva livello",
+    "saved": "Salvato.",
+    "makePrimary": "Rendi principale",
+    "primaryNote": "Rendi principale un’altra lingua prima di archiviare questa.",
+    "pause": "Metti in pausa",
+    "resume": "Riprendi",
+    "archive": "Archivia",
+    "restore": "Ripristina",
+    "addTitle": "Aggiungi una lingua",
+    "limitNote": "Puoi studiare fino a {max} lingue contemporaneamente. Quelle archiviate non contano.",
+    "allAdded": "Hai aggiunto tutte le lingue disponibili al momento.",
+    "languageLabel": "Lingua",
+    "languagePlaceholder": "Scegli una lingua",
+    "levelOptional": "Il tuo livello (facoltativo)",
+    "levelUnknown": "Non lo so ancora",
+    "add": "Aggiungi lingua",
+    "errors": {
+      "unexpected": "Qualcosa è andato storto. Riprova.",
+      "languageRequired": "Scegli una lingua.",
+      "languageUnavailable": "Questa lingua non è ancora disponibile.",
+      "levelInvalid": "Scegli un livello dall’elenco.",
+      "tooManyLanguages": "Stai già studiando {max} lingue. Archiviane una per aggiungerne un’altra.",
+      "primaryArchived": "Rendi principale un’altra lingua prima di archiviare questa.",
+      "notFound": "Questa lingua non è più nel tuo elenco. Ricarica la pagina."
+    }
+  },
+  "Settings": {
+    "title": "Impostazioni",
+    "securityNote": "Password e verifica in due passaggi si trovano nella pagina <link>Sicurezza</link>.",
+    "profileTitle": "Profilo",
+    "displayName": "Il tuo nome",
+    "displayNameHint": "Visibile ai tuoi insegnanti e compagni.",
+    "preferencesTitle": "Preferenze",
+    "interfaceLanguage": "Lingua dell’interfaccia",
+    "theme": "Tema",
+    "themes": {
+      "system": "Come il dispositivo",
+      "light": "Chiaro",
+      "dark": "Scuro"
+    },
+    "timezone": "Fuso orario",
+    "timezoneHint": "Usato per l’obiettivo giornaliero e, in futuro, per i promemoria.",
+    "dailyGoal": "Obiettivo giornaliero",
+    "dailyGoalHint": "Quanto tempo vuoi studiare ogni giorno.",
+    "minutesPerDay": "{minutes} minuti al giorno",
+    "save": "Salva modifiche",
+    "saved": "Modifiche salvate.",
+    "loadFailedTitle": "Impossibile caricare le impostazioni",
+    "loadFailedBody": "Ricarica la pagina. Se il problema persiste, esci e accedi di nuovo.",
+    "errors": {
+      "unexpected": "Qualcosa è andato storto. Riprova.",
+      "displayNameRequired": "Inserisci il tuo nome.",
+      "displayNameTooLong": "Al massimo 80 caratteri.",
+      "localeInvalid": "Scegli una lingua dall’elenco.",
+      "themeInvalid": "Scegli un tema dall’elenco.",
+      "timezoneInvalid": "Scegli un fuso orario dall’elenco.",
+      "goalRequired": "Scegli un obiettivo giornaliero."
     }
   }
 }

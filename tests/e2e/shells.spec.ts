@@ -117,15 +117,20 @@ test("planned features are not dead links", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/en/dashboard");
   const nav = page.getByRole("navigation", { name: "App" });
-  // Only built pages are links: Dashboard and Security (task 1.15).
-  await expect(nav.getByRole("link")).toHaveText(["Dashboard", "Security"]);
+  // Only built pages are links (tasks 1.15, 1.21).
+  await expect(nav.getByRole("link")).toHaveText([
+    "Dashboard",
+    "My languages",
+    "Security",
+    "Settings",
+  ]);
   await expect(nav.locator("[aria-disabled='true']", { hasText: "Vocabulary" })).toHaveCount(1);
 });
 
 test("changing the language keeps the page", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/en/dashboard");
-  const language = page.getByLabel("Language");
+  const language = page.getByLabel("Language", { exact: true });
   await waitForHydration(language);
   await language.selectOption("de");
   await expect(page).toHaveURL(/\/de\/dashboard$/);

@@ -155,9 +155,7 @@
     "vocabulary": "Kelimeler",
     "progress": "İlerleme",
     "security": "Güvenlik",
-    "settings": "Ayarlar",
-    "dashboardTitle": "Panon yolda",
-    "dashboardBody": "Dillerin, hedeflerin ve ilerlemen burada görünecek."
+    "settings": "Ayarlar"
   },
   "Onboarding": {
     "metaTitle": "Hesabını ayarla",
@@ -247,6 +245,106 @@
       "rateLimited": "Bugün zaten birkaç kurum oluşturdun. Yarın tekrar dene.",
       "notEligible": "Hesabın kurum oluşturamaz.",
       "stepNotReady": "Önce bu adımı tamamla."
+    },
+    "dashboardTitle": "Kurumlarınız",
+    "dashboardEmpty": "Herhangi bir okulun veya öğretmen alanının üyesi değilsiniz.",
+    "personalSpace": "Öğretmen alanım",
+    "workspacesSoon": "Kurum çalışma alanları yakında geliyor.",
+    "roles": {
+      "institution_admin": "Yönetici",
+      "teacher": "Öğretmen",
+      "student": "Öğrenci"
+    }
+  },
+  "Dashboard": {
+    "title": "Panel",
+    "greeting": "Merhaba, {name}",
+    "intro": "Dilleriniz, hedefiniz ve kurumlarınız tek bir yerde.",
+    "dailyGoalTitle": "Günlük hedef",
+    "dailyGoalValue": "Günde {minutes} dakika",
+    "dailyGoalHint": "Dersler açıldığında derslerde geçen süre bu hedefe sayılacak.",
+    "changeGoal": "Ayarlardan değiştir",
+    "coursesTitle": "Kurslar yolda",
+    "coursesBody": "Dersler, alıştırmalar ve ilerleme takibi burada görünecek."
+  },
+  "Languages": {
+    "title": "Dillerim",
+    "description": "Seviyelerinizi ve ana dilinizi seçin, şu an öğrenmediğiniz dilleri duraklatın veya arşivleyin.",
+    "dashboardTitle": "Dilleriniz",
+    "manage": "Dilleri yönet",
+    "emptyTitle": "Henüz dil yok",
+    "emptyBody": "Başlamak için öğrenmek istediğiniz dili ekleyin.",
+    "currentTitle": "Şu an öğreniyorum",
+    "archivedTitle": "Arşiv",
+    "archivedNote": "Arşivlenen diller seviye geçmişini korur. Devam etmek için birini geri yükleyin.",
+    "primary": "Ana dil",
+    "status": {
+      "active": "Etkin",
+      "paused": "Duraklatıldı",
+      "archived": "Arşivlendi"
+    },
+    "levelLabel": "Seviyeniz",
+    "levelValue": "Seviye: {level}",
+    "levelNotSet": "Seviye belirtilmedi",
+    "levelHint": "Kendi tahmininiz. İleride bir seviye testi bunu kontrol edebilecek.",
+    "placementValue": "Seviye testi sonucu: {level}",
+    "saveLevel": "Seviyeyi kaydet",
+    "saved": "Kaydedildi.",
+    "makePrimary": "Ana dil yap",
+    "primaryNote": "Bu dili arşivlemeden önce başka bir dili ana dil yapın.",
+    "pause": "Duraklat",
+    "resume": "Devam et",
+    "archive": "Arşivle",
+    "restore": "Geri yükle",
+    "addTitle": "Dil ekle",
+    "limitNote": "Aynı anda en fazla {max} dil öğrenebilirsiniz. Arşivlenen diller sayılmaz.",
+    "allAdded": "Şu an mevcut olan tüm dilleri eklediniz.",
+    "languageLabel": "Dil",
+    "languagePlaceholder": "Bir dil seçin",
+    "levelOptional": "Seviyeniz (isteğe bağlı)",
+    "levelUnknown": "Henüz bilmiyorum",
+    "add": "Dil ekle",
+    "errors": {
+      "unexpected": "Bir sorun oluştu. Lütfen tekrar deneyin.",
+      "languageRequired": "Bir dil seçin.",
+      "languageUnavailable": "Bu dil henüz mevcut değil.",
+      "levelInvalid": "Listeden bir seviye seçin.",
+      "tooManyLanguages": "Zaten {max} dil öğreniyorsunuz. Başka bir dil eklemek için birini arşivleyin.",
+      "primaryArchived": "Bu dili arşivlemeden önce başka bir dili ana dil yapın.",
+      "notFound": "Bu dil artık listenizde değil. Sayfayı yenileyin."
+    }
+  },
+  "Settings": {
+    "title": "Ayarlar",
+    "securityNote": "Şifre ve iki adımlı doğrulama <link>Güvenlik</link> sayfasında.",
+    "profileTitle": "Profil",
+    "displayName": "Adınız",
+    "displayNameHint": "Öğretmenleriniz ve sınıf arkadaşlarınız görür.",
+    "preferencesTitle": "Tercihler",
+    "interfaceLanguage": "Arayüz dili",
+    "theme": "Tema",
+    "themes": {
+      "system": "Cihazla aynı",
+      "light": "Açık",
+      "dark": "Koyu"
+    },
+    "timezone": "Saat dilimi",
+    "timezoneHint": "Günlük hedefiniz ve ileride hatırlatmalar için kullanılır.",
+    "dailyGoal": "Günlük hedef",
+    "dailyGoalHint": "Her gün ne kadar çalışmak istiyorsunuz.",
+    "minutesPerDay": "Günde {minutes} dakika",
+    "save": "Değişiklikleri kaydet",
+    "saved": "Değişiklikler kaydedildi.",
+    "loadFailedTitle": "Ayarlar yüklenemedi",
+    "loadFailedBody": "Sayfayı yenileyin. Sorun sürerse çıkış yapıp yeniden giriş yapın.",
+    "errors": {
+      "unexpected": "Bir sorun oluştu. Lütfen tekrar deneyin.",
+      "displayNameRequired": "Adınızı girin.",
+      "displayNameTooLong": "En fazla 80 karakter kullanın.",
+      "localeInvalid": "Listeden bir dil seçin.",
+      "themeInvalid": "Listeden bir tema seçin.",
+      "timezoneInvalid": "Listeden bir saat dilimi seçin.",
+      "goalRequired": "Bir günlük hedef seçin."
     }
   }
 }

@@ -4,7 +4,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public;
 
-select plan(57);
+select plan(58);
 
 create function pg_temp.act_as(p_user uuid, p_aal text default 'aal1') returns void language plpgsql as $$
 begin
@@ -96,10 +96,13 @@ select throws_ok($$update public.learner_level_events set kind = 'mock_exam'$$, 
 select throws_ok($$insert into public.learner_level_events (learner_language_id, user_id, framework_code, level_id, kind)
                    values ((select id from ids where name = 'ja'), auth.uid(), 'jlpt', pg_temp.lvl('jlpt', 'N1'), 'mock_exam')$$,
   '42501', null, 'level history cannot be written directly');
+-- Since task 1.21 status changes go through set_learner_language_status (test 011).
 select throws_ok($$update public.learner_languages set status = 'archived' where id = (select id from ids where name = 'ja')$$,
-  '23514', 'primary_language_archived', 'the primary language cannot be archived');
-select lives_ok($$update public.learner_languages set status = 'archived', goals = '{"purpose": "travel"}'
-                   where id = (select id from ids where name = 'es')$$, 'another language can be archived');
+  '42501', null, 'status is not updated directly');
+select lives_ok($$update public.learner_languages set goals = '{"purpose": "travel"}'
+                   where id = (select id from ids where name = 'es')$$, 'goals are updated directly');
+select lives_ok($$select public.set_learner_language_status((select id from ids where name = 'es'), 'archived')$$,
+  'another language can be archived');
 select is(public.add_learner_language('es'), (select id from ids where name = 'es'),
   're-adding a language reactivates the same row, so history continues');
 select is((select status || ':' || (self_level_id = pg_temp.lvl('cefr', 'B2'))::text from public.learner_languages

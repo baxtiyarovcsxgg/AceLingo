@@ -155,9 +155,7 @@
     "vocabulary": "المفردات",
     "progress": "التقدّم",
     "security": "الأمان",
-    "settings": "الإعدادات",
-    "dashboardTitle": "لوحة التحكم الخاصة بك في الطريق",
-    "dashboardBody": "ستظهر هنا لغاتك وأهدافك وتقدّمك."
+    "settings": "الإعدادات"
   },
   "Onboarding": {
     "metaTitle": "إعداد حسابك",
@@ -247,6 +245,106 @@
       "rateLimited": "أنشأت عدة مؤسسات اليوم. حاول غدًا.",
       "notEligible": "لا يمكن لحسابك إنشاء مؤسسات.",
       "stepNotReady": "أكمل هذه الخطوة أولًا."
+    },
+    "dashboardTitle": "مؤسساتك",
+    "dashboardEmpty": "لست عضوًا في أي مدرسة أو مساحة تدريس.",
+    "personalSpace": "مساحتي للتدريس",
+    "workspacesSoon": "مساحات عمل المؤسسات قادمة قريبًا.",
+    "roles": {
+      "institution_admin": "مسؤول",
+      "teacher": "معلّم",
+      "student": "طالب"
+    }
+  },
+  "Dashboard": {
+    "title": "لوحة التحكم",
+    "greeting": "مرحبًا، {name}",
+    "intro": "لغاتك وهدفك ومؤسساتك في مكان واحد.",
+    "dailyGoalTitle": "الهدف اليومي",
+    "dailyGoalValue": "{minutes} دقيقة يوميًا",
+    "dailyGoalHint": "سيُحتسب الوقت الذي تقضيه في الدروس ضمن هذا الهدف عند إتاحة الدروس.",
+    "changeGoal": "تغييره من الإعدادات",
+    "coursesTitle": "الدورات في الطريق",
+    "coursesBody": "ستظهر هنا الدروس والتمارين ومتابعة التقدّم."
+  },
+  "Languages": {
+    "title": "لغاتي",
+    "description": "اختر مستوياتك ولغتك الأساسية، وأوقف مؤقتًا أو أرشف اللغات التي لا تتعلمها الآن.",
+    "dashboardTitle": "لغاتك",
+    "manage": "إدارة اللغات",
+    "emptyTitle": "لا توجد لغات بعد",
+    "emptyBody": "أضف اللغة التي تريد تعلّمها لتبدأ.",
+    "currentTitle": "أتعلّمها الآن",
+    "archivedTitle": "المؤرشفة",
+    "archivedNote": "تحتفظ اللغات المؤرشفة بسجل مستوياتها. استعد لغة لتتابع.",
+    "primary": "أساسية",
+    "status": {
+      "active": "نشطة",
+      "paused": "متوقفة مؤقتًا",
+      "archived": "مؤرشفة"
+    },
+    "levelLabel": "مستواك",
+    "levelValue": "المستوى: {level}",
+    "levelNotSet": "لم يُحدَّد المستوى",
+    "levelHint": "تقديرك الشخصي. سيتمكن اختبار تحديد المستوى من التحقق منه لاحقًا.",
+    "placementValue": "نتيجة اختبار تحديد المستوى: {level}",
+    "saveLevel": "حفظ المستوى",
+    "saved": "تم الحفظ.",
+    "makePrimary": "اجعلها أساسية",
+    "primaryNote": "اجعل لغة أخرى أساسية قبل أرشفة هذه اللغة.",
+    "pause": "إيقاف مؤقت",
+    "resume": "متابعة",
+    "archive": "أرشفة",
+    "restore": "استعادة",
+    "addTitle": "إضافة لغة",
+    "limitNote": "يمكنك تعلّم ما يصل إلى {max} لغات في وقت واحد. لا تُحتسب اللغات المؤرشفة.",
+    "allAdded": "لقد أضفت كل اللغات المتاحة حاليًا.",
+    "languageLabel": "اللغة",
+    "languagePlaceholder": "اختر لغة",
+    "levelOptional": "مستواك (اختياري)",
+    "levelUnknown": "لا أعرف بعد",
+    "add": "إضافة اللغة",
+    "errors": {
+      "unexpected": "حدث خطأ ما. يُرجى المحاولة مرة أخرى.",
+      "languageRequired": "اختر لغة.",
+      "languageUnavailable": "هذه اللغة غير متاحة بعد.",
+      "levelInvalid": "اختر مستوى من القائمة.",
+      "tooManyLanguages": "أنت تتعلّم {max} لغات بالفعل. أرشف واحدة لتضيف أخرى.",
+      "primaryArchived": "اجعل لغة أخرى أساسية قبل أرشفة هذه اللغة.",
+      "notFound": "لم تعد هذه اللغة في قائمتك. أعد تحميل الصفحة."
+    }
+  },
+  "Settings": {
+    "title": "الإعدادات",
+    "securityNote": "كلمة المرور والتحقق بخطوتين موجودان في صفحة <link>الأمان</link>.",
+    "profileTitle": "الملف الشخصي",
+    "displayName": "اسمك",
+    "displayNameHint": "يراه معلّموك وزملاؤك.",
+    "preferencesTitle": "التفضيلات",
+    "interfaceLanguage": "لغة الواجهة",
+    "theme": "المظهر",
+    "themes": {
+      "system": "مثل الجهاز",
+      "light": "فاتح",
+      "dark": "داكن"
+    },
+    "timezone": "المنطقة الزمنية",
+    "timezoneHint": "تُستخدم لهدفك اليومي، ولاحقًا للتذكيرات.",
+    "dailyGoal": "الهدف اليومي",
+    "dailyGoalHint": "كم من الوقت تريد أن تدرس كل يوم.",
+    "minutesPerDay": "{minutes} دقيقة يوميًا",
+    "save": "حفظ التغييرات",
+    "saved": "تم حفظ التغييرات.",
+    "loadFailedTitle": "تعذّر تحميل الإعدادات",
+    "loadFailedBody": "أعد تحميل الصفحة. إذا تكرر ذلك، سجّل الخروج ثم سجّل الدخول مرة أخرى.",
+    "errors": {
+      "unexpected": "حدث خطأ ما. يُرجى المحاولة مرة أخرى.",
+      "displayNameRequired": "أدخل اسمك.",
+      "displayNameTooLong": "استخدم 80 حرفًا على الأكثر.",
+      "localeInvalid": "اختر لغة من القائمة.",
+      "themeInvalid": "اختر مظهرًا من القائمة.",
+      "timezoneInvalid": "اختر منطقة زمنية من القائمة.",
+      "goalRequired": "اختر هدفًا يوميًا."
     }
   }
 }

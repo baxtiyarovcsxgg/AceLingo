@@ -155,9 +155,7 @@
     "vocabulary": "Vocabulary",
     "progress": "Progress",
     "security": "Security",
-    "settings": "Settings",
-    "dashboardTitle": "Your dashboard is on its way",
-    "dashboardBody": "Your languages, goals and progress will appear here."
+    "settings": "Settings"
   },
   "Onboarding": {
     "metaTitle": "Set up your account",
@@ -247,6 +245,106 @@
       "rateLimited": "You have created several organizations today. Try again tomorrow.",
       "notEligible": "Your account cannot create organizations.",
       "stepNotReady": "Finish this step first."
+    },
+    "dashboardTitle": "Your organizations",
+    "dashboardEmpty": "You are not a member of a school or teaching space.",
+    "personalSpace": "My teaching space",
+    "workspacesSoon": "Organization workspaces are coming soon.",
+    "roles": {
+      "institution_admin": "Administrator",
+      "teacher": "Teacher",
+      "student": "Student"
+    }
+  },
+  "Dashboard": {
+    "title": "Dashboard",
+    "greeting": "Hello, {name}",
+    "intro": "Your languages, goal and organizations in one place.",
+    "dailyGoalTitle": "Daily goal",
+    "dailyGoalValue": "{minutes} minutes a day",
+    "dailyGoalHint": "Time spent in lessons will count toward this goal once lessons open.",
+    "changeGoal": "Change in settings",
+    "coursesTitle": "Courses are on their way",
+    "coursesBody": "Lessons, practice and progress tracking will appear here."
+  },
+  "Languages": {
+    "title": "My languages",
+    "description": "Choose your levels and your primary language, and pause or archive languages you are not learning now.",
+    "dashboardTitle": "Your languages",
+    "manage": "Manage languages",
+    "emptyTitle": "No languages yet",
+    "emptyBody": "Add the language you want to learn to get started.",
+    "currentTitle": "Learning now",
+    "archivedTitle": "Archived",
+    "archivedNote": "Archived languages keep their level history. Restore one to continue.",
+    "primary": "Primary",
+    "status": {
+      "active": "Active",
+      "paused": "Paused",
+      "archived": "Archived"
+    },
+    "levelLabel": "Your level",
+    "levelValue": "Level: {level}",
+    "levelNotSet": "Level not set",
+    "levelHint": "Your own estimate. A placement test will be able to check it later.",
+    "placementValue": "Placement test result: {level}",
+    "saveLevel": "Save level",
+    "saved": "Saved.",
+    "makePrimary": "Make primary",
+    "primaryNote": "Make another language primary before archiving this one.",
+    "pause": "Pause",
+    "resume": "Resume",
+    "archive": "Archive",
+    "restore": "Restore",
+    "addTitle": "Add a language",
+    "limitNote": "You can learn up to {max} languages at once. Archived languages do not count.",
+    "allAdded": "You have added every language available now.",
+    "languageLabel": "Language",
+    "languagePlaceholder": "Choose a language",
+    "levelOptional": "Your level (optional)",
+    "levelUnknown": "I don't know yet",
+    "add": "Add language",
+    "errors": {
+      "unexpected": "Something went wrong. Please try again.",
+      "languageRequired": "Choose a language.",
+      "languageUnavailable": "This language is not available yet.",
+      "levelInvalid": "Choose a level from the list.",
+      "tooManyLanguages": "You are learning {max} languages already. Archive one to add another.",
+      "primaryArchived": "Make another language primary before archiving this one.",
+      "notFound": "This language is no longer in your list. Reload the page."
+    }
+  },
+  "Settings": {
+    "title": "Settings",
+    "securityNote": "Password and two-step verification are on the <link>Security</link> page.",
+    "profileTitle": "Profile",
+    "displayName": "Your name",
+    "displayNameHint": "Shown to your teachers and classmates.",
+    "preferencesTitle": "Preferences",
+    "interfaceLanguage": "Interface language",
+    "theme": "Theme",
+    "themes": {
+      "system": "Same as device",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "timezone": "Time zone",
+    "timezoneHint": "Used for your daily goal and, later, reminders.",
+    "dailyGoal": "Daily goal",
+    "dailyGoalHint": "How long you want to study each day.",
+    "minutesPerDay": "{minutes} minutes a day",
+    "save": "Save changes",
+    "saved": "Changes saved.",
+    "loadFailedTitle": "Settings could not be loaded",
+    "loadFailedBody": "Reload the page. If this keeps happening, sign out and sign in again.",
+    "errors": {
+      "unexpected": "Something went wrong. Please try again.",
+      "displayNameRequired": "Enter your name.",
+      "displayNameTooLong": "Use at most 80 characters.",
+      "localeInvalid": "Choose a language from the list.",
+      "themeInvalid": "Choose a theme from the list.",
+      "timezoneInvalid": "Choose a time zone from the list.",
+      "goalRequired": "Choose a daily goal."
     }
   }
 }

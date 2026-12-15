@@ -155,9 +155,7 @@
     "vocabulary": "語彙",
     "progress": "進捗",
     "security": "セキュリティ",
-    "settings": "設定",
-    "dashboardTitle": "ダッシュボードは準備中です",
-    "dashboardBody": "ここに言語、目標、進捗が表示されます。"
+    "settings": "設定"
   },
   "Onboarding": {
     "metaTitle": "アカウントの設定",
@@ -247,6 +245,106 @@
       "rateLimited": "本日はすでに複数の組織を作成しています。明日もう一度お試しください。",
       "notEligible": "このアカウントでは組織を作成できません。",
       "stepNotReady": "先にこのステップを完了してください。"
+    },
+    "dashboardTitle": "所属組織",
+    "dashboardEmpty": "学校や個人の指導スペースに所属していません。",
+    "personalSpace": "マイ指導スペース",
+    "workspacesSoon": "組織のワークスペースは近日公開予定です。",
+    "roles": {
+      "institution_admin": "管理者",
+      "teacher": "教師",
+      "student": "生徒"
+    }
+  },
+  "Dashboard": {
+    "title": "ダッシュボード",
+    "greeting": "こんにちは、{name} さん",
+    "intro": "あなたの言語、目標、所属組織をまとめて確認できます。",
+    "dailyGoalTitle": "1日の目標",
+    "dailyGoalValue": "1日 {minutes} 分",
+    "dailyGoalHint": "レッスンが公開されると、レッスンの学習時間がこの目標に加算されます。",
+    "changeGoal": "設定で変更",
+    "coursesTitle": "コースは準備中です",
+    "coursesBody": "レッスン、練習、進捗の記録がここに表示されます。"
+  },
+  "Languages": {
+    "title": "マイ言語",
+    "description": "レベルとメイン言語を選び、今学んでいない言語は一時停止またはアーカイブできます。",
+    "dashboardTitle": "あなたの言語",
+    "manage": "言語を管理",
+    "emptyTitle": "まだ言語がありません",
+    "emptyBody": "学びたい言語を追加して始めましょう。",
+    "currentTitle": "学習中",
+    "archivedTitle": "アーカイブ",
+    "archivedNote": "アーカイブした言語もレベルの履歴は残ります。続けるには復元してください。",
+    "primary": "メイン",
+    "status": {
+      "active": "学習中",
+      "paused": "一時停止中",
+      "archived": "アーカイブ済み"
+    },
+    "levelLabel": "あなたのレベル",
+    "levelValue": "レベル：{level}",
+    "levelNotSet": "レベル未設定",
+    "levelHint": "あなた自身の見積もりです。後でレベル判定テストで確認できるようになります。",
+    "placementValue": "レベル判定テストの結果：{level}",
+    "saveLevel": "レベルを保存",
+    "saved": "保存しました。",
+    "makePrimary": "メインにする",
+    "primaryNote": "この言語をアーカイブする前に、別の言語をメインにしてください。",
+    "pause": "一時停止",
+    "resume": "再開",
+    "archive": "アーカイブ",
+    "restore": "復元",
+    "addTitle": "言語を追加",
+    "limitNote": "同時に学べる言語は最大 {max} 個です。アーカイブした言語は数えません。",
+    "allAdded": "現在利用できる言語はすべて追加済みです。",
+    "languageLabel": "言語",
+    "languagePlaceholder": "言語を選択",
+    "levelOptional": "あなたのレベル（任意）",
+    "levelUnknown": "まだわからない",
+    "add": "言語を追加",
+    "errors": {
+      "unexpected": "問題が発生しました。もう一度お試しください。",
+      "languageRequired": "言語を選択してください。",
+      "languageUnavailable": "この言語はまだ利用できません。",
+      "levelInvalid": "一覧からレベルを選択してください。",
+      "tooManyLanguages": "すでに {max} 個の言語を学習中です。追加するには1つをアーカイブしてください。",
+      "primaryArchived": "この言語をアーカイブする前に、別の言語をメインにしてください。",
+      "notFound": "この言語はもう一覧にありません。ページを再読み込みしてください。"
+    }
+  },
+  "Settings": {
+    "title": "設定",
+    "securityNote": "パスワードと2段階認証は<link>セキュリティ</link>ページにあります。",
+    "profileTitle": "プロフィール",
+    "displayName": "名前",
+    "displayNameHint": "先生やクラスメートに表示されます。",
+    "preferencesTitle": "表示と学習",
+    "interfaceLanguage": "表示言語",
+    "theme": "テーマ",
+    "themes": {
+      "system": "デバイスに合わせる",
+      "light": "ライト",
+      "dark": "ダーク"
+    },
+    "timezone": "タイムゾーン",
+    "timezoneHint": "1日の目標や、今後はリマインダーに使われます。",
+    "dailyGoal": "1日の目標",
+    "dailyGoalHint": "毎日どれくらい学習したいか。",
+    "minutesPerDay": "1日 {minutes} 分",
+    "save": "変更を保存",
+    "saved": "変更を保存しました。",
+    "loadFailedTitle": "設定を読み込めませんでした",
+    "loadFailedBody": "ページを再読み込みしてください。繰り返す場合は、ログアウトしてもう一度ログインしてください。",
+    "errors": {
+      "unexpected": "問題が発生しました。もう一度お試しください。",
+      "displayNameRequired": "名前を入力してください。",
+      "displayNameTooLong": "80文字以内で入力してください。",
+      "localeInvalid": "一覧から言語を選択してください。",
+      "themeInvalid": "一覧からテーマを選択してください。",
+      "timezoneInvalid": "一覧からタイムゾーンを選択してください。",
+      "goalRequired": "1日の目標を選択してください。"
     }
   }
 }

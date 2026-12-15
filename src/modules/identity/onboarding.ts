@@ -66,8 +66,3 @@ export function onboardingErrorCode(message: string | undefined) {
       return "unexpected";
   }
 }
-
-/** "TOPIK_1" -> "TOPIK 1"; level codes are the same in every interface language. */
-export function levelLabel(code: string) {
-  return code.replaceAll("_", " ");
-}

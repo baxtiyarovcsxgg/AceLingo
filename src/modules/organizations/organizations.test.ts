@@ -5,6 +5,7 @@ import {
   slugPattern,
   suggestSlug,
 } from "./schemas";
+import { groupMemberships } from "./memberships";
 
 describe("suggestSlug", () => {
   it("turns a name into a valid web address", () => {
@@ -56,5 +57,26 @@ describe("createOrganizationSchema", () => {
     expect(createOrganizationErrorCode("country_not_reviewed")).toBe("countryNotReviewed");
     expect(createOrganizationErrorCode("new row violates check", "23514")).toBe("slugInvalid");
     expect(createOrganizationErrorCode("boom")).toBe("unexpected");
+  });
+});
+
+describe("groupMemberships", () => {
+  it("lists each organization once, the personal space first, roles in a fixed order", () => {
+    const school = { id: "s", name: "Zeta School", type: "school" as const };
+    const other = { id: "a", name: "Alpha Center", type: "language_school" as const };
+    const personal = { id: "p", name: "Ann", type: "personal" as const };
+    expect(
+      groupMemberships([
+        { role: "student", organization: school },
+        { role: "teacher", organization: personal },
+        { role: "institution_admin", organization: personal },
+        { role: "teacher", organization: other },
+        { role: "institution_admin", organization: school },
+      ]),
+    ).toEqual([
+      { ...personal, roles: ["institution_admin", "teacher"] },
+      { ...other, roles: ["teacher"] },
+      { ...school, roles: ["institution_admin", "student"] },
+    ]);
   });
 });

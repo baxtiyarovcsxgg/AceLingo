@@ -2,7 +2,13 @@
  * Paths (after the locale prefix) that need a signed-in user. The proxy redirects signed-out
  * visitors before rendering; the app layout checks again, and RLS is the final authority.
  */
-export const protectedPrefixes = ["/dashboard", "/security", "/onboarding"] as const;
+export const protectedPrefixes = [
+  "/dashboard",
+  "/languages",
+  "/settings",
+  "/security",
+  "/onboarding",
+] as const;
 
 /** Paths only for signed-out visitors; signed-in users are sent to the dashboard. */
 export const guestOnlyPaths = ["/sign-in", "/sign-up", "/forgot-password"] as const;
@@ -21,6 +27,9 @@ export const passwordUpdatedPath = "/password-updated";
 /** The code challenge for accounts with an authenticator, and where they manage it. */
 export const mfaChallengePath = "/mfa";
 export const securityPath = "/security";
+
+/** Name, interface language, theme, time zone and daily goal. */
+export const settingsPath = "/settings";
 
 /** Where a failed or cancelled OAuth sign-in lands. */
 export const oauthFailedPath = "/sign-in-failed";

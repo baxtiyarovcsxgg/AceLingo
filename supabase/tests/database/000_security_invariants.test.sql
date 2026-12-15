@@ -198,7 +198,9 @@ select is(
     'revoke_invitation(uuid) -> authenticated',            -- section 7 RPC (task 1.17)
     'revoke_membership(uuid) -> authenticated',            -- section 7 RPC (task 1.17)
     'set_classroom_member(uuid,uuid,text,boolean) -> authenticated', -- section 7 RPC (task 1.18)
+    'set_learner_language_status(uuid,text) -> authenticated', -- S3 language status (task 1.21)
     'set_onboarding_step(text) -> authenticated',          -- onboarding (task 1.19)
+    'set_primary_language(uuid) -> authenticated',         -- primary language (task 1.21)
     'set_self_level(uuid,uuid) -> authenticated'           -- R6 level history (task 1.19)
   ]::text[],
   'SECURITY DEFINER functions and their grants match the reviewed list'

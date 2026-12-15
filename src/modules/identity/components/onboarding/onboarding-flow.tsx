@@ -8,12 +8,8 @@ import {
   ContinueButton,
   CreateOrganizationForm,
 } from "@/modules/organizations";
-import {
-  getAssurance,
-  getCurrentAccount,
-  getLearnableLanguages,
-  getProfileDefaults,
-} from "../../account";
+import { getLearnableLanguages } from "@/modules/learning";
+import { getAssurance, getCurrentAccount, getProfileDefaults } from "../../account";
 import { finishOnboarding } from "../../actions";
 import { needsChallenge } from "../../mfa";
 import { stepNumber, visibleStepCount } from "../../onboarding";

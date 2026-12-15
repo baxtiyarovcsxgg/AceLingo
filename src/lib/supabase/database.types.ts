@@ -166,6 +166,141 @@ export type Database = {
         };
         Relationships: [];
       };
+      classroom_members: {
+        Row: {
+          added_by: string | null;
+          classroom_id: string;
+          created_at: string;
+          org_id: string;
+          removed_at: string | null;
+          role: string;
+          status: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          added_by?: string | null;
+          classroom_id: string;
+          created_at?: string;
+          org_id: string;
+          removed_at?: string | null;
+          role: string;
+          status?: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          added_by?: string | null;
+          classroom_id?: string;
+          created_at?: string;
+          org_id?: string;
+          removed_at?: string | null;
+          role?: string;
+          status?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "classroom_members_added_by_fkey";
+            columns: ["added_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "classroom_members_classroom_id_org_id_fkey";
+            columns: ["classroom_id", "org_id"];
+            isOneToOne: false;
+            referencedRelation: "classrooms";
+            referencedColumns: ["id", "org_id"];
+          },
+          {
+            foreignKeyName: "classroom_members_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      classrooms: {
+        Row: {
+          archived_at: string | null;
+          created_at: string;
+          created_by: string | null;
+          framework_code: string | null;
+          id: string;
+          language_code: string;
+          name: string;
+          org_id: string;
+          target_level_id: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          archived_at?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          framework_code?: string | null;
+          id?: string;
+          language_code: string;
+          name: string;
+          org_id: string;
+          target_level_id?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          archived_at?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          framework_code?: string | null;
+          id?: string;
+          language_code?: string;
+          name?: string;
+          org_id?: string;
+          target_level_id?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "classrooms_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "classrooms_framework_code_target_level_id_fkey";
+            columns: ["framework_code", "target_level_id"];
+            isOneToOne: false;
+            referencedRelation: "proficiency_levels";
+            referencedColumns: ["framework_code", "id"];
+          },
+          {
+            foreignKeyName: "classrooms_language_code_fkey";
+            columns: ["language_code"];
+            isOneToOne: false;
+            referencedRelation: "languages";
+            referencedColumns: ["code"];
+          },
+          {
+            foreignKeyName: "classrooms_language_code_framework_code_fkey";
+            columns: ["language_code", "framework_code"];
+            isOneToOne: false;
+            referencedRelation: "language_frameworks";
+            referencedColumns: ["language_code", "framework_code"];
+          },
+          {
+            foreignKeyName: "classrooms_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       consent_records: {
         Row: {
           created_at: string;
@@ -917,6 +1052,10 @@ export type Database = {
       revoke_attestation: { Args: { p_attestation: string }; Returns: undefined };
       revoke_invitation: { Args: { p_invitation: string }; Returns: undefined };
       revoke_membership: { Args: { p_member: string }; Returns: undefined };
+      set_classroom_member: {
+        Args: { p_active: boolean; p_classroom: string; p_role: string; p_user: string };
+        Returns: undefined;
+      };
     };
     Enums: {
       cefr_band: "A1" | "A2" | "B1" | "B2" | "C1" | "C2";

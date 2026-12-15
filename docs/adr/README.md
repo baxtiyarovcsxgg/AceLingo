@@ -26,3 +26,4 @@ status; a new ADR supersedes it instead.
 | [0018](0018-totp-mfa.md)                         | Optional TOTP MFA enforced in RLS; backup authenticator and manual admin reset as recovery                     | Accepted                                       |
 | [0019](0019-organizations-and-memberships.md)    | Organizations and memberships checked in RLS by one helper; database invariants; append-only audit log         | Accepted                                       |
 | [0020](0020-invitations-and-membership-rpcs.md)  | Membership changes only through audited RPCs; hashed single-use invitations; per-invitation school attestation | Accepted                                       |
+| [0021](0021-classrooms-and-teacher-access.md)    | Classroom access through one helper that re-checks the organization role; NULL-safe permission checks          | Accepted                                       |

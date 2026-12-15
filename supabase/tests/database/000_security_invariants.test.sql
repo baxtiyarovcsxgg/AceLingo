@@ -182,7 +182,11 @@ select is(
     'ensure_personal_organization() -> authenticated',     -- section 7 RPC (task 1.16)
     'invite_member(uuid,text,org_role,integer) -> authenticated', -- section 7 RPC (task 1.17)
     'leave_organization(uuid) -> authenticated',           -- section 7 RPC (task 1.17)
+    'private.audit_classroom() -> (owner only)',           -- trigger on classrooms (task 1.18)
     'private.before_user_created(jsonb) -> supabase_auth_admin', -- T5 auth hook (task 1.12)
+    'private.can_see_profile(uuid) -> authenticated',      -- R2 profile visibility (task 1.18)
+    'private.can_teach_student(uuid,uuid) -> authenticated', -- R3 teacher access (task 1.18)
+    'private.classroom_role(uuid,uuid) -> authenticated',  -- R3 classroom access (task 1.18)
     'private.handle_new_user() -> (owner only)',          -- trigger on auth.users (task 1.11)
     'private.is_active_member(uuid,uuid,org_role[]) -> authenticated',  -- RLS helper (task 1.16)
     'private.is_platform_admin() -> authenticated',       -- RLS helper (task 1.16)
@@ -190,7 +194,8 @@ select is(
     'record_consent(text,boolean) -> authenticated',      -- R1 (task 1.11)
     'revoke_attestation(uuid) -> authenticated',           -- U4 attestation (task 1.17)
     'revoke_invitation(uuid) -> authenticated',            -- section 7 RPC (task 1.17)
-    'revoke_membership(uuid) -> authenticated'             -- section 7 RPC (task 1.17)
+    'revoke_membership(uuid) -> authenticated',            -- section 7 RPC (task 1.17)
+    'set_classroom_member(uuid,uuid,text,boolean) -> authenticated' -- section 7 RPC (task 1.18)
   ]::text[],
   'SECURITY DEFINER functions and their grants match the reviewed list'
 );

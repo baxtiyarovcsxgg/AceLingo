@@ -1,13 +1,21 @@
 import { ShieldAlert } from "lucide-react";
+import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { StatePanel } from "@/components/patterns/state-panel";
-import { type EnabledLocale } from "@/modules/i18n";
+import { type EnabledLocale, isEnabledLocale } from "@/modules/i18n";
 import { redirect } from "@/modules/i18n/navigation";
 import { DeletionPending } from "@/modules/privacy";
-import { getAssurance, getCurrentAccount } from "../account";
+import { getAccountSettings, getAssurance, getCurrentAccount } from "../account";
 import { needsChallenge } from "../mfa";
-import { mfaChallengePath, onboardingPath, signInPath } from "../routes";
+import {
+  afterSignInPath,
+  applyPreferencesCookie,
+  mfaChallengePath,
+  onboardingPath,
+  signInPath,
+} from "../routes";
+import { ApplyStoredPreferences } from "./apply-stored-preferences";
 import { EligibilityForm } from "./eligibility-form";
 import { SignOutButton } from "./sign-out-button";
 
@@ -44,6 +52,19 @@ export async function AccountGate({
   if (account?.eligibility === "eligible") {
     // Eligible accounts finish onboarding before the app opens; the step is in the database.
     if (account.onboardingStep !== "completed") redirect({ href: onboardingPath, locale });
+    if ((await cookies()).has(applyPreferencesCookie)) {
+      // First page after sign-in: switch to the stored language, then the stored theme.
+      const settings = await getAccountSettings();
+      if (settings && isEnabledLocale(settings.uiLocale) && settings.uiLocale !== locale) {
+        redirect({ href: afterSignInPath, locale: settings.uiLocale });
+      }
+      return (
+        <>
+          <ApplyStoredPreferences theme={settings?.theme} />
+          {children}
+        </>
+      );
+    }
     return children;
   }
 

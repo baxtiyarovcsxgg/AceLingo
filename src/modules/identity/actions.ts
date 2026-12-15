@@ -1,6 +1,7 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { cookies } from "next/headers";
 import { redirect as redirectExternal } from "next/navigation";
 import { publicEnv } from "@/lib/env/public";
 import type { OAuthProvider } from "@/lib/env/schema";
@@ -30,6 +31,7 @@ import { hasRecentRecovery } from "./recovery";
 import { type SettingsInput, settingsSchema } from "./settings";
 import {
   afterSignInPath,
+  applyPreferencesCookie,
   mfaChallengePath,
   oauthFailedPath,
   onboardingPath,
@@ -123,6 +125,16 @@ export async function signUp(input: SignUpInput, locale: string): Promise<FormRe
   return { ok: true };
 }
 
+/** Asks the account gate to apply the stored language and theme on the next app page. */
+async function markPreferencesToApply() {
+  (await cookies()).set(applyPreferencesCookie, "1", {
+    path: "/",
+    maxAge: 600,
+    sameSite: "lax",
+    secure: publicEnv.NEXT_PUBLIC_APP_URL.startsWith("https:"),
+  });
+}
+
 /** Email and password sign-in. A rejected account is signed straight out again. */
 export async function signIn(input: SignInInput, locale: string): Promise<FormResult> {
   const parsed = signInSchema.safeParse(input);
@@ -145,6 +157,7 @@ export async function signIn(input: SignInInput, locale: string): Promise<FormRe
 
   // With an authenticator the session is only aal1 (and RLS hides the account) until the code.
   const hasAuthenticator = (data.user.factors ?? []).some((factor) => factor.status === "verified");
+  await markPreferencesToApply();
   redirect({ href: hasAuthenticator ? mfaChallengePath : afterSignInPath, locale: ui });
   return { ok: true };
 }

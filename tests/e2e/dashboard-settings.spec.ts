@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { signUpAndConfirm, uniqueEmail, waitForHydration } from "./helpers";
+import { signIn, signUpAndConfirm, uniqueEmail, waitForHydration } from "./helpers";
 
 /**
  * Task 1.21: the dashboard, "My languages" and settings show and change real data only.
@@ -128,4 +128,33 @@ test("settings change the name, goal, time zone, theme and interface language", 
     page.getByText("Здравствуйте, Aziza Karimova").filter({ visible: true }),
   ).toBeVisible();
   await expect(page.getByRole("region", { name: "Цель на день" })).toContainText("30 минут в день");
+});
+
+test("the saved language and theme are applied once at the next sign-in", async ({
+  page,
+  browser,
+}) => {
+  const email = uniqueEmail("prefs");
+  await signUpAndConfirm(page, email);
+  await page.goto("/en/settings");
+  await waitForHydration(page);
+  await page.getByLabel("Interface language").selectOption("ru");
+  await page.getByLabel("Theme").selectOption("dark");
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(page).toHaveURL(/\/ru\/settings$/);
+
+  // Another device, with no theme of its own, signing in from the English page.
+  const other = await browser.newContext({ storageState: { cookies: [], origins: [] } });
+  const device = await other.newPage();
+  await signIn(device, email);
+  await expect(device).toHaveURL(/\/ru\/dashboard$/);
+  await expect(device.locator("html")).toHaveClass(/\bdark\b/);
+  await expect
+    .poll(async () => (await other.cookies()).map((c) => c.name))
+    .not.toContain("acelingo-apply-prefs");
+
+  // Choices made after sign-in stay: the stored ones are applied only once.
+  await device.goto("/en/languages");
+  await expect(device).toHaveURL(/\/en\/languages$/);
+  await other.close();
 });

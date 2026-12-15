@@ -4,6 +4,7 @@
  */
 export {
   afterSignInPath,
+  applyPreferencesCookie,
   isGuestOnlyPath,
   isProtectedPath,
   maintenancePath,

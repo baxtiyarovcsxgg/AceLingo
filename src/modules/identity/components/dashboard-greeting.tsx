@@ -6,17 +6,17 @@ import { Link } from "@/modules/i18n/navigation";
 import { getAccountSettings } from "../account";
 import { settingsPath } from "../routes";
 
-/** Dashboard heading, then a greeting with the user's name. */
+/** Dashboard heading, then a greeting with the user's name on its own line. */
 export async function DashboardGreeting() {
   const t = await getTranslations("Dashboard");
   const settings = await getAccountSettings();
   return (
     <div className="flex flex-col gap-1">
       <h1 className="text-2xl font-semibold">{t("title")}</h1>
-      <p className="text-muted-foreground">
-        {settings ? `${t("greeting", { name: settings.displayName })}. ` : null}
-        {t("intro")}
-      </p>
+      {/* The greeting stands on its own line, with no punctuation added: a name may end in a
+          period, and each language punctuates differently. */}
+      {settings ? <p className="text-lg">{t("greeting", { name: settings.displayName })}</p> : null}
+      <p className="text-muted-foreground">{t("intro")}</p>
     </div>
   );
 }

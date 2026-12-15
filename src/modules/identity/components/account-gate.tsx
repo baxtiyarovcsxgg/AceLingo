@@ -6,7 +6,7 @@ import { type EnabledLocale } from "@/modules/i18n";
 import { redirect } from "@/modules/i18n/navigation";
 import { getAssurance, getCurrentAccount } from "../account";
 import { needsChallenge } from "../mfa";
-import { mfaChallengePath, signInPath } from "../routes";
+import { mfaChallengePath, onboardingPath, signInPath } from "../routes";
 import { EligibilityForm } from "./eligibility-form";
 import { SignOutButton } from "./sign-out-button";
 
@@ -14,7 +14,7 @@ import { SignOutButton } from "./sign-out-button";
  * Server-side guard for signed-in pages: the proxy already redirects signed-out visitors, and
  * this checks again where the page renders. Accounts that have not passed the age gate see why
  * instead of the app: a pending account (created by Google sign-in) gets the eligibility step,
- * a rejected one an explanation. Postgres RLS remains the final authority on every row.
+ * a rejected one an explanation, and an unfinished onboarding is resumed. Postgres RLS remains the final authority on every row.
  */
 export async function AccountGate({
   locale,
@@ -30,7 +30,11 @@ export async function AccountGate({
 
   const account = await getCurrentAccount();
   if (!account) redirect({ href: signInPath, locale });
-  if (account?.eligibility === "eligible") return children;
+  if (account?.eligibility === "eligible") {
+    // Eligible accounts finish onboarding before the app opens; the step is in the database.
+    if (account.onboardingStep !== "completed") redirect({ href: onboardingPath, locale });
+    return children;
+  }
 
   const t = await getTranslations("Auth");
   if (account?.eligibility === "pending") {

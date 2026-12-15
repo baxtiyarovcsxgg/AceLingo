@@ -16,11 +16,22 @@ import {
   nextAuthenticatorName,
   qrCodeDataUrl,
 } from "./mfa";
+import {
+  type FirstLanguageInput,
+  firstLanguageSchema,
+  isOnboardingIntent,
+  isOnboardingStep,
+  onboardingErrorCode,
+  type OnboardingStep,
+  type ProfileInput,
+  profileSchema,
+} from "./onboarding";
 import { hasRecentRecovery } from "./recovery";
 import {
   afterSignInPath,
   mfaChallengePath,
   oauthFailedPath,
+  onboardingPath,
   passwordUpdatedPath,
   signInPath,
 } from "./routes";
@@ -375,4 +386,114 @@ export async function signOut(formData: FormData) {
   const supabase = await createClient();
   await supabase.auth.signOut({ scope: "local" });
   redirect({ href: "/", locale: localeOrDefault(formData.get("locale")) });
+}
+
+// ---------------------------------------------------------------------------
+// Onboarding (task 1.19). Each action asks the database to move the step; the database
+// checks the prerequisites, so the order cannot be skipped by calling these directly.
+// ---------------------------------------------------------------------------
+
+/** What an onboarding step reports back. Errors are keys under `Onboarding.errors`. */
+export type StepResult =
+  { ok: true } | { ok: false; error?: string; fieldErrors?: Record<string, string> };
+
+async function moveTo(step: OnboardingStep) {
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("set_onboarding_step", { p_step: step });
+  return error ? onboardingErrorCode(error.message) : null;
+}
+
+/** Locale step: stores the interface language and opens the next step in that language. */
+export async function chooseInterfaceLocale(locale: string): Promise<StepResult> {
+  if (!isEnabledLocale(locale)) return { ok: false, error: "unexpected" };
+  const supabase = await createClient();
+  const { data: auth } = await supabase.auth.getClaims();
+  if (!auth?.claims.sub) {
+    redirect({ href: signInPath, locale });
+    return { ok: true };
+  }
+  const { error } = await supabase
+    .from("user_settings")
+    .update({ ui_locale: locale })
+    .eq("user_id", auth.claims.sub);
+  if (error) return { ok: false, error: "unexpected" };
+  const failed = await moveTo("intent");
+  if (failed) return { ok: false, error: failed };
+  redirect({ href: onboardingPath, locale });
+  return { ok: true };
+}
+
+/** Intent step: learn, teach on my own, or run a school. */
+export async function chooseOnboardingIntent(intent: string): Promise<StepResult> {
+  if (!isOnboardingIntent(intent)) return { ok: false, error: "intentRequired" };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("choose_onboarding_intent", { p_intent: intent });
+  if (error) return { ok: false, error: onboardingErrorCode(error.message) };
+  refresh();
+  return { ok: true };
+}
+
+/** Profile step: the name others see, a daily goal, and the browser's time zone. */
+export async function saveOnboardingProfile(input: ProfileInput): Promise<StepResult> {
+  const parsed = profileSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, fieldErrors: fieldErrors(parsed.error.issues) };
+  const supabase = await createClient();
+  const { data: auth } = await supabase.auth.getClaims();
+  const userId = auth?.claims.sub;
+  if (!userId) return { ok: false, error: "unexpected" };
+
+  const { error: profileError } = await supabase
+    .from("profiles")
+    .update({ display_name: parsed.data.displayName })
+    .eq("id", userId);
+  if (profileError) return { ok: false, error: "unexpected" };
+  const { error: goalError } = await supabase
+    .from("user_settings")
+    .update({ daily_goal_minutes: parsed.data.dailyGoalMinutes })
+    .eq("user_id", userId);
+  if (goalError) return { ok: false, error: "unexpected" };
+  if (parsed.data.timezone) {
+    // The database validates the name; an unknown zone keeps the current one.
+    await supabase
+      .from("user_settings")
+      .update({ timezone: parsed.data.timezone })
+      .eq("user_id", userId);
+  }
+  const failed = await moveTo("role_setup");
+  if (failed) return { ok: false, error: failed };
+  refresh();
+  return { ok: true };
+}
+
+/** Learner path: the first language and, optionally, the learner's own estimate of the level. */
+export async function addFirstLanguage(
+  input: FirstLanguageInput,
+  locale: string,
+): Promise<StepResult> {
+  const parsed = firstLanguageSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, fieldErrors: fieldErrors(parsed.error.issues) };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("add_learner_language", {
+    p_language: parsed.data.language,
+    ...(parsed.data.level ? { p_self_level: parsed.data.level } : {}),
+  });
+  if (error) return { ok: false, error: onboardingErrorCode(error.message) };
+  return finishOnboarding(locale);
+}
+
+/** Last step: the database confirms the role-specific step is done, then the app opens. */
+export async function finishOnboarding(locale: string): Promise<StepResult> {
+  const failed = await moveTo("completed");
+  if (failed) return { ok: false, error: failed };
+  redirect({ href: afterSignInPath, locale: localeOrDefault(locale) });
+  return { ok: true };
+}
+
+/** Back button: any earlier step. */
+export async function goBackInOnboarding(step: string): Promise<StepResult> {
+  if (!isOnboardingStep(step) || step === "completed") return { ok: false, error: "unexpected" };
+  const failed = await moveTo(step);
+  if (failed) return { ok: false, error: failed };
+  refresh();
+  return { ok: true };
 }

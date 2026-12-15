@@ -158,5 +158,95 @@
     "settings": "Sozlamalar",
     "dashboardTitle": "Boshqaruv panelingiz tez orada tayyor boʻladi",
     "dashboardBody": "Bu yerda tillaringiz, maqsadlaringiz va natijalaringiz koʻrinadi."
+  },
+  "Onboarding": {
+    "metaTitle": "Hisobni sozlash",
+    "stepOf": "{total} tadan {step}-qadam",
+    "continue": "Davom etish",
+    "back": "Orqaga",
+    "finish": "Oʻqishni boshlash",
+    "signOut": "Chiqish",
+    "localeTitle": "Tilni tanlang",
+    "localeLead": "AceLingo menyu va xabarlarni shu tilda koʻrsatadi. Uni istalgan vaqtda oʻzgartirish mumkin.",
+    "intentTitle": "Sizni AceLingoga nima olib keldi?",
+    "intentLead": "Asosiysini tanlang. Qolganlarini keyin ham qilish mumkin.",
+    "intents": {
+      "learn": {
+        "title": "Til oʻrganmoqchiman",
+        "body": "Har bir til boʻyicha kurslar, mashq va natijalar."
+      },
+      "teach": {
+        "title": "Mustaqil dars beraman",
+        "body": "Sinflaringiz va oʻquvchilaringiz uchun shaxsiy makon."
+      },
+      "school": {
+        "title": "Maktab yoki jamoani boshqaraman",
+        "body": "Tashkilot yarating va oʻqituvchilar hamda oʻquvchilarni taklif qiling."
+      }
+    },
+    "profileTitle": "Siz haqingizda",
+    "profileLead": "Oʻqituvchilar va sinfdoshlar sizni shunday koʻradi.",
+    "displayName": "Ismingiz",
+    "displayNameHint": "Ism va familiyaning bosh harfi yetarli.",
+    "dailyGoal": "Kunlik maqsad",
+    "dailyGoalHint": "Har kuni qancha vaqt mashq qilmoqchisiz.",
+    "minutesPerDay": "Kuniga {minutes} daqiqa",
+    "roleTitle": {
+      "learn": "Birinchi tilingiz",
+      "teach": "Oʻqituvchi makoningiz",
+      "school": "Tashkilotingiz"
+    },
+    "roleLead": {
+      "learn": "Boshlash uchun tilni tanlang. Boshqalarini keyin qoʻshish mumkin.",
+      "teach": "Sinflar ochish va oʻquvchilarni taklif qilish uchun shaxsiy makon yaratamiz.",
+      "school": "Maktab, til maktabi yoki kompaniyangizni qoʻshing. Siz uning administratori boʻlasiz."
+    },
+    "languageLabel": "Oʻrganiladigan til",
+    "languagePlaceholder": "Tilni tanlang",
+    "levelLabel": "Darajangiz",
+    "levelHint": "Oʻzingizning bahoingiz. Keyinroq test uni aniqlashtiradi.",
+    "levelUnknown": "Hozircha bilmayman",
+    "startTeaching": "Makonimni yaratish",
+    "continueWithSchool": "Bosh panelga oʻtish",
+    "errors": {
+      "unexpected": "Nimadir xato ketdi. Qaytadan urinib koʻring.",
+      "intentRequired": "Bitta variantni tanlang.",
+      "displayNameRequired": "Ismingizni kiriting.",
+      "displayNameTooLong": "Koʻpi bilan 80 ta belgi.",
+      "goalRequired": "Kunlik maqsadni tanlang.",
+      "languageRequired": "Tilni tanlang.",
+      "languageUnavailable": "Bu til hozircha mavjud emas.",
+      "levelInvalid": "Roʻyxatdan darajani tanlang.",
+      "stepNotReady": "Avval bu qadamni yakunlang.",
+      "tooManyLanguages": "Bir vaqtda 10 tagacha til oʻrganish mumkin."
+    }
+  },
+  "Organizations": {
+    "name": "Tashkilot nomi",
+    "slug": "Veb-manzil",
+    "slugHint": "Kichik lotin harflari, raqamlar va chiziqchalar, 3 dan 48 gacha belgi.",
+    "type": "Turi",
+    "country": "Mamlakat",
+    "create": "Tashkilot yaratish",
+    "creating": "Yaratilmoqda…",
+    "types": {
+      "school": "Maktab",
+      "language_school": "Til maktabi",
+      "company": "Kompaniya",
+      "other": "Boshqa"
+    },
+    "errors": {
+      "unexpected": "Nimadir xato ketdi. Qaytadan urinib koʻring.",
+      "nameRequired": "Tashkilot nomini kiriting.",
+      "nameTooLong": "Koʻpi bilan 120 ta belgi.",
+      "slugInvalid": "3 dan 48 gacha kichik lotin harfi, raqam yoki chiziqcha.",
+      "slugTaken": "Bu manzil band. Boshqasini sinab koʻring.",
+      "typeRequired": "Turini tanlang.",
+      "countryRequired": "Mamlakatni tanlang.",
+      "countryNotReviewed": "Bu mamlakatda hozircha tashkilot ochib boʻlmaydi.",
+      "rateLimited": "Bugun bir nechta tashkilot yaratdingiz. Ertaga urinib koʻring.",
+      "notEligible": "Hisobingiz tashkilot yarata olmaydi.",
+      "stepNotReady": "Avval bu qadamni yakunlang."
+    }
   }
 }

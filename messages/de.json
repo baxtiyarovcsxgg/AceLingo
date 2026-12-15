@@ -158,5 +158,95 @@
     "settings": "Einstellungen",
     "dashboardTitle": "Deine Übersicht ist unterwegs",
     "dashboardBody": "Hier erscheinen bald deine Sprachen, Ziele und Fortschritte."
+  },
+  "Onboarding": {
+    "metaTitle": "Konto einrichten",
+    "stepOf": "Schritt {step} von {total}",
+    "continue": "Weiter",
+    "back": "Zurück",
+    "finish": "Mit dem Lernen beginnen",
+    "signOut": "Abmelden",
+    "localeTitle": "Sprache wählen",
+    "localeLead": "AceLingo zeigt Menüs und Nachrichten in dieser Sprache. Du kannst sie jederzeit ändern.",
+    "intentTitle": "Was führt dich zu AceLingo?",
+    "intentLead": "Wähle das Wichtigste. Den Rest kannst du später auch noch tun.",
+    "intents": {
+      "learn": {
+        "title": "Ich möchte eine Sprache lernen",
+        "body": "Kurse, Übungen und Fortschritt für jede Sprache."
+      },
+      "teach": {
+        "title": "Ich unterrichte selbstständig",
+        "body": "Ein persönlicher Bereich für deine Klassen und Lernenden."
+      },
+      "school": {
+        "title": "Ich leite eine Schule oder ein Team",
+        "body": "Erstelle deine Organisation und lade Lehrkräfte und Lernende ein."
+      }
+    },
+    "profileTitle": "Über dich",
+    "profileLead": "So sehen dich Lehrkräfte und Mitlernende.",
+    "displayName": "Dein Name",
+    "displayNameHint": "Vorname und Initial reichen.",
+    "dailyGoal": "Tagesziel",
+    "dailyGoalHint": "Wie viel Zeit du täglich üben möchtest.",
+    "minutesPerDay": "{minutes} Minuten pro Tag",
+    "roleTitle": {
+      "learn": "Deine erste Sprache",
+      "teach": "Dein Unterrichtsbereich",
+      "school": "Deine Organisation"
+    },
+    "roleLead": {
+      "learn": "Wähle eine Sprache für den Anfang. Weitere kannst du später hinzufügen.",
+      "teach": "Wir erstellen einen persönlichen Bereich, in dem du Klassen eröffnen und Lernende einladen kannst.",
+      "school": "Füge deine Schule, Sprachschule oder Firma hinzu. Du wirst ihre Administratorin bzw. ihr Administrator."
+    },
+    "languageLabel": "Zu lernende Sprache",
+    "languagePlaceholder": "Sprache wählen",
+    "levelLabel": "Dein Niveau",
+    "levelHint": "Deine eigene Einschätzung. Ein Einstufungstest kann sie später genauer machen.",
+    "levelUnknown": "Noch nicht sicher",
+    "startTeaching": "Meinen Bereich erstellen",
+    "continueWithSchool": "Weiter zum Dashboard",
+    "errors": {
+      "unexpected": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+      "intentRequired": "Wähle eine Option.",
+      "displayNameRequired": "Gib deinen Namen ein.",
+      "displayNameTooLong": "Höchstens 80 Zeichen.",
+      "goalRequired": "Wähle ein Tagesziel.",
+      "languageRequired": "Wähle eine Sprache.",
+      "languageUnavailable": "Diese Sprache ist noch nicht verfügbar.",
+      "levelInvalid": "Wähle ein Niveau aus der Liste.",
+      "stepNotReady": "Schließe zuerst diesen Schritt ab.",
+      "tooManyLanguages": "Du kannst bis zu 10 Sprachen gleichzeitig lernen."
+    }
+  },
+  "Organizations": {
+    "name": "Name der Organisation",
+    "slug": "Webadresse",
+    "slugHint": "Lateinische Kleinbuchstaben, Ziffern und Bindestriche, 3 bis 48 Zeichen.",
+    "type": "Art",
+    "country": "Land",
+    "create": "Organisation erstellen",
+    "creating": "Wird erstellt…",
+    "types": {
+      "school": "Schule",
+      "language_school": "Sprachschule",
+      "company": "Unternehmen",
+      "other": "Sonstiges"
+    },
+    "errors": {
+      "unexpected": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+      "nameRequired": "Gib den Namen der Organisation ein.",
+      "nameTooLong": "Höchstens 120 Zeichen.",
+      "slugInvalid": "3 bis 48 lateinische Kleinbuchstaben, Ziffern oder Bindestriche.",
+      "slugTaken": "Diese Adresse ist vergeben. Versuche eine andere.",
+      "typeRequired": "Wähle eine Art.",
+      "countryRequired": "Wähle ein Land.",
+      "countryNotReviewed": "In diesem Land können noch keine Organisationen eröffnet werden.",
+      "rateLimited": "Du hast heute schon mehrere Organisationen erstellt. Versuche es morgen erneut.",
+      "notEligible": "Dein Konto kann keine Organisationen erstellen.",
+      "stepNotReady": "Schließe zuerst diesen Schritt ab."
+    }
   }
 }

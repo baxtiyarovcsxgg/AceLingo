@@ -158,5 +158,95 @@
     "settings": "设置",
     "dashboardTitle": "你的仪表盘即将上线",
     "dashboardBody": "这里将显示你的语言、目标和进度。"
+  },
+  "Onboarding": {
+    "metaTitle": "设置你的账户",
+    "stepOf": "第 {step} 步，共 {total} 步",
+    "continue": "继续",
+    "back": "返回",
+    "finish": "开始学习",
+    "signOut": "退出登录",
+    "localeTitle": "选择你的语言",
+    "localeLead": "AceLingo 的菜单和消息将使用这种语言。你可以随时更改。",
+    "intentTitle": "你为什么来到 AceLingo？",
+    "intentLead": "选择最主要的一项。其他的以后也可以做。",
+    "intents": {
+      "learn": {
+        "title": "我想学习一门语言",
+        "body": "每门语言都有课程、练习和进度。"
+      },
+      "teach": {
+        "title": "我独立教学",
+        "body": "属于你的班级和学生的个人空间。"
+      },
+      "school": {
+        "title": "我管理学校或团队",
+        "body": "创建你的机构，并邀请教师和学生。"
+      }
+    },
+    "profileTitle": "关于你",
+    "profileLead": "教师和同学会这样看到你。",
+    "displayName": "你的名字",
+    "displayNameHint": "名字加姓氏首字母即可。",
+    "dailyGoal": "每日目标",
+    "dailyGoalHint": "你每天想练习多长时间。",
+    "minutesPerDay": "每天 {minutes} 分钟",
+    "roleTitle": {
+      "learn": "你的第一门语言",
+      "teach": "你的教学空间",
+      "school": "你的机构"
+    },
+    "roleLead": {
+      "learn": "选择一门语言开始。以后可以添加更多。",
+      "teach": "我们会为你创建个人空间，你可以在其中开设班级并邀请学生。",
+      "school": "添加你的学校、语言学校或公司。你将成为它的管理员。"
+    },
+    "languageLabel": "要学习的语言",
+    "languagePlaceholder": "选择一门语言",
+    "levelLabel": "你的水平",
+    "levelHint": "你自己的估计。之后可通过分级测试进一步确定。",
+    "levelUnknown": "还不确定",
+    "startTeaching": "创建我的空间",
+    "continueWithSchool": "前往控制台",
+    "errors": {
+      "unexpected": "出了点问题，请重试。",
+      "intentRequired": "请选择一项。",
+      "displayNameRequired": "请输入你的名字。",
+      "displayNameTooLong": "最多 80 个字符。",
+      "goalRequired": "请选择每日目标。",
+      "languageRequired": "请选择一门语言。",
+      "languageUnavailable": "该语言暂不可用。",
+      "levelInvalid": "请从列表中选择水平。",
+      "stepNotReady": "请先完成这一步。",
+      "tooManyLanguages": "最多可同时学习 10 门语言。"
+    }
+  },
+  "Organizations": {
+    "name": "机构名称",
+    "slug": "网址",
+    "slugHint": "小写拉丁字母、数字和连字符，3 到 48 个字符。",
+    "type": "类型",
+    "country": "国家或地区",
+    "create": "创建机构",
+    "creating": "正在创建…",
+    "types": {
+      "school": "学校",
+      "language_school": "语言学校",
+      "company": "公司",
+      "other": "其他"
+    },
+    "errors": {
+      "unexpected": "出了点问题，请重试。",
+      "nameRequired": "请输入机构名称。",
+      "nameTooLong": "最多 120 个字符。",
+      "slugInvalid": "请使用 3 到 48 个小写拉丁字母、数字或连字符。",
+      "slugTaken": "该网址已被占用，请换一个。",
+      "typeRequired": "请选择类型。",
+      "countryRequired": "请选择国家或地区。",
+      "countryNotReviewed": "暂时无法在该国家或地区开设机构。",
+      "rateLimited": "你今天已创建多个机构，请明天再试。",
+      "notEligible": "你的账户无法创建机构。",
+      "stepNotReady": "请先完成这一步。"
+    }
   }
 }

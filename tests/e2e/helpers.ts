@@ -73,13 +73,39 @@ export async function fillSignUp(
   await page.getByRole("button", { name: "Create account" }).click();
 }
 
-export async function signUpAndConfirm(page: Page, email: string) {
+/** Signs up and follows the confirmation link; the new account lands on onboarding. */
+export async function signUpToOnboarding(page: Page, email: string) {
   await fillSignUp(page, { email, name: "Aziza K." });
   await expect(page.getByRole("heading", { name: "Check your email" })).toBeVisible();
   const link = await confirmationLink(email);
   await page.goto(link);
-  await expect(page).toHaveURL(/\/en\/dashboard$/);
+  await expect(page).toHaveURL(/\/en\/onboarding$/);
   return link;
+}
+
+export async function signUpAndConfirm(page: Page, email: string) {
+  const link = await signUpToOnboarding(page, email);
+  await completeOnboarding(page);
+  return link;
+}
+
+/** The quickest path through onboarding: English, learner, Spanish without a level. */
+export async function completeOnboarding(page: Page) {
+  await expect(page.getByRole("heading", { name: "Choose your language" })).toBeVisible();
+  await waitForHydration(page);
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByRole("heading", { name: "What brings you to AceLingo?" })).toBeVisible();
+  await waitForHydration(page);
+  await page.getByRole("radio", { name: /I want to learn a language/ }).check();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByRole("heading", { name: "About you" })).toBeVisible();
+  await waitForHydration(page);
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByRole("heading", { name: "Your first language" })).toBeVisible();
+  await waitForHydration(page);
+  await page.getByLabel("Language to learn").selectOption("es");
+  await page.getByRole("button", { name: "Start learning" }).click();
+  await expect(page).toHaveURL(/\/en\/dashboard$/);
 }
 
 export async function signIn(page: Page, email: string, password = PASSWORD) {

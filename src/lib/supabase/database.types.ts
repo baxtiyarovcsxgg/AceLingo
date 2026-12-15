@@ -34,6 +34,7 @@ export type Database = {
           eligibility: string;
           eligibility_checked_at: string | null;
           eligibility_reason: string | null;
+          onboarding_intent: string | null;
           onboarding_step: string;
           residence_country: string | null;
           updated_at: string;
@@ -50,6 +51,7 @@ export type Database = {
           eligibility?: string;
           eligibility_checked_at?: string | null;
           eligibility_reason?: string | null;
+          onboarding_intent?: string | null;
           onboarding_step?: string;
           residence_country?: string | null;
           updated_at?: string;
@@ -65,6 +67,7 @@ export type Database = {
           eligibility?: string;
           eligibility_checked_at?: string | null;
           eligibility_reason?: string | null;
+          onboarding_intent?: string | null;
           onboarding_step?: string;
           residence_country?: string | null;
           updated_at?: string;
@@ -448,6 +451,139 @@ export type Database = {
           updated_at?: string;
         };
         Relationships: [];
+      };
+      learner_languages: {
+        Row: {
+          created_at: string;
+          framework_code: string;
+          goals: NonNullable<Json>;
+          id: string;
+          is_primary: boolean;
+          language_code: string;
+          placement_level_id: string | null;
+          self_level_id: string | null;
+          status: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          framework_code: string;
+          goals?: NonNullable<Json>;
+          id?: string;
+          is_primary?: boolean;
+          language_code: string;
+          placement_level_id?: string | null;
+          self_level_id?: string | null;
+          status?: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          framework_code?: string;
+          goals?: NonNullable<Json>;
+          id?: string;
+          is_primary?: boolean;
+          language_code?: string;
+          placement_level_id?: string | null;
+          self_level_id?: string | null;
+          status?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "learner_languages_framework_code_placement_level_id_fkey";
+            columns: ["framework_code", "placement_level_id"];
+            isOneToOne: false;
+            referencedRelation: "proficiency_levels";
+            referencedColumns: ["framework_code", "id"];
+          },
+          {
+            foreignKeyName: "learner_languages_framework_code_self_level_id_fkey";
+            columns: ["framework_code", "self_level_id"];
+            isOneToOne: false;
+            referencedRelation: "proficiency_levels";
+            referencedColumns: ["framework_code", "id"];
+          },
+          {
+            foreignKeyName: "learner_languages_language_code_framework_code_fkey";
+            columns: ["language_code", "framework_code"];
+            isOneToOne: false;
+            referencedRelation: "language_frameworks";
+            referencedColumns: ["language_code", "framework_code"];
+          },
+          {
+            foreignKeyName: "learner_languages_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      learner_level_events: {
+        Row: {
+          created_at: string;
+          evidence_ref: string | null;
+          framework_code: string;
+          id: number;
+          kind: string;
+          learner_language_id: string;
+          level_id: string;
+          recorded_at: string;
+          recorded_by: string | null;
+          source_org_id: string | null;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          evidence_ref?: string | null;
+          framework_code: string;
+          id?: never;
+          kind: string;
+          learner_language_id: string;
+          level_id: string;
+          recorded_at?: string;
+          recorded_by?: string | null;
+          source_org_id?: string | null;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          evidence_ref?: string | null;
+          framework_code?: string;
+          id?: never;
+          kind?: string;
+          learner_language_id?: string;
+          level_id?: string;
+          recorded_at?: string;
+          recorded_by?: string | null;
+          source_org_id?: string | null;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "learner_level_events_framework_code_level_id_fkey";
+            columns: ["framework_code", "level_id"];
+            isOneToOne: false;
+            referencedRelation: "proficiency_levels";
+            referencedColumns: ["framework_code", "id"];
+          },
+          {
+            foreignKeyName: "learner_level_events_learner_language_id_user_id_fkey";
+            columns: ["learner_language_id", "user_id"];
+            isOneToOne: false;
+            referencedRelation: "learner_languages";
+            referencedColumns: ["id", "user_id"];
+          },
+        ];
       };
       organization_invitations: {
         Row: {
@@ -985,6 +1121,10 @@ export type Database = {
     };
     Functions: {
       accept_invitation: { Args: { p_token: string }; Returns: string };
+      add_learner_language: {
+        Args: { p_framework?: string; p_language: string; p_self_level?: string };
+        Returns: string;
+      };
       attest_student: {
         Args: {
           p_basis: string;
@@ -998,6 +1138,7 @@ export type Database = {
         Args: { p_member: string; p_role: Database["public"]["Enums"]["org_role"] };
         Returns: undefined;
       };
+      choose_onboarding_intent: { Args: { p_intent: string }; Returns: undefined };
       complete_eligibility: {
         Args: {
           p_birth_month: string;
@@ -1056,6 +1197,8 @@ export type Database = {
         Args: { p_active: boolean; p_classroom: string; p_role: string; p_user: string };
         Returns: undefined;
       };
+      set_onboarding_step: { Args: { p_step: string }; Returns: string };
+      set_self_level: { Args: { p_learner_language: string; p_level: string }; Returns: undefined };
     };
     Enums: {
       cefr_band: "A1" | "A2" | "B1" | "B2" | "C1" | "C2";

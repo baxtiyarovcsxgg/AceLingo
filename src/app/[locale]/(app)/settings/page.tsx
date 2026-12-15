@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/modules/i18n/navigation";
 import { SettingsPanel } from "@/modules/identity/components/settings/settings-panel";
+import { PrivacyPanel } from "@/modules/privacy";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("App");
@@ -26,6 +27,7 @@ export default async function SettingsPage() {
         </p>
       </div>
       <SettingsPanel />
+      <PrivacyPanel />
     </div>
   );
 }

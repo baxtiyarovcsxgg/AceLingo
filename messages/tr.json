@@ -346,5 +346,24 @@
       "timezoneInvalid": "Listeden bir saat dilimi seçin.",
       "goalRequired": "Bir günlük hedef seçin."
     }
+  },
+  "Privacy": {
+    "title": "Gizlilik",
+    "exportBody": "AceLingo’nun sizinle ilgili sakladığı her şeyin bir kopyasını indirin: profil, ayarlar, onaylar, diller, seviye geçmişi ve üyelikler. Dosya JSON dosyalarından oluşan bir ZIP’tir ve 7 gün saklanır.",
+    "export": "Verilerimi dışa aktar",
+    "exporting": "Dışa aktarma hazırlanıyor…",
+    "ready": "{date} tarihli dışa aktarmanız hazır: <link>indirin</link>. Bağlantı {expires} tarihine kadar geçerli.",
+    "nextAllowed": "Yeni bir dışa aktarmayı {date} sonrasında isteyebilirsiniz.",
+    "deletionSoon": "Hesabı ayarlardan silme özelliği yakında geliyor. O zamana kadar silmek için destek ekibine yazın.",
+    "errors": {
+      "unexpected": "Dışa aktarma oluşturulamadı. Lütfen tekrar deneyin.",
+      "inProgress": "Bir dışa aktarma zaten hazırlanıyor. Biraz bekleyip sayfayı yenileyin.",
+      "rateLimited": "Verilerinizi 24 saatte bir dışa aktarabilirsiniz."
+    },
+    "readme": {
+      "title": "AceLingo veri dışa aktarımı",
+      "generated": "Oluşturulma: {date} (UTC)",
+      "format": "Her dosya bir tür veriyi JSON olarak içerir. Saatler UTC’dir."
+    }
   }
 }

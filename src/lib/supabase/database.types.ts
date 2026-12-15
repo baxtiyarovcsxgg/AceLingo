@@ -338,6 +338,57 @@ export type Database = {
         };
         Relationships: [];
       };
+      data_requests: {
+        Row: {
+          completed_at: string | null;
+          created_at: string;
+          file_expires_at: string | null;
+          file_path: string | null;
+          id: string;
+          kind: string;
+          requested_at: string;
+          scheduled_for: string | null;
+          status: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          completed_at?: string | null;
+          created_at?: string;
+          file_expires_at?: string | null;
+          file_path?: string | null;
+          id?: string;
+          kind: string;
+          requested_at?: string;
+          scheduled_for?: string | null;
+          status?: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          completed_at?: string | null;
+          created_at?: string;
+          file_expires_at?: string | null;
+          file_path?: string | null;
+          id?: string;
+          kind?: string;
+          requested_at?: string;
+          scheduled_for?: string | null;
+          status?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "data_requests_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       language_frameworks: {
         Row: {
           created_at: string;
@@ -1139,6 +1190,7 @@ export type Database = {
         Returns: undefined;
       };
       choose_onboarding_intent: { Args: { p_intent: string }; Returns: undefined };
+      complete_data_export: { Args: { p_request: string }; Returns: undefined };
       complete_eligibility: {
         Args: {
           p_birth_month: string;
@@ -1158,6 +1210,7 @@ export type Database = {
         Returns: string;
       };
       ensure_personal_organization: { Args: Record<PropertyKey, never>; Returns: string };
+      fail_data_export: { Args: { p_request: string }; Returns: undefined };
       invite_member: {
         Args: {
           p_email: string;
@@ -1190,6 +1243,7 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      request_data_export: { Args: Record<PropertyKey, never>; Returns: string };
       revoke_attestation: { Args: { p_attestation: string }; Returns: undefined };
       revoke_invitation: { Args: { p_invitation: string }; Returns: undefined };
       revoke_membership: { Args: { p_member: string }; Returns: undefined };

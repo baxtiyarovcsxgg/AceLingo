@@ -29,3 +29,4 @@ status; a new ADR supersedes it instead.
 | [0021](0021-classrooms-and-teacher-access.md)    | Classroom access through one helper that re-checks the organization role; NULL-safe permission checks          | Accepted                                       |
 | [0022](0022-onboarding-and-learner-languages.md) | Onboarding step stored and advanced in the database; learner languages with append-only level history          | Accepted, amended by 0023                      |
 | [0023](0023-dashboard-and-settings.md)           | Dashboard and settings show real data only; language status and primary changed through functions              | Accepted                                       |
+| [0024](0024-self-service-data-export.md)         | Data export under the user's own session into an owner-only bucket; a test catches unexported tables           | Accepted                                       |

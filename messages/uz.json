@@ -346,5 +346,24 @@
       "timezoneInvalid": "Ro‘yxatdan vaqt mintaqasini tanlang.",
       "goalRequired": "Kunlik maqsadni tanlang."
     }
+  },
+  "Privacy": {
+    "title": "Maxfiylik",
+    "exportBody": "AceLingo siz haqingizda saqlayotgan hamma narsaning nusxasini yuklab oling: profil, sozlamalar, roziliklar, tillar, daraja tarixi va a’zoliklar. Fayl JSON fayllardan iborat ZIP arxiv bo‘lib, 7 kun saqlanadi.",
+    "export": "Ma’lumotlarimni eksport qilish",
+    "exporting": "Eksport tayyorlanmoqda…",
+    "ready": "{date} dagi eksportingiz tayyor: <link>yuklab olish</link>. Havola {expires} gacha ishlaydi.",
+    "nextAllowed": "Yangi eksportni {date} dan keyin so‘rash mumkin.",
+    "deletionSoon": "Hisobni sozlamalardan o‘chirish tez orada qo‘shiladi. Hozircha hisobni o‘chirish uchun yordam xizmatiga yozing.",
+    "errors": {
+      "unexpected": "Eksportni yaratib bo‘lmadi. Qaytadan urinib ko‘ring.",
+      "inProgress": "Eksport allaqachon tayyorlanmoqda. Biroz kuting va sahifani yangilang.",
+      "rateLimited": "Ma’lumotlarni 24 soatda bir marta eksport qilish mumkin."
+    },
+    "readme": {
+      "title": "AceLingo ma’lumotlar eksporti",
+      "generated": "Yaratilgan: {date} (UTC)",
+      "format": "Har bir fayl bir turdagi ma’lumotni JSON formatida saqlaydi. Vaqt UTC bo‘yicha."
+    }
   }
 }

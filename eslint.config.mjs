@@ -17,7 +17,8 @@ import boundaries from "eslint-plugin-boundaries";
  * repositories and adapters.
  *
  * Executable spec: tests/unit/architecture.test.ts. Change both together.
- * src/proxy.ts (Next.js proxy, formerly middleware) is classified as a file, not an element.
+ * src/proxy.ts (Next.js proxy, formerly middleware) and the instrumentation hooks are classified
+ * as files, not elements.
  */
 export const boundaryElements = [
   { type: "app", pattern: "src/app", partialMatch: false },
@@ -31,6 +32,12 @@ export const boundaryElements = [
 // File roles inside elements. Order matters: the first exclusive match wins.
 export const boundaryFiles = [
   { category: "proxy", pattern: "src/proxy.ts", exclusive: true },
+  // Next.js instrumentation hooks (error monitoring, ADR 0026). Like the proxy, files not elements.
+  {
+    category: "instrumentation",
+    pattern: ["src/instrumentation.ts", "src/instrumentation-client.ts"],
+    exclusive: true,
+  },
   { category: "admin-client", pattern: "src/lib/supabase/admin.ts", exclusive: true },
   { category: "shared", pattern: "src/lib/**", exclusive: true },
   { category: "public", pattern: "src/modules/*/index.ts", exclusive: true },
@@ -63,6 +70,9 @@ export const boundaryPolicies = [
 
   // Request entry point: locale routing and, later, session refresh.
   { from: { file: { categories: "proxy" } }, allow: { to: [lib, modPublic, el("types")] } },
+
+  // Error monitoring setup: shared infrastructure only, never modules.
+  { from: { file: { categories: "instrumentation" } }, allow: { to: [lib, el("types")] } },
 
   // Presentation
   {

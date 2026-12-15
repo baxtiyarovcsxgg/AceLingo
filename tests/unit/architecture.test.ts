@@ -91,6 +91,11 @@ const cases: Array<[string, string, boolean]> = [
   ["src/proxy.ts", "@/lib/env", true],
   ["src/proxy.ts", "@/lib/supabase/admin", false],
 
+  // Instrumentation hooks use shared infrastructure only.
+  ["src/instrumentation.ts", "@/lib/monitoring/sentry", true],
+  ["src/instrumentation-client.ts", "@/lib/env/public", true],
+  ["src/instrumentation.ts", "@/modules/identity", false],
+
   // Domain code stays framework-free; packages like zod are fine.
   ["src/modules/identity/service.ts", "react", false],
   ["src/modules/identity/service.ts", "next/headers", false],

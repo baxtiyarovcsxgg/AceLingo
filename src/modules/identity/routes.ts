@@ -16,6 +16,12 @@ export const guestOnlyPaths = ["/sign-in", "/sign-up", "/forgot-password"] as co
 export const signInPath = "/sign-in";
 export const afterSignInPath = "/dashboard";
 
+/**
+ * Set at sign-in, read once by the account gate: the stored interface language and theme
+ * are applied on the first signed-in page, then the cookie is cleared. Holds no data.
+ */
+export const applyPreferencesCookie = "acelingo-apply-prefs";
+
 /** Where an eligible account finishes setting itself up before the app opens. */
 export const onboardingPath = "/onboarding";
 

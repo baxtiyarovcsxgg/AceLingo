@@ -27,3 +27,21 @@ reviewed, current age rule.
 4. Run the workflow by hand (Actions → Launch gate → Run workflow) and check it passes.
 
 CI proves the gate refuses the placeholder row from `supabase/seed.sql` on every pull request.
+
+## Automated purge (ADR 0028), required before public launch
+
+1. In the AWS account, region eu-central-1, CloudFormation → Create stack with
+   `infra/aws/purge-ledger.yaml`. Keep `GitHubRepository` and `GitHubEnvironment`
+   (`production`). Set `CreateGitHubOidcProvider` to `false` if the account already trusts
+   GitHub. Note the outputs `LedgerBucketName` and `PurgeWorkerRoleArn`.
+2. In GitHub → Settings → Environments → `production`:
+   - under deployment branches, allow `main` only;
+   - add the secret `PURGE_SUPABASE_SECRET_KEY`, a secret key of the production project
+     made for this worker only (Supabase → Project Settings → API Keys → new secret key).
+3. Add the repository variables `PURGE_LEDGER_BUCKET` and `PURGE_LEDGER_ROLE_ARN` (the stack
+   outputs). `PURGE_LEDGER_REGION` and `PURGE_LEDGER_MIN_RETENTION_DAYS` are optional
+   (defaults: eu-central-1 and 365).
+4. Copy the ids from the manual purge list into the ledger (account-deletion.md, end).
+5. Actions → Purge accounts → Run workflow. Check that it passes and that the bucket has a
+   new object under `checkpoints/`.
+6. Run the restore drill on staging (backup-restore.md) and record it in the Phase 1 review.

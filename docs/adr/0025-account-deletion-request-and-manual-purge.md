@@ -1,6 +1,6 @@
 # 0025. Account deletion: request with re-authentication, database lock, manual purge
 
-- Status: Accepted
+- Status: Accepted, amended by [0028](0028-automated-purge.md)
 - Date: 2026-12-15
 
 ## Context

@@ -67,6 +67,7 @@ describe("account deletion", () => {
   it("maps database refusals to message keys", () => {
     expect(deletionErrorCode("sole_admin")).toBe("soleAdmin");
     expect(deletionErrorCode("deletion_already_requested")).toBe("alreadyRequested");
+    expect(deletionErrorCode("purge_in_progress")).toBe("purgeInProgress");
     expect(deletionErrorCode("x")).toBe("unexpected");
   });
 });

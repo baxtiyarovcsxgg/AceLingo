@@ -1,0 +1,149 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  AceLingo purge ledger (ADR 0028). A write-once S3 bucket (Object Lock, compliance mode)
+  that records the user id of every purged account, and a role that only the "Purge
+  accounts" GitHub workflow, in the production environment, can assume through OIDC. The
+  role can add and read entries; nobody can change or delete one before its retention ends.
+  Deploy once in eu-central-1 (runbook production-launch.md).
+
+Parameters:
+  GitHubRepository:
+    Type: String
+    Default: baxtiyarovcsxgg/AceLingo
+    Description: owner/name of the repository whose workflow writes the ledger.
+  GitHubEnvironment:
+    Type: String
+    Default: production
+    Description: The GitHub environment the workflow runs in (deployment branch rule main).
+  RetentionDays:
+    Type: Number
+    Default: 365
+    MinValue: 365
+    Description: >
+      How long each entry is locked. Must exceed the age of the oldest backup that could
+      ever be restored (Supabase backups, PITR and any manual dump).
+  CreateGitHubOidcProvider:
+    Type: String
+    AllowedValues: ["true", "false"]
+    Default: "true"
+    Description: >
+      "false" if this AWS account already has the token.actions.githubusercontent.com
+      identity provider (an account can hold only one).
+
+Conditions:
+  CreateOidc: !Equals [!Ref CreateGitHubOidcProvider, "true"]
+
+Resources:
+  GitHubOidcProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: CreateOidc
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+
+  LedgerBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      ObjectLockEnabled: true
+      ObjectLockConfiguration:
+        ObjectLockEnabled: Enabled
+        Rule:
+          DefaultRetention:
+            Mode: COMPLIANCE
+            Days: !Ref RetentionDays
+      VersioningConfiguration:
+        Status: Enabled
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          # Entries expire once no backup that could bring the person back can exist.
+          # Object Lock keeps every version until its retention ends, whatever this says.
+          - Id: expire-after-retention
+            Status: Enabled
+            ExpirationInDays: !Ref RetentionDays
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 1
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 1
+
+  LedgerBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref LedgerBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource:
+              - !GetAtt LedgerBucket.Arn
+              - !Sub "${LedgerBucket.Arn}/*"
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+          - Sid: DenyOverwriteWithoutCondition
+            Effect: Deny
+            Principal: "*"
+            Action: s3:PutObject
+            Resource: !Sub "${LedgerBucket.Arn}/*"
+            Condition:
+              "Null":
+                s3:if-none-match: "true"
+
+  PurgeWorkerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      Description: Assumed by the AceLingo "Purge accounts" workflow to write the purge ledger.
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If
+                - CreateOidc
+                - !Ref GitHubOidcProvider
+                - !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com"
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Sub "repo:${GitHubRepository}:environment:${GitHubEnvironment}"
+      Policies:
+        - PolicyName: purge-ledger-append-and-read
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - s3:ListBucket
+                  - s3:GetBucketObjectLockConfiguration
+                Resource: !GetAtt LedgerBucket.Arn
+              - Effect: Allow
+                Action:
+                  - s3:PutObject
+                  - s3:GetObject
+                Resource: !Sub "${LedgerBucket.Arn}/*"
+
+Outputs:
+  LedgerBucketName:
+    Description: Repository variable PURGE_LEDGER_BUCKET.
+    Value: !Ref LedgerBucket
+  PurgeWorkerRoleArn:
+    Description: Repository variable PURGE_LEDGER_ROLE_ARN.
+    Value: !GetAtt PurgeWorkerRole.Arn

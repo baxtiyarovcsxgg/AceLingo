@@ -384,7 +384,8 @@
         "signInAgain": "Çıkış yapıp yeniden giriş yapın, sonra 10 dakika içinde tekrar deneyin.",
         "soleAdmin": "Bir kurumun tek yöneticisisiniz. Önce başka birini yönetici yapın.",
         "alreadyRequested": "Silme zaten istendi.",
-        "notRequested": "Bu hesap silinmeyi beklemiyor."
+        "notRequested": "Bu hesap silinmeyi beklemiyor.",
+        "purgeInProgress": "Hesabınız şu anda siliniyor ve artık korunamaz."
       }
     }
   },

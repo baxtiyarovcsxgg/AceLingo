@@ -1,61 +1,74 @@
-# Runbook: purging a deleted account (manual, until public launch)
+# Runbook: account deletion
 
-ADR 0012 and ADR 0025. A user's deletion request locks the account for 30 days. After that, a
-platform admin removes it with the steps below. Check for due accounts at least once a week.
+ADR 0025 and ADR 0028. A user's deletion request locks the account for 30 days. After that,
+the **Purge accounts** workflow (`.github/workflows/purge-accounts.yml`, daily at 02:17 UTC)
+removes it:
 
-Every step runs in the Supabase dashboard of the project (staging or production). Never
-run it from Vercel or from the app.
+1. It claims the account. From then on "Keep my account" is refused.
+2. It writes the user id to the S3 ledger.
+3. It deletes the database rows and the login in one transaction.
+4. It deletes the files in Storage.
 
-## 1. Find the due accounts
+Nobody needs to act unless a run fails. A failed run sends an email from GitHub.
 
-In **SQL Editor** (it runs as `postgres`):
+Until the ledger exists (repository variable `PURGE_LEDGER_BUCKET` unset), the workflow is
+skipped. In that case use [the manual purge](#manual-purge-before-the-ledger-exists) at least
+once a week.
+
+## When a run fails
+
+Open the failed run in GitHub → Actions → Purge accounts. Each problem is one line,
+`Purge: <user_id>: <reason>`:
+
+| Reason                                                  | What to do                                                                                                                                                                     |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `attestations_signed_by_user`                           | The user signed a school attestation, and the school must keep who signed it. Ask the school to hand the attestation over to another admin. The next run purges the account.   |
+| `purged before but back in the database (…)`            | A restore brought the person back, and the restored row has no due request. See [Re-applying a deletion after a restore](#re-applying-a-deletion-after-a-restore).             |
+| `the ledger bucket has no Object Lock…` or an AWS error | Nothing was purged. Check the stack `infra/aws/purge-ledger.yaml` and the repository variables (production-launch.md). Never point the worker at a bucket without Object Lock. |
+| Any other error                                         | The run tried every other account. Fix the cause and choose **Run workflow**. Every step can run twice safely.                                                                 |
+
+A warning such as `no run recorded on <day>` means the schedule did not run that day. The
+next run caught up. If warnings repeat, check that the workflow is enabled (Actions →
+Purge accounts).
+
+## Re-applying a deletion after a restore
+
+The ledger shows that this person was purged before. In the Supabase dashboard, open
+**SQL Editor** (it runs as `postgres`). Mark the deletion as due again:
 
 ```sql
-select * from private.due_account_deletions;
+update public.account_state
+   set deletion_requested_at = now() - interval '31 days',
+       deletion_scheduled_for = now() - interval '1 day'
+ where user_id = '<user_id>';
 ```
 
-Each row has the `user_id`, the request date and the due date. Before going on, check that
-the due date has passed.
+Then run the workflow by hand. It purges the account and its files.
 
-## 2. Remove the user's database rows
+## Manual purge (before the ledger exists)
+
+In **SQL Editor**:
 
 ```sql
-select private.purge_account('<user_id>');
+select * from private.due_account_deletions;      -- check that each due date has passed
+select private.purge_account('<user_id>');        -- rows and the login, in one transaction
 ```
 
-The function:
+`purge_account` refuses in these cases:
 
-- refuses if the grace period is still running or nothing was requested;
-- refuses if the user signed a school attestation (`attestations_signed_by_user`). The school
-  must hand the attestation over first. Write down the case and contact the school;
-- pseudonymises the user's consent records and audit entries, deletes their level history,
-  languages, personal organization (with its classrooms), profile, settings, memberships and
-  requests, and records `account.purged` under the pseudonym it returns.
+- the grace period is still running;
+- nobody asked to delete the account;
+- the user signed a school attestation (see the table above).
 
-Copy the returned pseudonym into the purge list (step 5).
+Next, open **Storage** and delete the folder named after the `user_id` in `exports` (and in
+`avatars`, once avatars ship).
 
-## 3. Delete the Storage folders
+Finally, add a line to the purge list in the team's password manager: the date and the
+`user_id`, nothing else. Once the ledger exists, copy every id on that list into it with the
+AWS CLI, then run the workflow once:
 
-In **Storage**, open each bucket below and delete the folder named after the `user_id`, if it
-exists:
+```bash
+aws s3api put-object --bucket "$PURGE_LEDGER_BUCKET" --key "entries/<user_id>.json" --if-none-match '*' --body /dev/null
+```
 
-- `exports`
-- `avatars` (once avatars ship)
-
-## 4. Delete the login
-
-In **Authentication → Users**, search for the `user_id` and delete the user. The profile is
-already gone, so nothing else cascades.
-
-## 5. Record the purge outside the database
-
-Add a line to the purge list kept in the team's password manager. The line holds the date,
-the `user_id` and the pseudonym, and nothing else. After any restore from a backup, run steps
-2 to 4 again for every id on the list that the restored database still holds.
-
-## If something fails
-
-- If `purge_account` raises an error, the transaction is rolled back and nothing is removed.
-  Fix the cause and run it again.
-- If step 3 or 4 fails after step 2, retry that step. The account can no longer sign in to
-  anything useful, because its profile is gone.
+After that, the password-manager list is no longer needed.

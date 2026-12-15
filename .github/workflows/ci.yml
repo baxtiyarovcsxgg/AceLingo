@@ -88,6 +88,13 @@ jobs:
           pnpm db:types
           git diff --exit-code -- src/lib/supabase/database.types.ts
 
+      - name: Purge worker against the local stack (ADR 0028)
+        run: |
+          eval "$(pnpm exec supabase status -o env)"
+          export API_URL DB_URL SECRET_KEY STORAGE_S3_URL S3_PROTOCOL_REGION \
+            S3_PROTOCOL_ACCESS_KEY_ID S3_PROTOCOL_ACCESS_KEY_SECRET
+          pnpm test:integration
+
       - name: Point the app at local Supabase
         run: |
           eval "$(pnpm exec supabase status -o env)"

@@ -1,8 +1,9 @@
 # Runbook: restoring the database from a backup
 
-Architecture S1 and R4, ADR 0025. A restore must never bring a deleted person back. Until the
-automated purge with its external ledger ships (before public launch), purges are recorded
-in the purge list in the team password manager (docs/runbooks/account-deletion.md, step 5).
+Architecture S1 and R4, ADR 0028. A restore must never bring a deleted person back. Every
+purged user id is in the S3 ledger, which no database restore can roll back. The
+**Purge accounts** workflow replays the ledger on every run and purges again anyone the
+restore brought back.
 
 Backups are managed by Supabase (dashboard → Database → Backups). Only the incident lead
 starts a restore, and writes every step into an incident log (incident-response.md, step 1).
@@ -21,43 +22,52 @@ starts a restore, and writes every step into an incident log (incident-response.
 
 Start the restore in Supabase (Database → Backups). Wait until the project is healthy again.
 
-## 3. Re-apply every purge newer than the restore point
+## 3. Purge everyone the restore brought back
 
-For every line in the purge list dated after the restore point, in date order:
+At once, in GitHub → Actions → **Purge accounts** → **Run workflow** (branch `main`). The run:
+
+- purges again every person in the ledger whom the restored database still holds, with
+  their login and files;
+- purges every account whose grace period has ended, including any that came due between
+  the restore point and now.
+
+If the run fails with `purged before but back in the database (no_deletion_requested)`,
+the restore point is older than that person's request. Follow "Re-applying a deletion after
+a restore" in docs/runbooks/account-deletion.md, then run the workflow again. Repeat until a
+run passes.
+
+**Before the ledger exists** (variable `PURGE_LEDGER_BUCKET` unset), the workflow is skipped.
+Instead, check every id in the purge list in the password manager that is dated after the
+restore point:
 
 ```sql
 -- SQL Editor (runs as postgres). Returns the profile if the restore brought it back.
 select id from public.profiles where id = '<user_id>';
 ```
 
-If it is there, repeat steps 2 to 4 of docs/runbooks/account-deletion.md for that id
-(`private.purge_account`, Storage folders, Authentication → Users). The restored row still
-has its deletion request, so `purge_account` accepts it.
-
-Also check accounts whose grace period ended between the restore point and now:
-
-```sql
-select * from private.due_account_deletions;
-```
-
-Purge any that are due, as in the normal runbook.
+If the profile is there, repeat the manual purge from account-deletion.md for that id.
 
 ## 4. Reopen
 
 1. Sign-ups back on (unless they were off before).
 2. `MAINTENANCE_MODE=off` in Vercel, redeploy, check the home page and a sign-in.
-3. Record the end time and the purged ids (ids only) in the incident log.
+3. Record the end time and the run's link (not the user ids) in the incident log.
 
-## Residual risk (accepted for Phase 1)
+## Residual risk
 
-Maintenance mode stops the app, not the Supabase API itself. A person whose account was
-purged after the restore point and who still holds a valid refresh token could reach their
-own restored rows through the API between step 2 and step 3. Keep that window short: do
-step 3 immediately. The automated purge (ledger plus reconciler, before public launch)
-removes this gap.
+Maintenance mode stops the app, not the Supabase API itself. Between step 2 and the end of
+step 3, a purged person who still holds a valid refresh token could reach their own
+restored rows through the API. Keep that window to minutes: start step 3 as soon as the
+project is healthy. The run takes well under a minute for hundreds of ledger entries.
 
 ## Drill
 
-Before public launch, run this once on staging: purge a test user, restore a backup from
-before the purge, follow steps 3 and 4, and confirm the user cannot sign in. Record the
-result in the Phase 1 review.
+Before public launch, run this once on staging:
+
+1. Purge a test user through the workflow.
+2. Restore a backup from before the purge.
+3. Follow steps 3 and 4.
+4. Confirm the user cannot sign in, that the run reported `1 purged again from the ledger`,
+   and that no new ledger entry was written for that user.
+
+Record the result in the Phase 1 review.

@@ -1,6 +1,6 @@
 # 0012. Manual account deletion first, automated purge before public launch
 
-- Status: Accepted
+- Status: Superseded by [0028](0028-automated-purge.md)
 - Date: 2026-12-14
 - Amends: [0011](0011-data-lifecycle.md)
 

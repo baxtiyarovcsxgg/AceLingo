@@ -39,6 +39,7 @@ pnpm dev
 | `pnpm db:reset`                     | Rebuild the local database from `supabase/migrations`           |
 | `pnpm db:test`                      | pgTAP tests, including the security invariants                  |
 | `pnpm db:lint`                      | plpgsql_check on every database function                        |
+| `pnpm test:integration`             | The purge worker against the local stack (ADR 0028)             |
 
 ## Database
 
@@ -63,6 +64,10 @@ NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321 NEXT_PUBLIC_SUPABASE_PUBLISHABLE
 NEXT_PUBLIC_AUTH_PROVIDERS=google E2E_SUPABASE_SECRET_KEY=<SECRET_KEY> \
 pnpm build && pnpm e2e
 ```
+
+`pnpm test:integration` needs the same values exported as `supabase status -o env` names them
+(`eval "$(pnpm exec supabase status -o env)"`, then export `API_URL`, `DB_URL`, `SECRET_KEY`,
+`STORAGE_S3_URL`, `S3_PROTOCOL_*`) and `psql`.
 
 `E2E_SUPABASE_SECRET_KEY` is the local stack's secret key. Only the test fixtures use it, to
 create accounts the way Google sign-in does; the app never reads it. Locally, Google sign-in

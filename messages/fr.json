@@ -384,7 +384,8 @@
         "signInAgain": "Déconnectez-vous et reconnectez-vous, puis réessayez dans les 10 minutes.",
         "soleAdmin": "Vous êtes le seul administrateur d’une organisation. Nommez d’abord une autre personne.",
         "alreadyRequested": "La suppression a déjà été demandée.",
-        "notRequested": "Ce compte n’est pas en attente de suppression."
+        "notRequested": "Ce compte n’est pas en attente de suppression.",
+        "purgeInProgress": "Votre compte est en cours de suppression et ne peut plus être conservé."
       }
     }
   },

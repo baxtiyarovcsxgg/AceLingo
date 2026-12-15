@@ -384,7 +384,8 @@
         "signInAgain": "Saia e entre de novo; depois tente em até 10 minutos.",
         "soleAdmin": "Você é a única pessoa administradora de uma organização. Nomeie outra pessoa primeiro.",
         "alreadyRequested": "A exclusão já foi solicitada.",
-        "notRequested": "Esta conta não está aguardando exclusão."
+        "notRequested": "Esta conta não está aguardando exclusão.",
+        "purgeInProgress": "A sua conta está a ser eliminada agora e já não pode ser mantida."
       }
     }
   },

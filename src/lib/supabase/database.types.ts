@@ -1225,6 +1225,24 @@ export type Database = {
         }[];
       };
       leave_organization: { Args: { p_org: string }; Returns: undefined };
+      purge_claim_account: { Args: { p_user: string }; Returns: string };
+      purge_claimed_account: { Args: { p_user: string }; Returns: undefined };
+      purge_due_accounts: {
+        Args: { p_limit?: number };
+        Returns: {
+          blocked: string;
+          user_id: string;
+        }[];
+      };
+      purge_ledger_status: {
+        Args: { p_users: string[] };
+        Returns: {
+          files: string[];
+          has_login: boolean;
+          has_profile: boolean;
+          user_id: string;
+        }[];
+      };
       record_consent: {
         Args: { p_granted: boolean; p_purpose: string };
         Returns: {

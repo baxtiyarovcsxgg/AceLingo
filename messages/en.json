@@ -384,7 +384,8 @@
         "signInAgain": "Sign out and sign in again, then try within 10 minutes.",
         "soleAdmin": "You are the only administrator of an organization. Make someone else an administrator first.",
         "alreadyRequested": "Deletion has already been requested.",
-        "notRequested": "This account is not waiting for deletion."
+        "notRequested": "This account is not waiting for deletion.",
+        "purgeInProgress": "Your account is being deleted now and can no longer be kept."
       }
     }
   },

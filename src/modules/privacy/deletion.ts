@@ -2,7 +2,8 @@ import { z } from "zod";
 
 /**
  * Account deletion (task 1.22, architecture section 8, ADR 0012): a request starts a 30-day
- * grace period during which the account is locked; a platform admin purges it afterwards.
+ * grace period during which the account is locked; the purge worker removes it afterwards
+ * (ADR 0028).
  */
 export const gracePeriodDays = 30;
 
@@ -41,6 +42,8 @@ export function deletionErrorCode(message: string | undefined) {
       return "alreadyRequested";
     case "no_deletion_requested":
       return "notRequested";
+    case "purge_in_progress":
+      return "purgeInProgress";
     default:
       return "unexpected";
   }

@@ -384,7 +384,8 @@
         "signInAgain": "Cierra sesión y vuelve a entrar; después inténtalo en menos de 10 minutos.",
         "soleAdmin": "Eres la única persona administradora de una organización. Nombra primero a otra.",
         "alreadyRequested": "Ya se ha solicitado la eliminación.",
-        "notRequested": "Esta cuenta no está pendiente de eliminación."
+        "notRequested": "Esta cuenta no está pendiente de eliminación.",
+        "purgeInProgress": "Tu cuenta se está eliminando ahora y ya no se puede conservar."
       }
     }
   },

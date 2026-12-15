@@ -1,0 +1,60 @@
+name: Purge accounts
+
+# ADR 0028: purges every account whose 30-day grace period has ended, and replays the S3
+# ledger so that no database restore brings a deleted person back. Runs daily, and by hand
+# (Run workflow) right after a restore (docs/runbooks/backup-restore.md). Until the
+# production project and the ledger exist (repository variable PURGE_LEDGER_BUCKET unset),
+# the job is skipped.
+#
+# A failed run means an account needs a platform admin (the log names the user id and the
+# reason, docs/runbooks/account-deletion.md). GitHub emails the failure to whoever last
+# changed the schedule below.
+
+on:
+  schedule:
+    - cron: "17 2 * * *" # 02:17 UTC every day
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # GitHub OIDC, to assume the ledger role in AWS without stored keys
+
+concurrency:
+  group: purge-accounts
+  cancel-in-progress: false
+
+jobs:
+  purge:
+    name: Purge due accounts and replay the ledger
+    if: ${{ vars.PURGE_LEDGER_BUCKET != '' && vars.PRODUCTION_SUPABASE_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # The environment's deployment branch rule allows main only, so only reviewed code ever
+    # sees the secret key, and the AWS role trusts this environment only.
+    environment: production
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: AWS credentials for the ledger (OIDC, one hour)
+        uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ vars.PURGE_LEDGER_ROLE_ARN }}
+          aws-region: ${{ vars.PURGE_LEDGER_REGION || 'eu-central-1' }}
+          role-session-name: purge-accounts-${{ github.run_id }}
+
+      - name: Purge
+        env:
+          SUPABASE_URL: ${{ vars.PRODUCTION_SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.PURGE_SUPABASE_SECRET_KEY }}
+          PURGE_LEDGER_BUCKET: ${{ vars.PURGE_LEDGER_BUCKET }}
+          PURGE_LEDGER_MIN_RETENTION_DAYS: ${{ vars.PURGE_LEDGER_MIN_RETENTION_DAYS || '365' }}
+        run: node scripts/purge-accounts.mts

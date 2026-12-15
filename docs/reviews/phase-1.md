@@ -55,15 +55,15 @@ Findings: none that needed a change. Known, accepted limits are listed below.
 
 ## Open items before sign-off or launch
 
-| Item                                                           | Needs                    | Blocks             |
-| -------------------------------------------------------------- | ------------------------ | ------------------ |
-| Task 1.20: domain, Resend SMTP, Turnstile                      | Owner's accounts and DNS | Real email, beta   |
-| Sentry DSN in Vercel                                           | Owner's Sentry project   | Error alerts       |
-| Uzbek legal opinion as an ADR; reviewed UZ age rule            | Lawyer                   | Production launch  |
-| Staging project, Google OAuth client for staging               | Owner                    | Drills, beta       |
-| Restore drill and S1 restore drill on staging                  | Staging                  | Public launch      |
-| Automated purge (ledger, purger role, reconciler, Edge Config) | Build before launch      | Public launch      |
-| MFA reset support address                                      | Owner's email domain     | Beta               |
-| Nightly tidy job (expired export files, stale requests)        | Build                    | Public launch      |
-| Applying stored theme and locale at sign-in                    | Build                    | Nothing (polish)   |
-| Manual screen-reader pass                                      | Tester                   | Beta (recommended) |
+| Item                                                            | Needs                    | Blocks             |
+| --------------------------------------------------------------- | ------------------------ | ------------------ |
+| Task 1.20: domain, Resend SMTP, Turnstile                       | Owner's accounts and DNS | Real email, beta   |
+| Sentry DSN in Vercel                                            | Owner's Sentry project   | Error alerts       |
+| Uzbek legal opinion as an ADR; reviewed UZ age rule             | Lawyer                   | Production launch  |
+| Staging project, Google OAuth client for staging                | Owner                    | Drills, beta       |
+| Restore drill and S1 restore drill on staging                   | Staging                  | Public launch      |
+| Automated purge: deploy the AWS stack, set variables (ADR 0028) | Owner's AWS account      | Public launch      |
+| MFA reset support address                                       | Owner's email domain     | Beta               |
+| Nightly tidy job (expired export files, stale requests)         | Build                    | Public launch      |
+| Applying stored theme and locale at sign-in                     | Build                    | Nothing (polish)   |
+| Manual screen-reader pass                                       | Tester                   | Beta (recommended) |

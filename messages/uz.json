@@ -384,7 +384,8 @@
         "signInAgain": "Chiqib, qaytadan kiring, so‘ng 10 daqiqa ichida takrorlang.",
         "soleAdmin": "Siz tashkilotning yagona administratorisiz. Avval boshqa kishini administrator qiling.",
         "alreadyRequested": "O‘chirish allaqachon so‘ralgan.",
-        "notRequested": "Bu hisob o‘chirishni kutmayapti."
+        "notRequested": "Bu hisob o‘chirishni kutmayapti.",
+        "purgeInProgress": "Hisobingiz hozir o‘chirilmoqda va uni endi saqlab qolib bo‘lmaydi."
       }
     }
   },

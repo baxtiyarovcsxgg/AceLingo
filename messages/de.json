@@ -384,7 +384,8 @@
         "signInAgain": "Melde dich ab und wieder an und versuche es dann innerhalb von 10 Minuten.",
         "soleAdmin": "Du bist die einzige Administration einer Organisation. Ernenne zuerst eine andere Person zur Administration.",
         "alreadyRequested": "Die Löschung wurde bereits beantragt.",
-        "notRequested": "Dieses Konto wartet nicht auf die Löschung."
+        "notRequested": "Dieses Konto wartet nicht auf die Löschung.",
+        "purgeInProgress": "Ihr Konto wird gerade gelöscht und kann nicht mehr behalten werden."
       }
     }
   },

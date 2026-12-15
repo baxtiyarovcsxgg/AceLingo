@@ -384,7 +384,8 @@
         "signInAgain": "请退出并重新登录，然后在 10 分钟内重试。",
         "soleAdmin": "你是某个机构唯一的管理员。请先将其他人设为管理员。",
         "alreadyRequested": "已经申请删除。",
-        "notRequested": "此账户没有等待删除。"
+        "notRequested": "此账户没有等待删除。",
+        "purgeInProgress": "你的账户正在删除中，已无法保留。"
       }
     }
   },

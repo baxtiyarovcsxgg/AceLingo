@@ -32,3 +32,4 @@ status; a new ADR supersedes it instead.
 | [0024](0024-self-service-data-export.md)                  | Data export under the user's own session into an owner-only bucket; a test catches unexported tables           | Accepted                                       |
 | [0025](0025-account-deletion-request-and-manual-purge.md) | Deletion request with re-authentication, database lock during the grace period, manual purge by postgres       | Accepted                                       |
 | [0026](0026-csp-nonce-security-headers-sentry.md)         | Nonce CSP on every page (pages render per request), security headers, opt-in Sentry without personal data      | Accepted                                       |
+| [0027](0027-phase-1-review-launch-gate-maintenance.md)    | Launch gate reads age rules through the Data API; maintenance mode by environment variable until Edge Config   | Accepted                                       |

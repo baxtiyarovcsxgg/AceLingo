@@ -1,6 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import { type NextRequest, NextResponse } from "next/server";
 import { publicEnv } from "@/lib/env/public";
+import { serverEnv } from "@/lib/env/server";
 import { sentryOrigin } from "@/lib/monitoring/sentry";
 import { contentSecurityPolicy, createNonce } from "@/lib/security/headers";
 import { refreshSession } from "@/lib/supabase/proxy";
@@ -9,6 +10,7 @@ import {
   afterSignInPath,
   isGuestOnlyPath,
   isProtectedPath,
+  maintenancePath,
   signInPath,
   splitLocale,
 } from "@/modules/identity";
@@ -21,7 +23,8 @@ const intl = createMiddleware(routing);
  * 2. lets next-intl add or validate the locale prefix;
  * 3. refreshes the Supabase session cookie, so Server Components see a current session;
  * 4. sends signed-out visitors away from app pages, and signed-in users away from sign-in;
- * 5. sets a Content-Security-Policy with a fresh nonce, which Next.js adds to its scripts.
+ * 5. shows the maintenance page instead of anything else while MAINTENANCE_MODE is on;
+ * 6. sets a Content-Security-Policy with a fresh nonce, which Next.js adds to its scripts.
  * This is a convenience, not the security boundary: layouts check again and RLS decides.
  */
 export default async function proxy(request: NextRequest) {
@@ -45,10 +48,20 @@ async function route(request: NextRequest, csp: string) {
 
   const response = intl(request);
   if (response.headers.has("location")) return response;
+
+  const { locale, rest } = splitLocale(request.nextUrl.pathname);
+  if (serverEnv.MAINTENANCE_MODE === "on") {
+    // Every page, form post and server action shows the maintenance page; sessions are not
+    // refreshed. API routes are outside this proxy and check the flag themselves.
+    const url = request.nextUrl.clone();
+    url.pathname = `/${locale}${maintenancePath}`;
+    const headers = new Headers(request.headers);
+    headers.set("content-security-policy", csp);
+    return NextResponse.rewrite(url, { request: { headers } });
+  }
   forwardRequestHeader(response, request, "content-security-policy", csp);
 
   const { signedIn } = await refreshSession(request, response);
-  const { locale, rest } = splitLocale(request.nextUrl.pathname);
 
   const redirectTo =
     !signedIn && isProtectedPath(rest)

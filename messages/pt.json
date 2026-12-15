@@ -387,5 +387,9 @@
         "notRequested": "Esta conta não está aguardando exclusão."
       }
     }
+  },
+  "Maintenance": {
+    "title": "Em manutenção",
+    "body": "O AceLingo está brevemente indisponível para manutenção. Seus dados estão seguros. Tente novamente em alguns minutos."
   }
 }

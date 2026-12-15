@@ -102,6 +102,17 @@ jobs:
             echo "E2E_SUPABASE_SECRET_KEY=$SECRET_KEY"
           } >> "$GITHUB_ENV"
 
+      - name: Launch gate refuses a database without a reviewed Uzbekistan age rule
+        run: |
+          if SUPABASE_URL="$NEXT_PUBLIC_SUPABASE_URL" \
+            SUPABASE_PUBLISHABLE_KEY="$NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY" \
+            LAUNCH_COUNTRIES=UZ node scripts/launch-gate.mts 2> gate.log; then
+            echo "::error::the launch gate passed with the placeholder UZ row from seed.sql"
+            exit 1
+          fi
+          grep -q "UZ: placeholder age rule" gate.log || { cat gate.log; exit 1; }
+          echo "Launch gate refused the placeholder row, as expected."
+
       - name: Build
         run: pnpm build
 

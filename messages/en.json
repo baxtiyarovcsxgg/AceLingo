@@ -387,5 +387,9 @@
         "notRequested": "This account is not waiting for deletion."
       }
     }
+  },
+  "Maintenance": {
+    "title": "Down for maintenance",
+    "body": "AceLingo is briefly unavailable while we do maintenance. Your data is safe. Please try again in a few minutes."
   }
 }

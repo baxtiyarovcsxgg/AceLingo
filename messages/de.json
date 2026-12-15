@@ -387,5 +387,9 @@
         "notRequested": "Dieses Konto wartet nicht auf die Löschung."
       }
     }
+  },
+  "Maintenance": {
+    "title": "Wartungsarbeiten",
+    "body": "AceLingo ist wegen Wartungsarbeiten kurz nicht erreichbar. Deine Daten sind sicher. Bitte versuche es in ein paar Minuten erneut."
   }
 }

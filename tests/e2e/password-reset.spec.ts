@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 import {
   expireAccessToken,
@@ -62,6 +63,11 @@ test.describe("password reset", () => {
     await expect(
       page.getByRole("heading", { level: 1, name: "Choose a new password" }),
     ).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const axe = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(axe.violations.map((v) => v.id)).toEqual([]);
 
     await chooseNewPassword(page, NEW_PASSWORD, "something-else-1");
     await expect(page.getByText("The passwords don't match.")).toBeVisible();

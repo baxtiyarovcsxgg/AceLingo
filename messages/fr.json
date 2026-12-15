@@ -387,5 +387,9 @@
         "notRequested": "Ce compte n’est pas en attente de suppression."
       }
     }
+  },
+  "Maintenance": {
+    "title": "Maintenance en cours",
+    "body": "AceLingo est brièvement indisponible pour maintenance. Vos données sont en sécurité. Réessayez dans quelques minutes."
   }
 }

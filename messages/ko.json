@@ -346,5 +346,24 @@
       "timezoneInvalid": "목록에서 시간대를 선택하세요.",
       "goalRequired": "하루 목표를 선택하세요."
     }
+  },
+  "Privacy": {
+    "title": "개인정보",
+    "exportBody": "AceLingo가 저장한 내 정보(프로필, 설정, 동의, 언어, 레벨 기록, 소속)의 사본을 내려받으세요. 파일은 JSON 파일이 담긴 ZIP이며 7일 동안 보관됩니다.",
+    "export": "내 데이터 내보내기",
+    "exporting": "내보내기를 준비하고 있습니다…",
+    "ready": "{date}에 만든 내보내기가 준비되었습니다: <link>내려받기</link>. 링크는 {expires}까지 유효합니다.",
+    "nextAllowed": "{date} 이후에 새 내보내기를 요청할 수 있습니다.",
+    "deletionSoon": "설정에서 계정을 삭제하는 기능이 곧 제공됩니다. 그전까지는 고객 지원에 문의해 삭제하세요.",
+    "errors": {
+      "unexpected": "내보내기를 만들지 못했습니다. 다시 시도해 주세요.",
+      "inProgress": "이미 내보내기를 준비하고 있습니다. 잠시 후 페이지를 새로 고치세요.",
+      "rateLimited": "데이터는 24시간에 한 번 내보낼 수 있습니다."
+    },
+    "readme": {
+      "title": "AceLingo 데이터 내보내기",
+      "generated": "생성: {date} (UTC)",
+      "format": "각 파일에는 한 종류의 데이터가 JSON으로 들어 있습니다. 시간은 UTC 기준입니다."
+    }
   }
 }

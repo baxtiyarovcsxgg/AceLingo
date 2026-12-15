@@ -346,5 +346,24 @@
       "timezoneInvalid": "Scegli un fuso orario dall’elenco.",
       "goalRequired": "Scegli un obiettivo giornaliero."
     }
+  },
+  "Privacy": {
+    "title": "Privacy",
+    "exportBody": "Scarica una copia di tutto ciò che AceLingo conserva su di te: profilo, impostazioni, consensi, lingue, cronologia dei livelli e iscrizioni. Il file è uno ZIP di file JSON e viene conservato per 7 giorni.",
+    "export": "Esporta i miei dati",
+    "exporting": "Preparazione dell’esportazione…",
+    "ready": "La tua esportazione del {date} è pronta: <link>scaricala</link>. Il link funziona fino al {expires}.",
+    "nextAllowed": "Potrai richiedere una nuova esportazione dopo il {date}.",
+    "deletionSoon": "L’eliminazione dell’account dalle impostazioni arriverà presto. Nel frattempo contatta l’assistenza per eliminarlo.",
+    "errors": {
+      "unexpected": "Impossibile creare l’esportazione. Riprova.",
+      "inProgress": "Un’esportazione è già in preparazione. Attendi un momento e ricarica la pagina.",
+      "rateLimited": "Puoi esportare i tuoi dati una volta ogni 24 ore."
+    },
+    "readme": {
+      "title": "Esportazione dati AceLingo",
+      "generated": "Creata: {date} (UTC)",
+      "format": "Ogni file contiene un tipo di dati in formato JSON. Gli orari sono in UTC."
+    }
   }
 }
